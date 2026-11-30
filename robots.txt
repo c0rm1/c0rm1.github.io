@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://c0rm1.github.io/sitemap.xml
