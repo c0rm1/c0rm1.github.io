@@ -273,6 +273,12 @@ SITE_PROJECT = ({   # Project 0, the site itself: kept for reference, not shown 
                        ("out", "gh", "push"), ("ig", "act", ""), ("act", "st", ""), ("st", "out", "")]},
 })
 
+# ---- code links for projects whose repo is already public --------------------------------
+REPOS = {1: "https://github.com/c0rm1/flag-football-footage-tracking"}   # add each day when its door opens
+for _p in P:
+    if _p["day"] in REPOS:
+        _p.setdefault("repo", REPOS[_p["day"]])
+
 # ---- results written by each project's publish step (e.g. Day 1: claddagh.py publish) -------
 import json as _json
 from pathlib import Path as _Path
@@ -281,3 +287,4 @@ for _f in sorted((_Path(__file__).parent / "results").glob("day-*.json")):
     _d = _r.pop("day")
     _p = next(x for x in P if x["day"] == _d)
     _p.update(_r)
+
