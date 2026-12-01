@@ -43,7 +43,7 @@ P = [
       summary="One broadcast camera in, Big Data Bowl-style tracking out: detection, a camera-motion chain, a homography to yards, tracking in field space, k-means teams, separation and routes.",
       result="Synthetic validation: median error 0.10 yd, 96% of positions within 1 yd, separation at the throw within 0.07 yd. The real Claddagh League final run is next.",
       skills=["Computer vision", "Homography", "Tracking", "IQR outliers", "k-means"], modules=["DM", "ML", "CC"],
-      status="built", image="assets/flag-seen.jpg", reveal=("assets/flag-raw.jpg", "assets/flag-seen.jpg"),
+      status="built", play="assets/flag-play.json", image="assets/flag-seen.jpg", reveal=("assets/flag-raw.jpg", "assets/flag-seen.jpg"),
       alt="Broadcast frame of a flag football play; the model's view shows the calibrated field lines, player boxes, IDs and speeds",
       caption="Synthetic test play with known ground truth. Real-footage output replaces this after the run."),
  dict(day=2, build="2026-12-02", out="2026-12-03", sport="Formula 1", slug="f1-abu-dhabi-telemetry",
@@ -173,7 +173,7 @@ P = [
 EXAMS = {"2026-12-08": "Cloud Computing exam", "2026-12-09": "Data Mining exam", "2026-12-15": "Machine Learning exam"}
 
 # ---- facets for the filters: sports (grouped), topics, languages ---------------------------
-BRAND = {"name": "Why trust the numbers?", "handle": "whytrustthenumbers",
+BRAND = {"name": "Why Trust the Numbers?", "handle": "whytrustthenumbers",
          "instagram": "https://www.instagram.com/whytrustthenumbers/",
          "tagline": "Sports analytics where every number gets checked before it's posted.",
          "release_time": "09:00",
@@ -209,5 +209,75 @@ _F = {  # day: (sports, topics, languages)
  24: (["American football", "Basketball"], ["Cloud Computing", "Machine Learning", "Data Visualisation"], ["Python", "JavaScript"]),
  25: (["Football"], ["Deep Learning", "Machine Learning", "Data Mining"], ["Python"]),
 }
+_UMBRELLA = {"Flag football": "American football", "College football": "American football"}   # one filter for every code of football with a line of scrimmage
 for _p in P:
-    _p["sports"], _p["topics"], _p["languages"] = _F[_p["day"]]
+    _s, _p["topics"], _p["languages"] = _F[_p["day"]]
+    _p["sports"] = list(dict.fromkeys(_UMBRELLA.get(x, x) for x in _s))
+
+# ---- project-page extras: data source, architecture diagram spec, ball override ----------
+# arch: nodes are (id, col, row, title, subtitle); edges are (from, to, label)
+ARCH = {
+    1: {"nodes": [("vid", 0, 0, "Broadcast video", "one fixed camera"),
+                  ("det", 1, 0, "Detect", "YOLO people, GPU"),
+                  ("cam", 2, 0, "Camera chain", "ORB + RANSAC"),
+                  ("hom", 3, 0, "Pixels to yards", "homography"),
+                  ("trk", 0, 1, "Track in field space", "SORT + Hungarian"),
+                  ("team", 1, 1, "Split teams", "k-means++ in Lab"),
+                  ("cln", 2, 1, "Clean", "IQR, speed cap, Savitzky-Golay"),
+                  ("out", 3, 1, "Tracking data", "BDB format, 10 Hz")],
+        "edges": [("vid", "det", ""), ("det", "cam", ""), ("cam", "hom", ""), ("hom", "trk", ""),
+                  ("trk", "team", ""), ("team", "cln", ""), ("cln", "out", "")]},
+    3: {"nodes": [("cli", 0, 1, "Client", "smoke test / curl"),
+                  ("acc", 1, 0, "Account service", "credits, refunds"),
+                  ("job", 1, 1, "Job service", "FastAPI, idempotency keys"),
+                  ("mdl", 1, 2, "Model service", "catalogue, prices"),
+                  ("mq", 2, 1, "RabbitMQ", "durable queue"),
+                  ("dlq", 2, 2, "Dead-letter queue", "failed jobs"),
+                  ("wrk", 3, 1, "Worker", "prefetch 1, manual ack"),
+                  ("run", 4, 1, "Model runner", "win prob, Monte Carlo, Elo")],
+        "edges": [("cli", "job", "POST /jobs"), ("job", "acc", "charge"), ("job", "mdl", "validate"),
+                  ("job", "mq", "publish"), ("mq", "dlq", "reject"), ("mq", "wrk", ""), ("wrk", "run", "")]},
+}
+for _p in P:
+    _p["arch"] = ARCH.get(_p["day"])
+P[0]["source"] = {"label": "Claddagh League final, UCD American Football stream", "url": "https://www.youtube.com/live/1SRpxftYc9U"}
+P[13]["ball"] = "gaelic"   # Croke Park / Aviva match day
+
+# ---- Project 0: the site itself, built on launch day -----------------------------------------
+SITE_PROJECT = ({   # Project 0, the site itself: kept for reference, not shown on the calendar or in the feeds
+    "day": 0, "build": "2026-12-01", "out": "2026-12-01", "sport": "Every sport", "slug": "the-hub",
+    "title": "The hub: an advent calendar people and agents can read",
+    "event": "launch day, 1 December",
+    "video": "25 sports analytics projects in 25 days: here's the plan",
+    "summary": "This site: a static Python build that turns one data file into a 5x5 advent calendar, a playable venue page per "
+               "project, and machine-readable feeds (projects.json, llms.txt, JSON-LD, an iCalendar feed) so people and agents "
+               "read the same thing. Instagram views sync every six hours with GitHub Actions.",
+    "result": "Every build is opened in a headless browser at desktop and phone sizes: no script errors, every door opens, "
+              "every page carries its structured data and plain links, and reduced-motion visitors get the same content without the animation.",
+    "skills": ["Static site generation", "Structured data", "GitHub Actions", "Scroll-driven animation", "Accessibility"],
+    "modules": ["CC"], "status": "built", "ball": "check", "page": False,   # the site is its own page: door 0 is a banner, not a link
+    "image": "assets/site-board.jpg", "alt": "The advent calendar: a 5x5 board of navy doors, each with the logo and its sport's ball",
+    "sports": [], "topics": ["Cloud Computing", "Data Visualisation", "Data Engineering"],
+    "languages": ["Python", "JavaScript", "HTML/CSS"],
+    "source": {"label": "projects.json: the site's own data", "url": "projects.json"},
+    "arch": {"nodes": [("logo", 0, 0, "Logo animations", "Claude Design artifact"),
+                       ("ext", 1, 0, "extract.py", "venues.json"),
+                       ("data", 0, 1, "data.py", "projects, dates, facets"),
+                       ("build", 1, 1, "build.py", "pages and feeds"),
+                       ("out", 2, 1, "Static site", "HTML, JSON, ICS, llms.txt"),
+                       ("gh", 3, 1, "GitHub Pages", "c0rm1.github.io"),
+                       ("ig", 0, 2, "Instagram API", "views per video"),
+                       ("act", 1, 2, "GitHub Actions", "every 6 hours"),
+                       ("st", 2, 2, "stats.json", "live counters")],
+             "edges": [("logo", "ext", ""), ("ext", "build", ""), ("data", "build", ""), ("build", "out", ""),
+                       ("out", "gh", "push"), ("ig", "act", ""), ("act", "st", ""), ("st", "out", "")]},
+})
+
+# ---- results written by each project's publish step (e.g. Day 1: claddagh.py publish) -------
+import json as _json
+from pathlib import Path as _Path
+for _f in sorted((_Path(__file__).parent / "results").glob("day-*.json")):
+    _r = _json.loads(_f.read_text())
+    _d = _r.pop("day")
+    _p = next(x for x in P if x["day"] == _d)
+    _p.update(_r)

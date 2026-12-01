@@ -1,7 +1,6 @@
 {
   "schema": "https://c0rm1.github.io/projects.json#v1",
   "description": "Machine-readable index of Cormac Kehoe's December 2026 sports-analytics project series. status: planned = scheduled; built = code complete, final run pending; shipped = public with results. Each project is built on `build` and its video goes out on `out` (the day of the real event).",
-  "calendar_feed": "https://c0rm1.github.io/advent.ics",
   "person": {
     "name": "Cormac Kehoe",
     "headline": "Computer science (Data Science & AI) student at UCD building a sports-analytics portfolio, one project a day through December.",
@@ -41,9 +40,7 @@
         "Cloud Computing"
       ],
       "status": "built",
-      "sports": [
-        "Flag football"
-      ],
+      "play": "assets/flag-play.json",
       "topics": [
         "Computer Vision",
         "Data Mining",
@@ -54,7 +51,17 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-01",
+      "sports": [
+        "American football"
+      ],
+      "source": {
+        "label": "Claddagh League final, UCD American Football stream",
+        "url": "https://www.youtube.com/live/1SRpxftYc9U"
+      },
+      "architecture": "https://c0rm1.github.io/assets/arch/day-01.svg",
+      "url": null,
+      "live": false,
+      "opens": "2026-12-02T09:00",
       "image": "https://c0rm1.github.io/assets/flag-seen.jpg",
       "repo": null,
       "video_url": null
@@ -78,9 +85,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "Formula 1"
-      ],
       "topics": [
         "Machine Learning",
         "Statistics",
@@ -89,7 +93,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-02",
+      "sports": [
+        "Formula 1"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-03T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -116,9 +126,6 @@
         "Cloud Computing"
       ],
       "status": "built",
-      "sports": [
-        "Basketball"
-      ],
       "topics": [
         "Cloud Computing",
         "Statistics",
@@ -128,7 +135,13 @@
         "Python",
         "YAML"
       ],
-      "url": "https://c0rm1.github.io/#day-03",
+      "sports": [
+        "Basketball"
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-03.svg",
+      "url": null,
+      "live": false,
+      "opens": "2026-12-04T09:00",
       "image": "https://c0rm1.github.io/assets/hoopqueue-wp.png",
       "repo": null,
       "video_url": null
@@ -153,9 +166,6 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "Football"
-      ],
       "topics": [
         "Data Mining",
         "Data Engineering",
@@ -166,7 +176,13 @@
         "Python",
         "SQL"
       ],
-      "url": "https://c0rm1.github.io/#day-04",
+      "sports": [
+        "Football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-05T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -191,9 +207,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Data Mining",
         "Machine Learning"
@@ -201,7 +214,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-05",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-06T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -225,16 +244,19 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "Baseball"
-      ],
       "topics": [
         "Data Mining"
       ],
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-06",
+      "sports": [
+        "Baseball"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-07T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -259,9 +281,6 @@
         "Cloud Computing"
       ],
       "status": "planned",
-      "sports": [
-        "Football"
-      ],
       "topics": [
         "Cloud Computing",
         "Simulation"
@@ -269,7 +288,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-07",
+      "sports": [
+        "Football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-08T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -293,9 +318,6 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "Football"
-      ],
       "topics": [
         "Data Mining",
         "Statistics"
@@ -303,7 +325,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-08",
+      "sports": [
+        "Football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-09T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -328,9 +356,6 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Data Engineering",
         "Cloud Computing"
@@ -339,7 +364,13 @@
         "Python",
         "SQL"
       ],
-      "url": "https://c0rm1.github.io/#day-09",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-10T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -363,9 +394,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "Darts"
-      ],
       "topics": [
         "Statistics",
         "Machine Learning",
@@ -375,7 +403,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-10",
+      "sports": [
+        "Darts"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-11T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -399,16 +433,19 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "Cricket"
-      ],
       "topics": [
         "Machine Learning"
       ],
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-11",
+      "sports": [
+        "Cricket"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-12T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -432,9 +469,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "Rugby"
-      ],
       "topics": [
         "Machine Learning",
         "Deep Learning",
@@ -443,7 +477,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-12",
+      "sports": [
+        "Rugby"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-13T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -467,9 +507,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Machine Learning",
         "Statistics"
@@ -477,7 +514,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-13",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-14T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -502,10 +545,6 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "Rugby",
-        "GAA"
-      ],
       "topics": [
         "Machine Learning",
         "Data Mining"
@@ -513,7 +552,15 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-14",
+      "sports": [
+        "Rugby",
+        "GAA"
+      ],
+      "ball": "gaelic",
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-15T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -537,9 +584,6 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Data Mining",
         "Statistics",
@@ -548,7 +592,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-15",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-16T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -572,9 +622,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Data Mining",
         "Machine Learning"
@@ -582,7 +629,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-16",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-17T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -606,16 +659,19 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Machine Learning"
       ],
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-17",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-18T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -639,9 +695,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "Football"
-      ],
       "topics": [
         "Machine Learning",
         "Data Visualisation"
@@ -649,7 +702,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-18",
+      "sports": [
+        "Football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-19T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -673,9 +732,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Machine Learning",
         "Statistics"
@@ -683,7 +739,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-19",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-20T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -707,16 +769,19 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "Football"
-      ],
       "topics": [
         "Data Mining"
       ],
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-20",
+      "sports": [
+        "Football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-21T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -739,9 +804,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Data Visualisation",
         "Statistics"
@@ -749,7 +811,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-21",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-22T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -771,16 +839,19 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Data Visualisation"
       ],
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-22",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-23T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -806,9 +877,6 @@
         "Data Mining"
       ],
       "status": "planned",
-      "sports": [
-        "American football"
-      ],
       "topics": [
         "Cloud Computing",
         "Data Engineering",
@@ -818,7 +886,13 @@
         "Python",
         "Terraform"
       ],
-      "url": "https://c0rm1.github.io/#day-23",
+      "sports": [
+        "American football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-24T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -843,10 +917,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "American football",
-        "Basketball"
-      ],
       "topics": [
         "Cloud Computing",
         "Machine Learning",
@@ -856,7 +926,14 @@
         "Python",
         "JavaScript"
       ],
-      "url": "https://c0rm1.github.io/#day-24",
+      "sports": [
+        "American football",
+        "Basketball"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-25T09:00",
       "image": null,
       "repo": null,
       "video_url": null
@@ -881,9 +958,6 @@
         "Machine Learning"
       ],
       "status": "planned",
-      "sports": [
-        "Football"
-      ],
       "topics": [
         "Deep Learning",
         "Machine Learning",
@@ -892,7 +966,13 @@
       "languages": [
         "Python"
       ],
-      "url": "https://c0rm1.github.io/#day-25",
+      "sports": [
+        "Football"
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-26T09:00",
       "image": null,
       "repo": null,
       "video_url": null

@@ -1,0 +1,24 @@
+name: Open today's door
+# Rebuilds the site just after each video goes out (09:00 Irish time = 09:00 UTC in winter),
+# so the day's page is published and its door on the calendar becomes clickable.
+on:
+  schedule:
+    - cron: "2 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Build
+        run: python build.py
+      - name: Commit if changed
+        run: |
+          git config user.name "advent-bot"
+          git config user.email "advent-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Open door for $(date -u +%F)" && git push)
