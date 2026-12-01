@@ -58,12 +58,12 @@
         "label": "Claddagh League final, UCD American Football stream",
         "url": "https://www.youtube.com/live/1SRpxftYc9U"
       },
+      "repo": "https://github.com/c0rm1/flag-football-footage-tracking",
       "architecture": "https://c0rm1.github.io/assets/arch/day-01.svg",
       "url": null,
       "live": false,
       "opens": "2026-12-02T09:00",
       "image": "https://c0rm1.github.io/assets/flag-seen.jpg",
-      "repo": null,
       "video_url": null
     },
     {
