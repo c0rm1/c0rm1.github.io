@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><script>document.documentElement.classList.add('js')</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>Day 1 · Flag football: footage to tracking data · Why Trust the Numbers?</title>
+<meta name="description" content="Day 1 of 25 (Flag football): One broadcast camera in, Big Data Bowl-style tracking out: detection, a camera-motion chain, a homography to yards, tracking in field space, k-means teams, separation and routes.">
+<meta name="theme-color" content="#0c1522"><link rel="canonical" href="https://c0rm1.github.io/day-01.html">
+<link rel="alternate" type="application/json" href="projects.json" title="All projects, machine-readable">
+<meta property="og:title" content="Day 1: Flag football: footage to tracking data"><meta property="og:description" content="One broadcast camera in, Big Data Bowl-style tracking out: detection, a camera-motion chain, a homography to yards, tracking in field space, k-means teams, separation and routes.">
+<meta property="og:image" content="https://c0rm1.github.io/assets/day01/seen.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://c0rm1.github.io/day-01.html","url":"https://c0rm1.github.io/day-01.html","name":"Flag football: footage to tracking data","description":"One broadcast camera in, Big Data Bowl-style tracking out: detection, a camera-motion chain, a homography to yards, tracking in field space, k-means teams, separation and routes.","about":["American football"],"keywords":["Computer Vision","Data Mining","Machine Learning","Data Visualisation","Cloud Computing","Python","Computer vision","Homography","Tracking","IQR outliers","k-means"],"author":{"@type":"Person","name":"Cormac Kehoe","url":"https://c0rm1.github.io"},"creativeWorkStatus":"shipped","dateCreated":"2026-12-01","datePublished":"2026-12-02","isPartOf":{"@type":"WebSite","url":"https://c0rm1.github.io/","name":"Why Trust the Numbers?"},"position":1,"subjectOf":{"@type":"Event","name":"LA28 flag football debut (series opener)"},"hasPart":[{"@type":"CreativeWork","name":"The plan: Timed for LA28 flag football debut (series opener)"},{"@type":"CreativeWork","name":"The data: Claddagh League final, UCD American Football stream","url":"https://www.youtube.com/live/1SRpxftYc9U"},{"@type":"CreativeWork","name":"Architecture: How it fits together","url":"assets/arch/day-01.svg"},{"@type":"CreativeWork","name":"Checked: Why trust these numbers?","url":"assets/day01/seen.jpg"},{"@type":"CreativeWork","name":"Demo: Demo video","url":"assets/day01/liquid.mp4"},{"@type":"CreativeWork","name":"Instagram: I turned a flag football stream into NFL tracking data"},{"@type":"CreativeWork","name":"Code: The repo","url":"https://github.com/c0rm1/flag-football-footage-tracking"},{"@type":"CreativeWork","name":"Course skills: Computer Vision \u00b7 Data Mining \u00b7 Machine Learning"}]}</script>
+<style>/* VOICE everyday: a sports-analytics account's home, read in the first ten seconds
+   IDEA an advent calendar for a December of projects; each door opens onto a field you walk down
+   COLOUR white ground, navy ink #10223a, one accent: signal orange #ff5a1f; night #0c1522
+   TYPE Archivo condensed 800 for the wordmark, numbers and headings; Public Sans for text; tabular figures */
+@view-transition{navigation:auto}
+:root{color-scheme:light dark;interpolate-size:allow-keywords;--bg:light-dark(#ffffff,#0c1522);--ink:light-dark(#10223a,#e8edf5);--mute:light-dark(#56657d,#9aa8bd);--line:light-dark(#dfe4ec,#223149);--tile:light-dark(#f3f5f9,#132036);--pop:light-dark(#ffffff,#16243b);--acc:#ff5a1f;--acc-ink:light-dark(#c63d08,#ff8a5c);
+--night:#0c1522;--door:light-dark(#10223a,#1a3052);--chalk:#e8edf5;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--r:10px;--spring:cubic-bezier(.2,.9,.25,1.15);--ease:cubic-bezier(.6,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,.num,.word,.wm{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:78%;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:22px}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:var(--s7) max(5vw,16px)}
+.icon{width:18px;height:18px;flex:none;vertical-align:-3px}
+.lede{color:var(--mute);max-width:64ch;margin:var(--s3) 0 0}
+.meta{color:var(--mute);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .18s var(--spring),background-color .15s,border-color .15s}
+button:active,.btn:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border-radius:var(--r);border:1px solid var(--ink);text-decoration:none;font-weight:600;background:transparent;transition:transform .18s var(--spring),border-color .15s}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{color:inherit;border-color:var(--acc)}
+.btn.primary:hover{color:var(--bg)}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:var(--r);padding:2px var(--s2);margin:0 var(--s1) var(--s1) 0}
+
+.hud{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) max(3vw,12px);background:linear-gradient(rgb(12 21 34/.92),rgb(12 21 34/.92));border-bottom:1px solid #223149;transition:opacity .4s,translate .4s var(--spring)}
+body[data-intro] .hud{opacity:0;translate:0 -8px}
+.hud .home{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r);color:var(--chalk);flex:none}
+.hud .home svg{width:30px;height:30px}
+.hud .home:hover{background:#16243b;color:var(--chalk)}
+.hud .ttl-h{display:grid;line-height:1.2;flex:1}
+.hud .ttl-h span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9aa8bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .ttl-h b{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.on{display:grid;justify-items:end;gap:4px;width:150px;flex:none}
+.on span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
+.on b{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:22px;line-height:1}
+.on i{display:block;width:100%;height:4px;border-radius:2px;background:#223149;overflow:hidden}
+.on i::after{content:"";display:block;height:100%;width:calc(var(--prog,0)*100%);background:var(--acc)}
+.hud .x{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid #223149;color:var(--chalk);flex:none;text-decoration:none}
+.hud .x:hover{border-color:var(--acc);color:var(--chalk)}
+.hud .x:active,.hud .home:active{transform:scale(.97)}
+.card{display:grid;gap:var(--s2);background:#fff;color:#10223a;border-radius:var(--r);padding:var(--s4) var(--s5) var(--s5);border-top:4px solid var(--acc);box-shadow:0 18px 48px rgb(8 14 24/.45);text-decoration:none;transition:transform .18s var(--spring),box-shadow .2s,opacity .5s,translate .6s var(--spring)}
+a.card:hover{color:#10223a;box-shadow:0 22px 56px rgb(8 14 24/.6),0 0 0 2px var(--acc)}
+a.card:active{transform:scale(.97)}
+.card .k{display:flex;align-items:center;gap:var(--s2);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#c63d08}
+.card h2{font-size:clamp(22px,2.4vw,28px)}
+.card p{margin:0;font-size:15px;line-height:1.5;color:#3a4a63}
+.card .cta{display:flex;align-items:center;gap:var(--s2);font-weight:600;font-size:14px;margin-top:var(--s1)}
+.card .cta .icon{width:16px;height:16px}
+.card .thumb{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#f3f5f9;margin-top:var(--s1)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tags{margin-top:var(--s1)}
+.card .tag{border-color:#dfe4ec;color:#3a4a63}
+.card.pend{background:rgb(12 21 34/.78);color:var(--chalk);border:1px dashed #3a4d6b;border-top:4px solid #3a4d6b;box-shadow:none;backdrop-filter:blur(2px)}
+.card.pend .k{color:#9aa8bd}.card.pend p{color:#9aa8bd}.card.pend .cta{color:#9aa8bd;font-weight:400}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:90svh;color:var(--chalk);overflow:visible}
+dialog.lb::backdrop{background:rgb(8 14 24/.82)}
+dialog.lb[open]{animation:pop .32s var(--spring)}
+@keyframes pop{from{opacity:0;scale:.94}}
+dialog.lb img{display:block;max-width:100%;max-height:80svh;border-radius:var(--r);background:#fff}
+dialog.lb .lbbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s2)}
+dialog.lb button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid #3a4d6b;background:transparent}
+@media(max-width:720px){.on{width:96px}.on b{font-size:18px}.hud .ttl-h b{font-size:17px}.hud .home{display:none}.card{padding:var(--s3) var(--s4) var(--s4)}.card p{font-size:14px}}
+
+html{background:var(--night)}
+body{background:var(--night);color:var(--chalk)}
+body[data-intro]{overflow:hidden}
+
+html{scroll-snap-type:y proximity}
+.field{position:relative;height:max(500svh,225vw);overflow:clip}
+.tile .card{scroll-snap-align:center}.ez.top,.ez.bot{scroll-snap-align:start}
+.turf{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yn{position:absolute;font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:clamp(26px,3.4vw,44px);color:var(--chalk);opacity:.82;translate:-50% -50%;display:flex;align-items:center;gap:6px;pointer-events:none;white-space:nowrap}
+.yn svg{width:.32em;height:.42em;fill:var(--acc)}
+.ez{position:absolute;left:0;right:0;height:calc(100%/12);display:grid;place-items:center;text-align:center;padding:72px max(5vw,16px) var(--s4)}
+.ez.top{top:0}
+.ez.top .kick{display:grid;gap:var(--s3);justify-items:center;max-width:900px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
+.ez.top h1{font-size:clamp(30px,5.4vw,64px);color:#fff}
+.ez.top .go{display:inline-flex;gap:var(--s2);align-items:center;font-weight:600;font-size:15px}
+.ez.top .go .icon{animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.ez.bot{bottom:0;padding:var(--s4);text-decoration:none;color:#fff;transition:background-color .25s}
+.ez.bot .td{display:grid;gap:var(--s2);justify-items:center}
+.ez.bot .big{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:clamp(36px,7vw,96px);line-height:.95;display:flex;align-items:center;gap:.25em}
+.ez.bot .big .icon{width:.6em;height:.6em}
+.ez.bot:hover{background:rgb(255 90 31/.18);color:#fff}
+.ez.bot:active .td{transform:scale(.97)}
+.ez.bot .td{transition:transform .18s var(--spring)}
+
+.routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.routes path.r{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.routes path.ghost{fill:none;stroke:rgb(232 237 245/.18);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+.routes .pend{opacity:.55}
+
+.tiles{list-style:none;margin:0;padding:0}
+.tile{position:absolute;top:calc(var(--y)/120*100%);width:min(380px,40vw);translate:0 -50%;z-index:2}
+.tile[data-side=l]{right:calc(50% + 40px)}
+.tile[data-side=r]{left:calc(50% + 40px)}
+html.js .tile:not(.in) .card{opacity:0;translate:0 24px}
+html.js .tile:not([data-full]) .card{padding:10px 14px 11px;gap:2px;border-top-width:3px;opacity:.85}
+html.js .tile:not([data-full]) .card>:not(.k):not(h2){display:none}
+html.js .tile:not([data-full]) .card h2{font-size:17px}
+html.js .tile:not([data-full]) .card .k{font-size:11px}
+html.js .tile:not([data-full]){width:max-content;max-width:260px}
+
+.ball{position:fixed;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:1;pointer-events:none;filter:drop-shadow(0 4px 10px rgb(8 14 24/.55))}
+.ball svg{width:100%;height:100%;overflow:visible}
+.ball .obj{transition:opacity .4s}
+.los{position:fixed;left:0;right:0;top:50%;height:0;border-top:2px solid rgb(255 90 31/.55);z-index:1;pointer-events:none}
+body[data-intro] .los{opacity:0}
+#intro{position:fixed;inset:0;width:100%;height:100%;z-index:20;transition:opacity .35s}
+.skip{position:fixed;right:max(3vw,12px);bottom:max(16px,env(safe-area-inset-bottom));z-index:21;min-height:44px;padding:0 var(--s4);border-radius:var(--r);border:1px solid #3a4d6b;background:rgb(12 21 34/.7);color:var(--chalk);font-weight:600;transition:opacity .3s}
+
+@media(max-width:720px){
+
+ .tile{width:76vw}.tile[data-side=l]{left:4vw;right:auto}.tile[data-side=r]{left:auto;right:4vw}
+ .card{padding:var(--s3) var(--s4) var(--s4)}.card p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.js .tile:not(.in) .card{opacity:1;translate:none}}
+</style></head><body data-intro>
+<!-- For agents: this page is Day 1 of 25. Each tile below is one stop on the field, in order: the plan,
+     the data, the architecture diagram, the checked results, the demo video, the Instagram video, the code and
+     the course skills. Tiles marked "Not out yet" have no link until they ship. All projects: /projects.json -->
+<header class="hud" id="hud"><a class="home" href="index.html#day-01" data-back aria-label="Back to the calendar"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="beam" d="M50 12V88M34 12H66M34 88H66" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><g class="ball" transform="translate(50 50)"><g transform="rotate(-24)"><path d="M-20 0 Q0 -23 20 0 Q0 23 -20 0Z" fill="#ff5a1f"/><path d="M-7 0H7M-5 -3.2V3.2M-1.7 -3.2V3.2M1.7 -3.2V3.2M5 -3.2V3.2" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/></g></g></svg></a>
+<div class="ttl-h"><span>Day 1 of 25 · Flag football</span><b>Flag football: footage to tracking data</b></div>
+<div class="on" aria-hidden="true"><span>Ball on</span><b id="on-b">End zone</b><i></i></div>
+<a class="x" href="index.html#day-01" data-back aria-label="Back to the calendar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a></header>
+<main class="field" id="field">
+<svg class="turf" viewBox="0 0 533 1200" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="ezp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#0e1d33"/><rect width="2" height="14" fill="#ff5a1f" opacity=".22"/></pattern></defs><rect width="533" height="1200" fill="#11243f"/><rect x="0" y="100" width="533" height="100" fill="#142a49"/><rect x="0" y="300" width="533" height="100" fill="#142a49"/><rect x="0" y="500" width="533" height="100" fill="#142a49"/><rect x="0" y="700" width="533" height="100" fill="#142a49"/><rect x="0" y="900" width="533" height="100" fill="#142a49"/><rect x="0" y="0" width="533" height="100" fill="url(#ezp)"/><rect x="0" y="1100" width="533" height="100" fill="url(#ezp)"/><path d="M0 0H533" stroke="#e8edf5" stroke-width="4" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 100H533" stroke="#e8edf5" stroke-width="4" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 150H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 200H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 250H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 300H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 350H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 400H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 450H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 500H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 550H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 600H533" stroke="#e8edf5" stroke-width="4" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 650H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 700H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 750H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 800H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 850H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 900H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 950H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 1000H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 1050H533" stroke="#e8edf5" stroke-width="2.6" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 1100H533" stroke="#e8edf5" stroke-width="4" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M0 1200H533" stroke="#e8edf5" stroke-width="4" opacity=".92" vector-effect="non-scaling-stroke"/><path d="M3 110H11M228 110H238M295 110H305M522 110H530M3 120H11M228 120H238M295 120H305M522 120H530M3 130H11M228 130H238M295 130H305M522 130H530M3 140H11M228 140H238M295 140H305M522 140H530M3 160H11M228 160H238M295 160H305M522 160H530M3 170H11M228 170H238M295 170H305M522 170H530M3 180H11M228 180H238M295 180H305M522 180H530M3 190H11M228 190H238M295 190H305M522 190H530M3 210H11M228 210H238M295 210H305M522 210H530M3 220H11M228 220H238M295 220H305M522 220H530M3 230H11M228 230H238M295 230H305M522 230H530M3 240H11M228 240H238M295 240H305M522 240H530M3 260H11M228 260H238M295 260H305M522 260H530M3 270H11M228 270H238M295 270H305M522 270H530M3 280H11M228 280H238M295 280H305M522 280H530M3 290H11M228 290H238M295 290H305M522 290H530M3 310H11M228 310H238M295 310H305M522 310H530M3 320H11M228 320H238M295 320H305M522 320H530M3 330H11M228 330H238M295 330H305M522 330H530M3 340H11M228 340H238M295 340H305M522 340H530M3 360H11M228 360H238M295 360H305M522 360H530M3 370H11M228 370H238M295 370H305M522 370H530M3 380H11M228 380H238M295 380H305M522 380H530M3 390H11M228 390H238M295 390H305M522 390H530M3 410H11M228 410H238M295 410H305M522 410H530M3 420H11M228 420H238M295 420H305M522 420H530M3 430H11M228 430H238M295 430H305M522 430H530M3 440H11M228 440H238M295 440H305M522 440H530M3 460H11M228 460H238M295 460H305M522 460H530M3 470H11M228 470H238M295 470H305M522 470H530M3 480H11M228 480H238M295 480H305M522 480H530M3 490H11M228 490H238M295 490H305M522 490H530M3 510H11M228 510H238M295 510H305M522 510H530M3 520H11M228 520H238M295 520H305M522 520H530M3 530H11M228 530H238M295 530H305M522 530H530M3 540H11M228 540H238M295 540H305M522 540H530M3 560H11M228 560H238M295 560H305M522 560H530M3 570H11M228 570H238M295 570H305M522 570H530M3 580H11M228 580H238M295 580H305M522 580H530M3 590H11M228 590H238M295 590H305M522 590H530M3 610H11M228 610H238M295 610H305M522 610H530M3 620H11M228 620H238M295 620H305M522 620H530M3 630H11M228 630H238M295 630H305M522 630H530M3 640H11M228 640H238M295 640H305M522 640H530M3 660H11M228 660H238M295 660H305M522 660H530M3 670H11M228 670H238M295 670H305M522 670H530M3 680H11M228 680H238M295 680H305M522 680H530M3 690H11M228 690H238M295 690H305M522 690H530M3 710H11M228 710H238M295 710H305M522 710H530M3 720H11M228 720H238M295 720H305M522 720H530M3 730H11M228 730H238M295 730H305M522 730H530M3 740H11M228 740H238M295 740H305M522 740H530M3 760H11M228 760H238M295 760H305M522 760H530M3 770H11M228 770H238M295 770H305M522 770H530M3 780H11M228 780H238M295 780H305M522 780H530M3 790H11M228 790H238M295 790H305M522 790H530M3 810H11M228 810H238M295 810H305M522 810H530M3 820H11M228 820H238M295 820H305M522 820H530M3 830H11M228 830H238M295 830H305M522 830H530M3 840H11M228 840H238M295 840H305M522 840H530M3 860H11M228 860H238M295 860H305M522 860H530M3 870H11M228 870H238M295 870H305M522 870H530M3 880H11M228 880H238M295 880H305M522 880H530M3 890H11M228 890H238M295 890H305M522 890H530M3 910H11M228 910H238M295 910H305M522 910H530M3 920H11M228 920H238M295 920H305M522 920H530M3 930H11M228 930H238M295 930H305M522 930H530M3 940H11M228 940H238M295 940H305M522 940H530M3 960H11M228 960H238M295 960H305M522 960H530M3 970H11M228 970H238M295 970H305M522 970H530M3 980H11M228 980H238M295 980H305M522 980H530M3 990H11M228 990H238M295 990H305M522 990H530M3 1010H11M228 1010H238M295 1010H305M522 1010H530M3 1020H11M228 1020H238M295 1020H305M522 1020H530M3 1030H11M228 1030H238M295 1030H305M522 1030H530M3 1040H11M228 1040H238M295 1040H305M522 1040H530M3 1060H11M228 1060H238M295 1060H305M522 1060H530M3 1070H11M228 1070H238M295 1070H305M522 1070H530M3 1080H11M228 1080H238M295 1080H305M522 1080H530M3 1090H11M228 1090H238M295 1090H305M522 1090H530" stroke="#e8edf5" stroke-width="1.8" opacity=".8" vector-effect="non-scaling-stroke"/><path d="M0 0V1200M533 0V1200" stroke="#e8edf5" stroke-width="4" vector-effect="non-scaling-stroke"/></svg><span class="yn" style="left:11%;top:16.667%;rotate:90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>10</span><span class="yn" style="left:89%;top:16.667%;rotate:-90deg" aria-hidden="true">10<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:11%;top:25.000%;rotate:90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>20</span><span class="yn" style="left:89%;top:25.000%;rotate:-90deg" aria-hidden="true">20<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:11%;top:33.333%;rotate:90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>30</span><span class="yn" style="left:89%;top:33.333%;rotate:-90deg" aria-hidden="true">30<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:11%;top:41.667%;rotate:90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>40</span><span class="yn" style="left:89%;top:41.667%;rotate:-90deg" aria-hidden="true">40<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:11%;top:50.000%;rotate:90deg" aria-hidden="true">50</span><span class="yn" style="left:89%;top:50.000%;rotate:-90deg" aria-hidden="true">50</span><span class="yn" style="left:11%;top:58.333%;rotate:90deg" aria-hidden="true">40<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:89%;top:58.333%;rotate:-90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>40</span><span class="yn" style="left:11%;top:66.667%;rotate:90deg" aria-hidden="true">30<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:89%;top:66.667%;rotate:-90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>30</span><span class="yn" style="left:11%;top:75.000%;rotate:90deg" aria-hidden="true">20<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:89%;top:75.000%;rotate:-90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>20</span><span class="yn" style="left:11%;top:83.333%;rotate:90deg" aria-hidden="true">10<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M13 6.5L0 0V13Z"/></svg></span><span class="yn" style="left:89%;top:83.333%;rotate:-90deg" aria-hidden="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M0 6.5L13 0V13Z"/></svg>10</span>
+<section class="ez top" aria-labelledby="h1"><div class="kick"><span class="kicker">Day 1 of 25 · Flag football · Built Tue 1 Dec · Video Wed 2 Dec</span>
+<h1 id="h1">Flag football: footage to tracking data</h1><span class="go">Scroll to kick off <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span></div></section>
+<svg class="routes" id="routes" aria-hidden="true"></svg>
+<ol class="tiles" aria-label="Stops down the field"><li class="tile" style="--y:15" data-side="l" data-pend="0"><div class="card"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Own 5 · The plan</span><h2>Timed for LA28 flag football debut (series opener)</h2><p>One broadcast camera in, Big Data Bowl-style tracking out: detection, a camera-motion chain, a homography to yards, tracking in field space, k-means teams, separation and routes.</p></div></li><li class="tile" style="--y:30" data-side="r" data-pend="0"><a class="card" href="https://www.youtube.com/live/1SRpxftYc9U" target="_blank" rel="noopener"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Own 20 · The data</span><h2>Claddagh League final, UCD American Football stream</h2><p>The raw input this project runs on.</p><span class="cta">Watch the source <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></a></li><li class="tile" style="--y:40" data-side="l" data-pend="0"><a class="card" href="assets/arch/day-01.svg" data-lb="Architecture" data-alt="Architecture diagram for Day 1: Flag football: footage to tracking data"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="8.5" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v3.5h11V8M12 11.5V16"/></svg>Own 30 · Architecture</span><h2>How it fits together</h2><p>Every stage from raw input to the numbers in the video, on one diagram.</p><span class="cta">Open the diagram →</span></a></li><li class="tile" style="--y:55" data-side="r" data-pend="0"><a class="card" href="assets/day01/seen.jpg" data-lb="Output" data-alt="A Claddagh Bowl play from the broadcast camera, then the same play with every tracked player boxed and numbered by the fine-tuned model"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Own 45 · Checked</span><h2>Why trust these numbers?</h2><p>Claddagh Bowl stream (2 h 36 min, one camera): a motion scan found 107 plays; 686 frames auto-labelled by YOLO11x trained a YOLO11s that finds 96% of players on held-out frames (stock model 91%, mAP50 0.972 -&gt; 0.982); field calibrated to 1.2 yd and carried through the camera&#x27;s pan. Defensive coverage read is the next step: at 360p the two light kits and the bunched line at the snap still beat the tracker.</p><span class="thumb"><img src="assets/day01/seen.jpg" alt="A Claddagh Bowl play from the broadcast camera, then the same play with every tracked player boxed and numbered by the fine-tuned model" loading="lazy"></span><span class="cta">See the output →</span></a></li><li class="tile" style="--y:65" data-side="l" data-pend="0"><a class="card" href="assets/day01/liquid.mp4" target="_blank" rel="noopener"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Opp 45 · Demo</span><h2>Demo video</h2><p>A walkthrough of the pipeline running end to end.</p><span class="cta">Watch the demo <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></a></li><li class="tile" style="--y:80" data-side="r" data-pend="1"><div class="card pend"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>Opp 30 · Instagram</span><h2>I turned a flag football stream into NFL tracking data</h2><p>Goes out Wed 2 Dec at 09:00, the day of the event.</p><span class="cta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Not out yet</span></div></li><li class="tile" style="--y:90" data-side="l" data-pend="0"><a class="card" href="https://github.com/c0rm1/flag-football-footage-tracking" target="_blank" rel="noopener"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Opp 20 · Code</span><h2>The repo</h2><p>Code, README and a Dockerfile to rerun it.</p><span class="cta">Open on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></a></li><li class="tile" style="--y:105" data-side="r" data-pend="0"><div class="card"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Opp 5 · Course skills</span><h2>Computer Vision · Data Mining · Machine Learning</h2><p>What this project practises from Data Mining, Machine Learning and Cloud Computing.</p><span class="tags"><span class="tag">Computer vision</span><span class="tag">Homography</span><span class="tag">Tracking</span><span class="tag">IQR outliers</span><span class="tag">k-means</span></span></div></li></ol>
+<a class="ez bot" href="index.html#day-01" data-back><span class="td"><span class="kicker">Touchdown · Day 1 complete</span><span class="big"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Back to the calendar</span></span></a>
+</main>
+<div class="los" aria-hidden="true"></div>
+<div class="ball" id="ball" aria-hidden="true"><svg viewBox="-28 -28 56 56" aria-hidden="true"><g class="obj" style="opacity:0"><g transform="rotate(-24)"><path d="M-20 0 Q0 -23 20 0 Q0 23 -20 0Z" fill="#ff5a1f"/><path d="M-7 0H7M-5 -3.2V3.2M-1.7 -3.2V3.2M1.7 -3.2V3.2M5 -3.2V3.2" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/></g></g><g class="fb"><path d="M-24 0 Q0 -26 24 0 Q0 26 -24 0Z" fill="#ff5a1f"/><path d="M-8 0H8M-6 -3.5V3.5M-2 -3.5V3.5M2 -3.5V3.5M6 -3.5V3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></svg></div>
+<canvas id="intro" aria-hidden="true"></canvas><button class="skip" id="skip" hidden>Skip intro</button>
+<dialog class="lb" id="lb" aria-label="Enlarged image"><div class="lbbar"><b class="lbt wm" style="font-size:22px"></b><button data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><img alt=""></dialog>
+<script type="application/json" id="pd">{"day": 1, "home": "index.html#day-01"}</script>
+<script>{
+const D=JSON.parse(document.getElementById('pd').textContent);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(_){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(_){}},del(k){try{sessionStorage.removeItem(k)}catch(_){}}};
+const field=document.getElementById('field'),routes=document.getElementById('routes'),tiles=[...document.querySelectorAll('.tile')];
+const ball=document.getElementById('ball'),onB=document.getElementById('on-b'),hud=document.getElementById('hud');
+const ACC='#ff5a1f',CH='#e8edf5';
+history.scrollRestoration='manual';
+
+/* ---------- yards <-> pixels ---------- */
+const L=()=>field.offsetHeight,yd=px=>px/L()*120;
+function ballOn(y){if(y<10||y>110)return y<10?'End zone':'Touchdown';const l=Math.round(y-10);return l<50?'Own '+l:l===50?'Midfield':'Opp '+(100-l)}
+
+/* ---------- route arrows: tile to tile, like a play diagram; drawn as the ball passes ---------- */
+let R=[];
+function layoutRoutes(){
+  const f=field.getBoundingClientRect(),W=f.width,H=f.height,pts=[];
+  const top=document.querySelector('.ez.top .go').getBoundingClientRect();
+  pts.push({x:W/2,y:top.bottom-f.top+10,pend:false});
+  // anchor each route on the tile's inner edge at its yard line, so it stays put when a tile opens or folds
+  tiles.forEach(t=>{const y=parseFloat(t.style.getPropertyValue('--y'))/120*H,l=t.dataset.side==='l',m=innerWidth<=720;
+    const x=m?(l?W*.04+W*.76*.5:W*.96-W*.76*.5):(l?W/2-40:W/2+40);pts.push({x,top:y,bot:y,pend:t.dataset.pend==='1'})});
+  pts.push({x:W/2,y:H-H/12-6,pend:false});
+  let svg=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ACC}"/></marker></defs>`;R=[];
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i],b=pts[i+1],y1=a.bot??a.y,y2=(b.top??b.y)-8,g=y2-y1,x1=a.x,x2=b.x;
+    // a route: release straight downfield, make the break, then run to the next spot
+    const d=`M${x1} ${y1}V${y1+g*.34}L${x2} ${y1+g*.72}V${y2}`;
+    svg+=`<path class="ghost" d="${d}"/><path class="r${b.pend?' pend':''}" d="${d}" marker-end="url(#ah)" data-y1="${y1}" data-y2="${y2}"/>`;
+  }
+  routes.setAttribute('viewBox',`0 0 ${W} ${H}`);routes.innerHTML=svg;
+  R=[...routes.querySelectorAll('path.r')].map(p=>{const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=RM?0:len;return{p,len,y1:+p.dataset.y1,y2:+p.dataset.y2}});
+  onScroll();
+}
+
+/* ---------- the ball rides at the centre of the screen; HUD says where it is ---------- */
+let raf=0;
+function onScroll(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+  const H=L(),by=scrollY+innerHeight/2,y=yd(by);
+  onB.textContent=ballOn(y);hud.style.setProperty('--prog',Math.min(1,Math.max(0,scrollY/(H-innerHeight))).toFixed(3));
+  ball.firstElementChild.style.transform=`rotate(${(scrollY*.35)%360}deg)`;
+  // only the tile the ball is at opens fully; the rest show their title
+  let near=0,nd=1e9;tiles.forEach((t,i)=>{const r=t.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<nd){nd=d;near=i}});
+  tiles.forEach((t,i)=>t.toggleAttribute('data-full',i===near));
+  if(!RM)R.forEach(r=>{const t=Math.min(1,Math.max(0,(by-r.y1)/(r.y2-r.y1)));r.p.style.strokeDashoffset=(r.len*(1-t)).toFixed(1)});
+})}
+addEventListener('scroll',onScroll,{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layoutRoutes,120)});
+
+/* ---------- tiles arrive as you approach ---------- */
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+tiles.forEach(t=>io.observe(t));
+
+/* ---------- lightbox for diagrams and images ---------- */
+const lb=document.getElementById('lb');
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-lb]');if(!a||ev.metaKey||ev.ctrlKey)return;ev.preventDefault();
+  lb.querySelector('img').src=a.getAttribute('href');lb.querySelector('img').alt=a.dataset.alt||'';lb.querySelector('.lbt').textContent=a.dataset.lb;lb.showModal()});
+lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target.closest('[data-close]'))lb.close()});
+
+/* ---------- back to the calendar (end zone, X, Esc) ---------- */
+function back(ev){if(ev){if(ev.metaKey||ev.ctrlKey)return;ev.preventDefault()}ss.set('wtn-back',D.day);location.href=D.home}
+document.querySelectorAll('[data-back]').forEach(a=>a.addEventListener('click',back));
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!lb.open&&!document.body.hasAttribute('data-intro'))back()});
+
+/* ---------- intro: the mark pops out into the field ---------- */
+// I-beam stem turns 90 degrees into the 50-yard line, the caps swing out into the sidelines,
+// the sport's ball spins into a football, lines grow out from midfield, then the camera drops to your own end zone.
+const cv=document.getElementById('intro'),skipB=document.getElementById('skip');
+const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>Math.min(1,Math.max(0,t)),lerp=(a,b,t)=>a+(b-a)*t;
+function intro(){
+  const fromDoor=ss.get('wtn-door')===String(D.day);ss.del('wtn-door');
+  scrollTo(0,0);
+  if(RM){finish(true);return}
+  document.body.setAttribute('data-intro','');
+  const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W,Hs,Lf;
+  const size=()=>{W=innerWidth;Hs=innerHeight;Lf=L();cv.width=W*dpr;cv.height=Hs*dpr;x.setTransform(dpr,0,0,dpr,0,0)};size();
+  const S=Math.min(W,Hs)*.42,u=S/100,cx=W/2,cy=Hs/2,s0=Hs/Lf,W0=W*s0;
+  const objEl=ball.querySelector('.obj'),fbEl=ball.querySelector('.fb');
+  // timeline (ms): 0-300 hold, 300-1400 morph, 1100-2300 grow, 2300-3300 zoom
+  const T0=performance.now()-(fromDoor?150:0),DUR=3300;let done=false;
+  ball.style.transition='none';
+  function line(xc,yc,ang,half,w,col,a=1){x.globalAlpha=a;x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';const c=Math.cos(ang)*half,s=Math.sin(ang)*half;x.beginPath();x.moveTo(xc-c,yc-s);x.lineTo(xc+c,yc+s);x.stroke();x.globalAlpha=1}
+  function drawField(s,g){ // s: camera scale (s0..1), g: 0..1 how much of the field has grown in
+    const fw=W*s,fl=Lf*s,fx=(W-fw)/2,Y=v=>v/120*fl,X=v=>fx+v/53.3*fw;
+    x.fillStyle='#0c1522';x.fillRect(0,0,W,Hs);
+    x.globalAlpha=cl(g*2);x.fillStyle='#11243f';x.fillRect(fx,0,fw,fl);
+    x.fillStyle='#142a49';for(let k=10;k<110;k+=20)x.fillRect(fx,Y(k),fw,Y(10));
+    x.globalAlpha=cl(g*2-1);x.fillStyle='#0e1d33';x.fillRect(fx,0,fw,Y(10));x.fillRect(fx,Y(110),fw,Y(10));x.globalAlpha=1;
+    for(let k=0;k<=120;k+=5){if(k===60||k===5||k===115)continue;
+      const dist=Math.abs(k-60)/60,gk=cl((g-dist*.55)/.45);if(gk<=0)continue;
+      const w=(k===10||k===110||k===0||k===120)?Math.max(1.5,4*s):Math.max(1,2.6*s);
+      line(fx+fw/2,Y(k),0,fw/2*ez(gk),w,CH,.92)}
+    const gh=cl(g*1.6-.6);if(gh>0){x.strokeStyle=CH;x.globalAlpha=.8*gh;x.lineWidth=Math.max(.8,1.8*s);x.beginPath();
+      for(let k=11;k<110;k++){if(k%5===0)continue;const yy=Y(k);for(const [a,b] of [[.3,1.1],[22.8,23.8],[29.5,30.5],[52.2,53]]){x.moveTo(X(a),yy);x.lineTo(X(b),yy)}}x.stroke();x.globalAlpha=1}
+    return {fx,fw,fl};
+  }
+  function frame(now){
+    if(done)return;const t=now-T0;
+    const m=ez(cl((t-300)/1100)),g=cl((t-1100)/1200),z=ez(cl((t-2300)/1000));
+    const s=lerp(s0,1,z),F=drawField(s,g);
+    // the mark: rotate 90deg clockwise, stem -> 50 yd line, caps -> sidelines
+    const th=m*Math.PI/2,Rr=lerp(38*u,W0/2,m);
+    const midY=60/120*F.fl,sw=lerp(8*u,Math.max(2,4*s),m);
+    const stemHalf=lerp(38*u,W0/2,m);
+    if(z<=0){
+      line(cx,cy,Math.PI/2+th,stemHalf,sw,CH);
+      const capHalf=lerp(16*u,Hs/2,m);
+      line(cx+Rr*Math.sin(th),cy-Rr*Math.cos(th),th,capHalf,sw,CH);
+      line(cx-Rr*Math.sin(th),cy+Rr*Math.cos(th),th,capHalf,sw,CH);
+    }else{ // carried by the camera from here
+      line(F.fx+F.fw/2,midY,0,F.fw/2,Math.max(2,4*s),CH);
+      line(F.fx,F.fl/2,Math.PI/2,F.fl/2,Math.max(2,4*s),CH);line(F.fx+F.fw,F.fl/2,Math.PI/2,F.fl/2,Math.max(2,4*s),CH);
+    }
+    // ball: the sport's ball spins twice and becomes a football, then settles at the line of scrimmage
+    const bs=lerp(u,1,m);
+    ball.style.transform=`scale(${bs.toFixed(3)}) rotate(${(m*720).toFixed(1)}deg)`;
+    objEl.style.opacity=String(1-cl((m-.35)/.4));fbEl.style.opacity=String(cl((m-.4)/.4));
+    if(t<DUR)requestAnimationFrame(frame);else finish(false);
+  }
+  requestAnimationFrame(frame);
+  const skip=()=>{if(!done)finish(false)};
+  skipB.hidden=false;skipB.onclick=skip;addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});addEventListener('keydown',skip,{once:true});
+  function finish(){done=true;fin()}
+}
+function fin(){
+  document.body.removeAttribute('data-intro');skipB.hidden=true;ball.style.zIndex='';
+  ball.style.transform='';ball.querySelector('.obj').style.opacity='0';ball.querySelector('.fb').style.opacity='1';
+  cv.style.opacity='0';setTimeout(()=>cv.remove(),400);layoutRoutes();
+}
+ball.style.zIndex='22';   // above the intro canvas until the hand-off
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{layoutRoutes();intro()});
+addEventListener('pageshow',ev=>{if(ev.persisted){document.body.removeAttribute('data-intro');cv.remove?.()}});
+}</script></body></html>
