@@ -1,0 +1,8 @@
+{
+  "day": 4,
+  "status": "shipped",
+  "result": "A star-schema warehouse of 5,955 FPL player-gameweeks with an OLAP cube. Points from xG, xA and xGC (shrunk for small samples) against price: the popular picks you're overpaying for are Semenyo (+\u00a32.7m), Cunha (+\u00a32.4m), Tarkowski (+\u00a31.8m), Palmer and Haaland (+\u00a31.7m); the bargains are Barry, Bogle and Le F\u00e9e.",
+  "image": "assets/day04/overpriced_map.png",
+  "alt": "Two pitches: an Overpriced XI and a Bargain XI with prices and how far each is from a fair price",
+  "caption": "FPL gameweeks 1-13, 2026-27."
+}

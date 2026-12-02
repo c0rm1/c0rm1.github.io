@@ -1,0 +1,8 @@
+{
+  "day": 12,
+  "status": "shipped",
+  "result": "A NumPy-only 6-16-1 net on 13,539 club matches: test log loss 0.545, 73.6% accuracy on 1,419 games since July 2024, a dead heat with logistic regression (0.547) and well ahead of Elo (0.600). The loss landscape is one long valley. Champions Cup Round 2: Leinster 94% v Sale, Toulouse 84% at the Lions.",
+  "image": "assets/day12/loss_landscape.png",
+  "alt": "A 3D loss surface with the path gradient descent took down into its valley",
+  "caption": "Training loss on the plane of the weight trajectory's top two principal components."
+}
