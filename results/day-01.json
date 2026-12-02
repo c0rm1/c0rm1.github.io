@@ -1,0 +1,9 @@
+{
+  "day": 1,
+  "status": "shipped",
+  "result": "Claddagh Bowl stream (2 h 36 min, one camera): a motion scan found 107 plays; 686 frames auto-labelled by YOLO11x trained a YOLO11s that finds 96% of players on held-out frames (stock model 91%, mAP50 0.972 -> 0.982); field calibrated to 1.2 yd and carried through the camera's pan. Defensive coverage read is the next step: at 360p the two light kits and the bunched line at the snap still beat the tracker.",
+  "image": "assets/day01/seen.jpg",
+  "reveal": ["assets/day01/raw.jpg", "assets/day01/seen.jpg"],
+  "demo_url": "assets/day01/liquid.mp4",
+  "alt": "A Claddagh Bowl play from the broadcast camera, then the same play with every tracked player boxed and numbered by the fine-tuned model"
+}

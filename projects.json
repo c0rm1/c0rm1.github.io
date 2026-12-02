@@ -26,7 +26,7 @@
       "event": "LA28 flag football debut (series opener)",
       "video": "I turned a flag football stream into NFL tracking data",
       "summary": "One broadcast camera in, Big Data Bowl-style tracking out: detection, a camera-motion chain, a homography to yards, tracking in field space, k-means teams, separation and routes.",
-      "result": "Synthetic validation: median error 0.10 yd, 96% of positions within 1 yd, separation at the throw within 0.07 yd. The real Claddagh League final run is next.",
+      "result": "Claddagh Bowl stream (2 h 36 min, one camera): a motion scan found 107 plays; 686 frames auto-labelled by YOLO11x trained a YOLO11s that finds 96% of players on held-out frames (stock model 91%, mAP50 0.972 -> 0.982); field calibrated to 1.2 yd and carried through the camera's pan. Defensive coverage read is the next step: at 360p the two light kits and the bunched line at the snap still beat the tracker.",
       "skills": [
         "Computer vision",
         "Homography",
@@ -39,7 +39,7 @@
         "Machine Learning",
         "Cloud Computing"
       ],
-      "status": "built",
+      "status": "shipped",
       "play": "assets/flag-play.json",
       "topics": [
         "Computer Vision",
@@ -59,11 +59,12 @@
         "url": "https://www.youtube.com/live/1SRpxftYc9U"
       },
       "repo": "https://github.com/c0rm1/flag-football-footage-tracking",
+      "demo_url": "assets/day01/liquid.mp4",
       "architecture": "https://c0rm1.github.io/assets/arch/day-01.svg",
       "url": null,
       "live": false,
       "opens": "2026-12-02T09:00",
-      "image": "https://c0rm1.github.io/assets/flag-seen.jpg",
+      "image": "https://c0rm1.github.io/assets/day01/seen.jpg",
       "video_url": null
     },
     {
