@@ -282,9 +282,18 @@ for _p in P:
 # ---- results written by each project's publish step (e.g. Day 1: claddagh.py publish) -------
 import json as _json
 from pathlib import Path as _Path
+# A day's results can be committed early: they stay out of every page and feed until its door opens
+# (out date at the release time, Irish time), so the daily rebuild reveals them on the morning of the video.
+import datetime as _dt
+import os as _os
+from zoneinfo import ZoneInfo as _Z
+_now = (_dt.datetime.fromisoformat(_os.environ["WTN_NOW"]).replace(tzinfo=_Z("Europe/Dublin")) if _os.environ.get("WTN_NOW")
+        else _dt.datetime.now(_Z("Europe/Dublin")))
 for _f in sorted((_Path(__file__).parent / "results").glob("day-*.json")):
     _r = _json.loads(_f.read_text())
     _d = _r.pop("day")
     _p = next(x for x in P if x["day"] == _d)
-    _p.update(_r)
+    _opens = _dt.datetime.combine(_dt.date.fromisoformat(_p["out"]), _dt.time(*map(int, BRAND["release_time"].split(":"))), _Z("Europe/Dublin"))
+    if _now >= _opens:
+        _p.update(_r)
 
