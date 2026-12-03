@@ -147,6 +147,7 @@ body[data-live] .route{opacity:1}
 .rider svg{width:100%;height:100%;display:block;overflow:visible}
 .ttl{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:92px;display:grid;gap:var(--s2);transition:opacity .3s;pointer-events:none}
 .ttl h1{font-size:clamp(28px,4vw,48px);color:#fff;max-width:20ch}
+.ttl .sub{margin:0;font-size:clamp(15px,1.6vw,19px);color:#c9d3e1;max-width:40ch}
 .ttl .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
 .ttl,.go{animation:rise .7s 2.6s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -191,7 +192,7 @@ body[data-live] .route.dart{opacity:1}
 .co li[data-done]::after{transform:scaleX(1) rotate(-3deg)}
 @media(max-width:760px){.co{top:84px;right:10px;width:auto;padding:var(--s2) var(--s3);gap:0}.co ol{display:none}.co .left{font-size:34px}}
 body[data-door] .bo{display:none}body[data-door] .bi{animation:none}
-@media(max-width:720px){.ttl{top:84px}}
+@media(max-width:720px){.ttl{top:84px}.stage:has(.co) .ttl{right:132px}}
 @media(prefers-reduced-motion:reduce){.box *{animation-duration:1ms!important;animation-delay:0s!important}}
 """
 
@@ -227,7 +228,9 @@ function dwell(q){
 let W,H,fit,bw,bh,cx,cy,mode='along';const track=$('track');
 function size(){
   W=innerWidth;H=innerHeight;const side=Math.abs(ORI)===90,vw=side?SP.H:SP.W,vh=side?SP.W:SP.H;
-  const aw=DA&&W>760?W-300:W;fit=Math.min(aw*.92/vw,(H-150)/vh);bw=SP.W*fit;bh=SP.H*fit;cx=DA&&W>760?(W-300)/2+12:W/2;cy=H/2;
+  // keep the venue clear of the title: it sits in the space between the title and the 'scroll' hint
+  const tt=document.querySelector('.ttl'),top=tt?tt.offsetTop+tt.offsetHeight+14:75,bot=H-74;
+  const aw=DA&&W>760?W-300:W;fit=Math.min(aw*.92/vw,(bot-top)/vh);bw=SP.W*fit;bh=SP.H*fit;cx=DA&&W>760?(W-300)/2+12:W/2;cy=(top+bot)/2;
   Object.assign(box.style,{width:bw+'px',height:bh+'px',left:(cx-bw/2)+'px',top:(cy-bh/2)+'px'});
   box.style.setProperty('--u',(bw/V.designBoxW).toFixed(4));
   const rp=V.riderPx*(bw/V.designBoxW);Object.assign(rider.style,{width:rp+'px',height:rp+'px',margin:`${-rp/2}px 0 0 ${-rp/2}px`,left:0,top:0});
@@ -322,7 +325,7 @@ function draw(){
 let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 addEventListener('scroll',()=>{p=c01(scrollY/Math.max(1,track.offsetHeight-innerHeight));if(SP.introLap&&!skipLap&&p>0)skipLap=true;req()},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,100)});
-scrollTo(0,0);size();
+scrollTo(0,0);size();if(document.fonts)document.fonts.ready.then(size);
 if(!RM){const t0=performance.now();(function tick(now){it=(now-t0)/1000;draw();if(it<(M.introSpin?M.introSpin.start+M.introSpin.dur+.1:2.6)||(SP.introLap&&!skipLap))requestAnimationFrame(tick)})(t0)}else skipLap=true;
 
 if(!RM){zw.style.transformOrigin=`${cx}px ${cy}px`;const k0=Math.min(4,Math.max(.25,(Math.min(W,H)*.42*.76)/(V.markLen*fit)));
@@ -418,7 +421,7 @@ def venue_html(p, ctx):
 <main class="track" id="track"><div class="stage">
 <div class="zw" id="zw"><div class="box" id="box">{v['venue']}{route_svg(v, ts, key)}</div>
 <div class="rider" id="rider" aria-hidden="true">{rider}</div></div>
-<div class="ttl"><span class="kicker">{kick}</span><h1>{esc(p['title'])}</h1></div>
+<div class="ttl"><span class="kicker">{kick}</span><h1>{esc(p['title'])}</h1>{f'<p class="sub">{esc(p["subtitle"])}</p>' if p.get('subtitle') else ''}</div>
 <span class="go" aria-hidden="true">Scroll to start {ICON['down']}</span>
 {co_html}<ol class="stops" id="stops" aria-label="Stops along the {esc(p['sport'].lower())} route">{''.join(f'<li class="stop">{card_html(t, t["where"])}</li>' for t in T)}</ol>
 <a class="ft" href="{home}" data-back><span>Full time</span>{ICON['up']} Back to the calendar</a>
