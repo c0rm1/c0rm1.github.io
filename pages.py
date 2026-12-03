@@ -561,6 +561,7 @@ html{scroll-snap-type:y proximity}
 .ez.top{top:0}
 .ez.top .kick{display:grid;gap:var(--s3);justify-items:center;max-width:900px}
 .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
+.ez.top .sub{margin:0;font-size:clamp(15px,1.8vw,20px);color:#c9d3e1}
 .ez.top h1{font-size:clamp(30px,5.4vw,64px);color:#fff}
 .ez.top .go{display:inline-flex;gap:var(--s2);align-items:center;font-weight:600;font-size:15px}
 .ez.top .go .icon{animation:nudge 1.6s var(--ease) infinite}
@@ -911,7 +912,7 @@ def project_html(p, ctx):
 <main class="field" id="field">
 {turf_svg()}{yard_numbers()}
 <section class="ez top" aria-labelledby="h1"><div class="kick"><span class="kicker">{dl(p)} · {esc(p['sport'])} · {'Built' if p['status'] != 'planned' else 'Build day'} {esc(fmt(p['build']))} · Video {esc(fmt(p['out']))}</span>
-<h1 id="h1">{esc(p['title'])}</h1><span class="go">Scroll to kick off {ICON['down']}</span></div></section>
+<h1 id="h1">{esc(p['title'])}</h1>{f'<p class="sub">{esc(p["subtitle"])}</p>' if p.get('subtitle') else ''}<span class="go">Scroll to kick off {ICON['down']}</span></div></section>
 <svg class="routes" id="routes" aria-hidden="true"></svg>
 <ol class="tiles" aria-label="Stops down the field">{''.join(tile_html(t) for t in T)}</ol>
 <a class="ez bot" href="{home}" data-back><span class="td"><span class="kicker">Touchdown · {ds(p)} complete</span><span class="big">{ICON['up']} Back to the calendar</span></span></a>

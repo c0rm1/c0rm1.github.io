@@ -73,8 +73,8 @@ def llms_txt():
              *[f"- {w['title']}, {w['org']} ({w['dates']}): {w['text']}" for w in PERSON["other_work"]],
              f"- Education: {PERSON['education']['degree']}, {PERSON['education']['school']} ({PERSON['education']['dates']})",
              "", "## Projects"]
-    lines += [(f"- [{'Project 0 (the site itself)' if p['day'] == 0 else 'Day ' + str(p['day'])}: {p['title']}]({project_url(p)}): " if is_live(p)
-               else f"- Day {p['day']}: {p['title']} (opens {p['out']} {BRAND['release_time']}): ") + f"{p['sport']}. {p['summary']} "
+    lines += [(f"- [{'Project 0 (the site itself)' if p['day'] == 0 else 'Day ' + str(p['day'])}: {p['title']}]({project_url(p)}){' (' + p['subtitle'] + ')' if p.get('subtitle') else ''}: " if is_live(p)
+               else f"- Day {p['day']}: {p['title']}{' (' + p['subtitle'] + ')' if p.get('subtitle') else ''} (opens {p['out']} {BRAND['release_time']}): ") + f"{p['sport']}. {p['summary']} "
               f"Status: {p['status']}. Built {p['build']}, video {p['out']}." for p in P]
     lines += ["", "## Optional", f"- [Full data]({SITE}/projects.json)",
               f"- [Code]({PERSON['github']})"]

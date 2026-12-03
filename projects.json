@@ -22,7 +22,7 @@
       "out": "2026-12-02",
       "sport": "Flag football",
       "slug": "flag-football-tracking",
-      "title": "Flag football: footage to tracking data",
+      "title": "Track Me If You Can",
       "event": "LA28 flag football debut (series opener)",
       "video": "I turned a flag football stream into NFL tracking data",
       "summary": "One broadcast camera in, Big Data Bowl-style tracking out: detection, a camera-motion chain, a homography to yards, tracking in field space, k-means teams, separation and routes.",
@@ -55,6 +55,7 @@
         "American football"
       ],
       "event_name": "Claddagh Bowl",
+      "subtitle": "Flag football: footage to tracking data",
       "sources": [
         {
           "label": "Claddagh Bowl stream (UCD American Football)",
@@ -132,7 +133,7 @@
       "out": "2026-12-03",
       "sport": "Formula 1",
       "slug": "f1-abu-dhabi-telemetry",
-      "title": "Where Abu Dhabi is won: telemetry and tyre deg",
+      "title": "Smooth Operator, Rough Tyres",
       "event": "F1 Abu Dhabi GP, 3 to 6 Dec",
       "video": "Where Abu Dhabi is won: one corner, two drivers",
       "summary": "FastF1 telemetry for two drivers through one corner (braking point, throttle, minimum speed), plus a lap-time degradation model and the pit window it implies.",
@@ -157,6 +158,7 @@
         "Formula 1"
       ],
       "event_name": "Abu Dhabi Grand Prix",
+      "subtitle": "Where Abu Dhabi is won: telemetry and tyre deg",
       "sources": [
         {
           "label": "OpenF1",
@@ -237,7 +239,7 @@
       "out": "2026-12-04",
       "sport": "Basketball",
       "slug": "hoopqueue",
-      "title": "HoopQueue: an async NBA model platform",
+      "title": "Ball Don't Lie, Leads Do",
       "event": "NBA Cup quarter-finals, 4 to 5 Dec",
       "video": "I built the system that runs sports models at scale",
       "summary": "Six Dockerised services: FastAPI, RabbitMQ workers and credits with refunds, serving live win probability, a possession Monte Carlo and Elo. Idempotency keys, a dead-letter queue and race-safe billing.",
@@ -266,6 +268,7 @@
         "Basketball"
       ],
       "event_name": "Emirates NBA Cup quarter-finals",
+      "subtitle": "HoopQueue: an async NBA model platform",
       "sources": [
         {
           "label": "ESPN NBA scoreboard and play-by-play",
@@ -286,7 +289,7 @@
       "out": "2026-12-05",
       "sport": "Football",
       "slug": "fpl-overpriced",
-      "title": "These Premier League players are overpriced",
+      "title": "The Price Is Wrong",
       "event": "Premier League gameweek, 5 to 6 Dec",
       "video": "These Premier League players are overpriced",
       "summary": "A star-schema warehouse of the Fantasy Premier League API with an OLAP cube, then price vs predicted points, with the overpriced players mapped on a pitch.",
@@ -314,6 +317,7 @@
         "Football"
       ],
       "event_name": "Premier League Gameweek 14",
+      "subtitle": "These Premier League players are overpriced",
       "sources": [
         {
           "label": "Fantasy Premier League API",
@@ -334,7 +338,7 @@
       "out": "2026-12-06",
       "sport": "College football",
       "slug": "cfp-decision-tree",
-      "title": "Replacing the playoff committee with a decision tree",
+      "title": "Committee? I Barely Know Her",
       "event": "CFP Selection Sunday, 6 Dec",
       "video": "I replaced the playoff committee with a decision tree",
       "summary": "ID3 and C4.5 by hand, CART, pruning and Naive Bayes, all predicting the 12-team field.",
@@ -359,6 +363,7 @@
         "American football"
       ],
       "event_name": "CFP Selection Sunday",
+      "subtitle": "Replacing the playoff committee with a decision tree",
       "sources": [
         {
           "label": "CollegeFootballData.com",
@@ -379,7 +384,7 @@
       "out": "2026-12-07",
       "sport": "Baseball",
       "slug": "pitch-baskets",
-      "title": "Pitch sequences as shopping baskets",
+      "title": "Customers Who Bought a Slider Also Bought\u2026",
       "event": "MLB Winter Meetings, 7 to 9 Dec",
       "video": "What pitchers buy together: market-basket analysis on pitches",
       "summary": "Apriori and FP-growth on Statcast pitch sequences: which combinations lead to strikeouts.",
@@ -402,6 +407,7 @@
         "Baseball"
       ],
       "event_name": "MLB Winter Meetings",
+      "subtitle": "Pitch sequences as shopping baskets",
       "sources": [
         {
           "label": "Baseball Savant (Statcast)",
@@ -426,7 +432,7 @@
       "out": "2026-12-08",
       "sport": "Football",
       "slug": "offside-edge-cloud",
-      "title": "Semi-automated offside: edge or cloud?",
+      "title": "VAR-iable Latency",
       "event": "Champions League MD6, 8 to 9 Dec",
       "video": "Why offside calls can't wait for the cloud",
       "summary": "A latency simulator and reference architecture for stadium tracking: offloading, the edge continuum and partitions.",
@@ -451,6 +457,7 @@
         "Football"
       ],
       "event_name": "Champions League Matchday 6",
+      "subtitle": "Semi-automated offside: edge or cloud?",
       "sources": [
         {
           "label": "FIFA: semi-automated offside technology",
@@ -471,7 +478,7 @@
       "out": "2026-12-09",
       "sport": "Football",
       "slug": "ucl-outliers",
-      "title": "The weirdest performances in this Champions League",
+      "title": "Sir, This Is a Champions League Outlier",
       "event": "Arsenal v Real Madrid, 9 Dec",
       "video": "The weirdest performances in this Champions League",
       "summary": "Outlier detection plus k-means, PAM, BIRCH, CURE and DBSCAN on player-match profiles.",
@@ -495,6 +502,7 @@
         "Football"
       ],
       "event_name": "Arsenal v Real Madrid",
+      "subtitle": "The weirdest performances in this Champions League",
       "sources": [
         {
           "label": "FBref Champions League stats",
@@ -515,7 +523,7 @@
       "out": "2026-12-10",
       "sport": "American football",
       "slug": "bdb-1-pipeline",
-      "title": "Big Data Bowl 1: 2.2 GB of tracking into a data lake",
+      "title": "Down by the Data Lake",
       "event": "NFL Big Data Bowl 2027 (no live event)",
       "video": "Big Data Bowl diary 1: taming 2 GB of tracking",
       "summary": "Chunked ETL from CSV to partitioned Parquet with quality checks.",
@@ -541,6 +549,7 @@
         "American football"
       ],
       "event_name": "NFL Big Data Bowl 2027",
+      "subtitle": "Big Data Bowl 1: 2.2 GB of tracking into a data lake",
       "sources": [
         {
           "label": "NFL Big Data Bowl 2027 (Kaggle)",
@@ -561,7 +570,7 @@
       "out": "2026-12-11",
       "sport": "Darts",
       "slug": "darts-aiming",
-      "title": "Where should you aim at the dartboard?",
+      "title": "It's a Trap: Treble 20",
       "event": "PDC World Championship starts 11 Dec",
       "video": "Why bad darts players shouldn't aim at treble 20",
       "summary": "A fitted throw-error distribution turns into an expected-score heatmap for every skill level, plus kNN player comparisons.",
@@ -587,6 +596,7 @@
         "Darts"
       ],
       "event_name": "PDC World Darts Championship",
+      "subtitle": "Where should you aim at the dartboard?",
       "sources": [
         {
           "label": "WDF Playing and Tournament Rules (board spec)",
@@ -607,7 +617,7 @@
       "out": "2026-12-12",
       "sport": "Cricket",
       "slug": "t20-chase-svm",
-      "title": "Calling a T20 run chase after 10 overs",
+      "title": "Support Vector Mankad",
       "event": "Big Bash opener in Chennai, 12 Dec",
       "video": "Can a machine call a run chase after 10 overs?",
       "summary": "SVMs with kernels on ball-by-ball data, information-gain and wrapper feature selection, and PCA.",
@@ -630,6 +640,7 @@
         "Cricket"
       ],
       "event_name": "Big Bash League opener",
+      "subtitle": "Calling a T20 run chase after 10 overs",
       "sources": [
         {
           "label": "Cricsheet ball-by-ball data",
@@ -650,7 +661,7 @@
       "out": "2026-12-13",
       "sport": "Rugby",
       "slug": "rugby-nn-landscape",
-      "title": "A neural net from scratch learns rugby",
+      "title": "Gradient Descent Into the Ruck",
       "event": "Champions Cup round 2, 11 to 13 Dec",
       "video": "Watch a neural net learn to predict rugby",
       "summary": "A NumPy MLP with backprop, plus a 3D plot of its loss landscape and the path gradient descent takes through it.",
@@ -675,6 +686,7 @@
         "Rugby"
       ],
       "event_name": "Investec Champions Cup Round 2",
+      "subtitle": "A neural net from scratch learns rugby",
       "sources": [
         {
           "label": "transientlunatic/rugby-data",
@@ -695,7 +707,7 @@
       "out": "2026-12-14",
       "sport": "American football",
       "slug": "fourth-down-evaluation",
-      "title": "Why my fourth-down bot's accuracy is meaningless",
+      "title": "80% Accurate, 100% Punting",
       "event": "NFL Week 15 / Monday Night Football",
       "video": "My fourth-down bot is 80% accurate. Here's why that's meaningless",
       "summary": "The full evaluation toolkit on one model: confusion matrix, PR and ROC, calibration, CV designs, leakage and significance tests.",
@@ -719,6 +731,7 @@
         "American football"
       ],
       "event_name": "NFL Week 15: Monday Night Football",
+      "subtitle": "Why my fourth-down bot's accuracy is meaningless",
       "sources": [
         {
           "label": "nflverse play-by-play",
@@ -739,7 +752,7 @@
       "out": "2026-12-15",
       "sport": "Rugby / GAA",
       "slug": "dublin-bikes-matchday",
-      "title": "What a match does to Dublin's bikes",
+      "title": "Pedal to the Aviva",
       "event": "Aviva and Croke Park fixtures (loose tie)",
       "video": "What a rugby match does to Dublin's bikes",
       "summary": "Hourly Dublin Bikes demand with Open-Meteo weather and stadium fixtures, forecast with bagging, random forests and voting.",
@@ -765,6 +778,7 @@
         "GAA"
       ],
       "event_name": "Match day at the Aviva and Croke Park",
+      "subtitle": "What a match does to Dublin's bikes",
       "sources": [
         {
           "label": "Dublin Bikes (Smart Dublin)",
@@ -790,7 +804,7 @@
       "out": "2026-12-16",
       "sport": "American football",
       "slug": "bdb-2-exploration",
-      "title": "Big Data Bowl 2: exploring combine sprints",
+      "title": "Five-Number Summary, Forty-Yard Dash",
       "event": "NFL Big Data Bowl 2027 (no live event)",
       "video": "Big Data Bowl diary 2: what 40-yard dash data really looks like",
       "summary": "Distributions, skew, transformations and missingness in 10 Hz combine tracking.",
@@ -815,6 +829,7 @@
         "American football"
       ],
       "event_name": "NFL Big Data Bowl 2027",
+      "subtitle": "Big Data Bowl 2: exploring combine sprints",
       "sources": [
         {
           "label": "NFL Big Data Bowl 2027 (Kaggle)",
@@ -835,7 +850,7 @@
       "out": "2026-12-17",
       "sport": "American football",
       "slug": "bdb-3-features",
-      "title": "Big Data Bowl 3: turning sprints into features",
+      "title": "Fast and Featurous",
       "event": "NFL Big Data Bowl 2027 (no live event)",
       "video": "Big Data Bowl diary 3: turning sprints into features",
       "summary": "Acceleration curves and change-of-direction deceleration as leak-free features, compressed with PCA.",
@@ -859,6 +874,7 @@
         "American football"
       ],
       "event_name": "NFL Big Data Bowl 2027",
+      "subtitle": "Big Data Bowl 3: turning sprints into features",
       "sources": [
         {
           "label": "NFL Big Data Bowl 2027 (Kaggle)",
@@ -879,7 +895,7 @@
       "out": "2026-12-18",
       "sport": "College football",
       "slug": "cfp-archetypes",
-      "title": "Every playoff team is one of these types",
+      "title": "Four Kinds of Playoff Team (You Won't Believe #3)",
       "event": "CFP first round, 18 to 19 Dec",
       "video": "Every playoff team is one of these 4 types",
       "summary": "Hierarchical clustering with every linkage, Ward, silhouettes and Gower distance on team styles.",
@@ -902,6 +918,7 @@
         "American football"
       ],
       "event_name": "College Football Playoff first round",
+      "subtitle": "Every playoff team is one of these types",
       "sources": [
         {
           "label": "CollegeFootballData.com",
@@ -922,7 +939,7 @@
       "out": "2026-12-19",
       "sport": "Football",
       "slug": "fpl-recommender",
-      "title": "Treat your FPL team like a stock portfolio",
+      "title": "Stonks: Your FPL Team as a Portfolio",
       "event": "FPL deadline, 19 Dec",
       "video": "Treat your FPL team like a stock portfolio",
       "summary": "'Managers like you also bought\u2026' collaborative filtering, plus a risk/return board of players' volatility, correlation and drawdown.",
@@ -946,6 +963,7 @@
         "Football"
       ],
       "event_name": "Premier League Gameweek 17",
+      "subtitle": "Treat your FPL team like a stock portfolio",
       "sources": [
         {
           "label": "Fantasy Premier League API",
@@ -966,7 +984,7 @@
       "out": "2026-12-20",
       "sport": "American football",
       "slug": "bdb-4-modelling",
-      "title": "Big Data Bowl 4: does combine speed predict anything?",
+      "title": "Speed Kills? The Combine Says Maybe",
       "event": "NFL Sunday, 20 Dec",
       "video": "Big Data Bowl diary 4: does combine speed predict anything?",
       "summary": "Ridge and mixed models with cross-validation linking combine traits to NFL success.",
@@ -990,6 +1008,7 @@
         "American football"
       ],
       "event_name": "NFL Week 16",
+      "subtitle": "Big Data Bowl 4: does combine speed predict anything?",
       "sources": [
         {
           "label": "NFL Big Data Bowl 2027 (Kaggle)",
@@ -1010,7 +1029,7 @@
       "out": "2026-12-21",
       "sport": "Football",
       "slug": "passing-pagerank",
-      "title": "Google's algorithm, run on a football team",
+      "title": "PageRank FC",
       "event": "Ahead of the January window",
       "video": "Google's algorithm, run on a football team",
       "summary": "PageRank and HITS on passing networks, plus TF-IDF mining of transfer rumours.",
@@ -1033,6 +1052,7 @@
         "Football"
       ],
       "event_name": "The January transfer window",
+      "subtitle": "Google's algorithm, run on a football team",
       "sources": [
         {
           "label": "StatsBomb open data",
@@ -1053,7 +1073,7 @@
       "out": "2026-12-22",
       "sport": "American football",
       "slug": "bdb-5-pressure-test",
-      "title": "Big Data Bowl 5: trying to break my own result",
+      "title": "Under Pressure",
       "event": "NFL Big Data Bowl 2027 (no live event)",
       "video": "Big Data Bowl diary 5: trying to break my own result",
       "summary": "Robustness checks and animations.",
@@ -1076,6 +1096,7 @@
         "American football"
       ],
       "event_name": "NFL Big Data Bowl 2027",
+      "subtitle": "Big Data Bowl 5: trying to break my own result",
       "sources": [
         {
           "label": "NFL Big Data Bowl 2027 (Kaggle)",
@@ -1096,7 +1117,7 @@
       "out": "2026-12-23",
       "sport": "American football",
       "slug": "bdb-6-writeup",
-      "title": "Big Data Bowl 6: the submission",
+      "title": "Submitted (final_FINAL_v3)",
       "event": "NFL Big Data Bowl 2027 (no live event)",
       "video": "Big Data Bowl diary 6: submitted",
       "summary": "The Kaggle write-up in research-paper form.",
@@ -1117,6 +1138,7 @@
         "American football"
       ],
       "event_name": "NFL Big Data Bowl 2027",
+      "subtitle": "Big Data Bowl 6: the submission",
       "sources": [
         {
           "label": "NFL Big Data Bowl 2027 (Kaggle)",
@@ -1137,7 +1159,7 @@
       "out": "2026-12-24",
       "sport": "American football",
       "slug": "live-wp-stream",
-      "title": "A live win-probability feed for Christmas Eve",
+      "title": "All I Want for Christmas Is Low Latency",
       "event": "Texans at Eagles, 24 Dec",
       "video": "A live win-probability feed for Christmas Eve football",
       "summary": "Event streaming, caching with consistent hashing, IaC, SLOs and dashboards for a live model feed.",
@@ -1165,6 +1187,7 @@
         "American football"
       ],
       "event_name": "Texans at Eagles, Christmas Eve",
+      "subtitle": "A live win-probability feed for Christmas Eve",
       "sources": [
         {
           "label": "nflverse play-by-play",
@@ -1189,7 +1212,7 @@
       "out": "2026-12-25",
       "sport": "NFL + NBA",
       "slug": "christmas-preview",
-      "title": "Will Soldier Field's wind decide Christmas?",
+      "title": "Baby, It's Windy Outside",
       "event": "Christmas Day: 3 NFL and 5 NBA games",
       "video": "Will Soldier Field's wind decide Christmas?",
       "summary": "A preview app joining the month's models, with Open-Meteo forecasts feeding a weather-aware field-goal model.",
@@ -1217,6 +1240,7 @@
         "Basketball"
       ],
       "event_name": "Christmas Day NFL and NBA",
+      "subtitle": "Will Soldier Field's wind decide Christmas?",
       "sources": [
         {
           "label": "Open-Meteo",
@@ -1241,7 +1265,7 @@
       "out": "2026-12-26",
       "sport": "Football",
       "slug": "next-shot-sequence",
-      "title": "Can an LSTM smell a goal coming?",
+      "title": "Attention Is All You Need (Before a Shot)",
       "event": "Boxing Day: 7 Premier League games",
       "video": "Can an LSTM smell a goal coming?",
       "summary": "'Shot in the next 30 seconds?' from event streams: tree baselines vs MLP, CNN, LSTM, GRU and Transformer, written up as a short paper.",
@@ -1267,6 +1291,7 @@
         "Football"
       ],
       "event_name": "Boxing Day Premier League",
+      "subtitle": "Can an LSTM smell a goal coming?",
       "sources": [
         {
           "label": "StatsBomb open data",

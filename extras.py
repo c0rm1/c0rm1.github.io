@@ -299,3 +299,32 @@ GLOSSARY = {
          ("Leakage", "Features that contain information from after the snap.",
           "Inflates AUC to 0.997: a model that can't work in real time.")],
 }
+
+# ---- the project names: a pun or a reference per day; the plain description becomes the subtitle --
+NAME = {
+    1: "Track Me If You Can",
+    2: "Smooth Operator, Rough Tyres",
+    3: "Ball Don't Lie, Leads Do",
+    4: "The Price Is Wrong",
+    5: "Committee? I Barely Know Her",
+    6: "Customers Who Bought a Slider Also Bought…",
+    7: "VAR-iable Latency",
+    8: "Sir, This Is a Champions League Outlier",
+    9: "Down by the Data Lake",
+    10: "It's a Trap: Treble 20",
+    11: "Support Vector Mankad",
+    12: "Gradient Descent Into the Ruck",
+    13: "80% Accurate, 100% Punting",
+    14: "Pedal to the Aviva",
+    15: "Five-Number Summary, Forty-Yard Dash",
+    16: "Fast and Featurous",
+    17: "Four Kinds of Playoff Team (You Won't Believe #3)",
+    18: "Stonks: Your FPL Team as a Portfolio",
+    19: "Speed Kills? The Combine Says Maybe",
+    20: "PageRank FC",
+    21: "Under Pressure",
+    22: "Submitted (final_FINAL_v3)",
+    23: "All I Want for Christmas Is Low Latency",
+    24: "Baby, It's Windy Outside",
+    25: "Attention Is All You Need (Before a Shot)",
+}
