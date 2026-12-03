@@ -39,9 +39,10 @@ MOTION = {
     "baseball": {"orient": -90, "cam": "follow", "stops": "waypoints", "hideStem": True, "zoomOutFrom": 5,
                  "play": [[120.5, 350], [60, 350], [123.6, 413.6], [187.3, 350], [123.6, 286.4], [60, 350], [235, 350], [388, 350]],
                  "names": ["Pitcher's mound", "Home plate", "First base", "Second base", "Third base", "Home plate", "Deep centre", "Over the wall"]},
-    # 301 checkout, clockwise round the board, finishing on a double. radius: treble 309, outer single 400, double 498
+    # 301 checkout, clockwise round the board, finishing on the bull (a double). radius: treble 309, outer single 400, double 498
     "dart": {"cam": "rotate", "zoomIn": 2.4, "start": 301,
-             "throws": [["T20", 20, 3], ["T18", 18, 3], ["T13", 13, 3], ["T10", 10, 3], ["T17", 17, 3], ["19", 19, 1], ["16", 16, 1], ["D16", 16, 2]]},
+             "hideStem": True,   # the mark's upright would read as a line down the middle of the board
+             "throws": [["T20", 20, 3], ["T18", 18, 3], ["T13", 13, 3], ["T10", 10, 3], ["T17", 17, 3], ["3", 3, 1], ["14", 14, 1], ["Bull", 25, 2]]},
     "wheel": {"hold": .18, "snap": False},
 }
 DART_ORDER = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5]
@@ -49,17 +50,23 @@ DART_R = {1: 400, 2: 498, 3: 309}
 
 
 def darts(m):
-    """Angle (degrees clockwise from the top, unwrapped so the board only turns one way), radius and score per throw."""
+    """Angle (degrees clockwise from the top, unwrapped so the board only turns one way), radius and score per throw.
+    The bull (25, double = 50) sits at the centre, so it keeps the previous angle and the board doesn't spin for it."""
     out, prev, left = [], None, m["start"]
     for lab, num, mult in m["throws"]:
-        a = DART_ORDER.index(num) * 18
-        while prev is not None and a < prev:
-            a += 360
+        if num == 25:
+            a, r = (prev if prev is not None else 0), 0
+            name = "Bullseye" if mult == 2 else "Outer bull"
+        else:
+            a = DART_ORDER.index(num) * 18
+            while prev is not None and a < prev:
+                a += 360
+            r = DART_R[mult]
+            name = {1: "Single", 2: "Double", 3: "Treble"}[mult] + f" {num}"
         prev = a
         left -= num * mult
-        out.append({"label": lab, "a": a, "r": DART_R[mult], "pts": num * mult, "left": left,
-                    "name": {1: "Single", 2: "Double", 3: "Treble"}[mult] + f" {num}"})
-    assert out[-1]["left"] == 0 and m["throws"][-1][2] == 2, "the last dart must check out on a double"
+        out.append({"label": lab, "a": a, "r": r, "pts": num * mult, "left": left, "name": name})
+    assert out[-1]["left"] == 0 and m["throws"][-1][2] == 2, "the last dart must check out on a double (the bull counts)"
     return out
 
 
