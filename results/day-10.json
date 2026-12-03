@@ -4,5 +4,6 @@
   "result": "Treat a throw as a Gaussian cloud and blur the board by it: treble 20 stops being the best aim at about a 59 three-dart average. Below that, aim at the 19 (pub players gain 2.7 points a visit), then drift left of the bull. Bayes estimates a player's accuracy from 15 darts' scores alone.",
   "image": "assets/day10/where_to_aim.png",
   "alt": "Three dartboard heatmaps of expected score for a pro, a pub player and a beginner, with the best aim point starred",
-  "caption": "Expected score of every aim point for three skill levels."
+  "caption": "Expected score of every aim point for three skill levels.",
+  "repo": "https://github.com/c0rm1/darts-where-to-aim"
 }

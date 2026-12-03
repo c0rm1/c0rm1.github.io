@@ -1,0 +1,9 @@
+{
+  "day": 13,
+  "status": "shipped",
+  "result": "A bot that never goes for it on fourth down is 77% accurate in 2025 and knows nothing (kappa 0). Logistic regression: 81%, kappa 0.52. Gradient boosting: 91%, kappa 0.75, AUC 0.963. Post-snap stats leak (AUC 0.997), coaches' go rate rose from 16% to 23%, and McNemar confirms that boosting really is better (p < 1e-30).",
+  "image": "assets/day13/accuracy_is_meaningless.png",
+  "alt": "Two confusion matrices and a ROC curve contrasting an always-kick bot with a gradient-boosting model",
+  "caption": "Fourth downs 2019-2025, tested on 2025.",
+  "repo": "https://github.com/c0rm1/fourth-down-evaluation"
+}

@@ -4,5 +4,6 @@
   "result": "An offside check (21 MB, 2.7 TFLOP) takes 62 ms at a stadium edge rack and 189 ms in the nearest cloud. Distance barely matters (London to Frankfurt adds 10 ms); the uplink does (168 ms of transfer at 1 Gbps). A 15-minute outage delays waiting-for-the-cloud verdicts by up to 8 minutes, and edge verdicts by none.",
   "image": "assets/day07/latency_by_tier.png",
   "alt": "Stacked bars of propagation, transfer, queueing and compute time at five tiers from camera to central cloud",
-  "caption": "Monte Carlo latency model, Emirates Stadium."
+  "caption": "Monte Carlo latency model, Emirates Stadium.",
+  "repo": "https://github.com/c0rm1/offside-edge-vs-cloud"
 }
