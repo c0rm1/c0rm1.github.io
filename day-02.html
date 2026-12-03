@@ -285,6 +285,7 @@ function cam(){
     }
   }
   // the venue turns from the upright mark into its playing direction, in step with the stem
+  if(M.introSpin&&!RM){const S=M.introSpin,u=c01((clock-S.start)/S.dur);spin+=360*S.turns*(1-Math.pow(1-u,4))-(u>0?360*S.turns:0)}
   const ori=RM?ORI:ORI*ease(c01((clock-.6)/1));
   const rot=ori+spin,ra=rot*Math.PI/180,ca=Math.cos(ra),sa=Math.sin(ra);
   const vx=(tgt[0]-mid[0])*fit,vy=(tgt[1]-mid[1])*fit;
@@ -310,7 +311,7 @@ function draw(){
   rider.style.opacity=c.ballOn;if(rider.firstElementChild)rider.firstElementChild.style.transform=`rotate(${c.ballRot.toFixed(1)}deg)`;
   document.body.toggleAttribute('data-live',c.live);document.body.toggleAttribute('data-scrolled',p>.0005);
   document.body.toggleAttribute('data-end',c.live&&c.q>.985);
-  if(M.hideStem)document.body.toggleAttribute('data-nostem',c.clock>2.2);
+  if(M.hideStem)document.body.toggleAttribute('data-nostem',c.clock>(M.hideStemAt??2.2));
   routeP.style.strokeDashoffset=(1-c.pos).toFixed(4);
   marks.forEach((m,i)=>m.classList.toggle('hit',c.live&&c.pos>=V.t[i]-.004));
   document.querySelectorAll('.hitm').forEach((m,i)=>m.classList.toggle('hit',c.live&&c.pos>=V.t[i]-.004));
@@ -338,7 +339,7 @@ let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 addEventListener('scroll',()=>{p=c01(scrollY/Math.max(1,track.offsetHeight-innerHeight));if(SP.introLap&&!skipLap&&p>0)skipLap=true;req()},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,100)});
 scrollTo(0,0);size();
-if(!RM){const t0=performance.now();(function tick(now){it=(now-t0)/1000;draw();if(it<2.6||(SP.introLap&&!skipLap))requestAnimationFrame(tick)})(t0)}else skipLap=true;
+if(!RM){const t0=performance.now();(function tick(now){it=(now-t0)/1000;draw();if(it<(M.introSpin?M.introSpin.start+M.introSpin.dur+.1:2.6)||(SP.introLap&&!skipLap))requestAnimationFrame(tick)})(t0)}else skipLap=true;
 
 if(!RM){zw.style.transformOrigin=`${cx}px ${cy}px`;const k0=Math.min(4,Math.max(.25,(Math.min(W,H)*.42*.76)/(V.markLen*fit)));
   zw.animate([{transform:`scale(${k0})`},{transform:`scale(${k0})`,offset:.375},{transform:'scale(1)'}],{duration:1600,easing:'cubic-bezier(.6,0,.2,1)'})}
