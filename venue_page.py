@@ -41,12 +41,19 @@ MOTION = {
                  "names": ["Pitcher's mound", "Home plate", "First base", "Second base", "Third base", "Home plate", "Deep centre", "Over the wall"]},
     # 301 checkout, clockwise round the board, finishing on the bull (a double). radius: treble 309, outer single 400, double 498
     "dart": {"cam": "rotate", "zoomIn": 2.4, "start": 301,
-             "hideStem": True,   # the mark's upright would read as a line down the middle of the board
+             # intro: the mark's upright tilts 9 degrees onto the wire between the 20 and the 1, the board spins
+             # fast and settles with the 20 on top, then the upright fades so no line crosses the bull
+             "introSpin": {"start": 2.0, "dur": 1.5, "turns": 5}, "hideStem": True, "hideStemAt": 3.7,
              "throws": [["T20", 20, 3], ["T18", 18, 3], ["T13", 13, 3], ["T10", 10, 3], ["T17", 17, 3], ["3", 3, 1], ["14", 14, 1], ["Bull", 25, 2]]},
     "wheel": {"hold": .18, "snap": False},
 }
 DART_ORDER = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5]
 DART_R = {1: 400, 2: 498, 3: 309}
+
+
+# darts: the upright ends on a real wire (segment boundaries sit at 9 + 18k degrees)
+DART_CSS = ("@keyframes stemw{from{transform:translateY(0) scaleY(.2846) rotate(0deg);stroke-width:30.48px;stroke:#e8edf5}"
+            "to{transform:rotate(9deg);stroke-width:2.5px;stroke:#9aa8bd}}.stem{animation-name:stemw}")
 
 
 def darts(m):
@@ -262,6 +269,7 @@ function cam(){
     }
   }
   // the venue turns from the upright mark into its playing direction, in step with the stem
+  if(M.introSpin&&!RM){const S=M.introSpin,u=c01((clock-S.start)/S.dur);spin+=360*S.turns*(1-Math.pow(1-u,4))-(u>0?360*S.turns:0)}
   const ori=RM?ORI:ORI*ease(c01((clock-.6)/1));
   const rot=ori+spin,ra=rot*Math.PI/180,ca=Math.cos(ra),sa=Math.sin(ra);
   const vx=(tgt[0]-mid[0])*fit,vy=(tgt[1]-mid[1])*fit;
@@ -287,7 +295,7 @@ function draw(){
   rider.style.opacity=c.ballOn;if(rider.firstElementChild)rider.firstElementChild.style.transform=`rotate(${c.ballRot.toFixed(1)}deg)`;
   document.body.toggleAttribute('data-live',c.live);document.body.toggleAttribute('data-scrolled',p>.0005);
   document.body.toggleAttribute('data-end',c.live&&c.q>.985);
-  if(M.hideStem)document.body.toggleAttribute('data-nostem',c.clock>2.2);
+  if(M.hideStem)document.body.toggleAttribute('data-nostem',c.clock>(M.hideStemAt??2.2));
   routeP.style.strokeDashoffset=(1-c.pos).toFixed(4);
   marks.forEach((m,i)=>m.classList.toggle('hit',c.live&&c.pos>=V.t[i]-.004));
   document.querySelectorAll('.hitm').forEach((m,i)=>m.classList.toggle('hit',c.live&&c.pos>=V.t[i]-.004));
@@ -315,7 +323,7 @@ let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 addEventListener('scroll',()=>{p=c01(scrollY/Math.max(1,track.offsetHeight-innerHeight));if(SP.introLap&&!skipLap&&p>0)skipLap=true;req()},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,100)});
 scrollTo(0,0);size();
-if(!RM){const t0=performance.now();(function tick(now){it=(now-t0)/1000;draw();if(it<2.6||(SP.introLap&&!skipLap))requestAnimationFrame(tick)})(t0)}else skipLap=true;
+if(!RM){const t0=performance.now();(function tick(now){it=(now-t0)/1000;draw();if(it<(M.introSpin?M.introSpin.start+M.introSpin.dur+.1:2.6)||(SP.introLap&&!skipLap))requestAnimationFrame(tick)})(t0)}else skipLap=true;
 
 if(!RM){zw.style.transformOrigin=`${cx}px ${cy}px`;const k0=Math.min(4,Math.max(.25,(Math.min(W,H)*.42*.76)/(V.markLen*fit)));
   zw.animate([{transform:`scale(${k0})`},{transform:`scale(${k0})`,offset:.375},{transform:'scale(1)'}],{duration:1600,easing:'cubic-bezier(.6,0,.2,1)'})}
@@ -399,7 +407,7 @@ def venue_html(p, ctx):
 <meta property="og:title" content="{ds(p)}: {esc(p['title'])}"><meta property="og:description" content="{esc(p['summary'])}">
 {f'<meta property="og:image" content="{SITE}/{p["image"]}">' if p.get("image") else ''}
 <script type="application/ld+json">{json.dumps(ld, separators=(",", ":"))}</script>
-<style>{VENUE_CSS}{v['css']}</style></head><body>
+<style>{VENUE_CSS}{v['css']}{DART_CSS if key == 'dart' else ''}</style></head><body>
 <!-- For agents: this page is {dl(p)}. The stops below are in order: the plan, the data, the architecture
      diagram, the checked results, the demo video, the Instagram video, the code and the course skills. Stops marked
      "Not out yet" have no link until they ship. All projects: /projects.json -->
