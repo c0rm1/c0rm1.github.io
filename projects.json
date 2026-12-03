@@ -98,12 +98,12 @@
         "Formula 1"
       ],
       "result": "Verstappen's 0.201 s pole: the biggest swing is the 66 km/h hairpin at the end of the long straight, where he brakes ~14 m later and gains 0.21 s. Medium tyres fade +0.095 s/lap, Hards +0.048 s/lap (t = 19 and 22; the Soft's 17 laps can't be trusted). One-stop window: laps 19-26 Medium\u2192Hard (pit loss 23.3 s); teams actually stopped on lap 16.",
+      "repo": "https://github.com/c0rm1/f1-abu-dhabi-telemetry-deg",
       "architecture": null,
       "url": "https://c0rm1.github.io/day-02.html",
       "live": true,
       "opens": "2026-12-03T09:00",
       "image": "https://c0rm1.github.io/assets/day02/corner.png",
-      "repo": null,
       "video_url": null
     },
     {
