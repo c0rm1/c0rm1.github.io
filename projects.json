@@ -98,8 +98,8 @@
         "Formula 1"
       ],
       "architecture": null,
-      "url": null,
-      "live": false,
+      "url": "https://c0rm1.github.io/day-02.html",
+      "live": true,
       "opens": "2026-12-03T09:00",
       "image": null,
       "repo": null,
