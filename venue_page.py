@@ -4,7 +4,7 @@ The project's tiles sit on the route, joined by a line that draws as the ball tr
 import json
 from pathlib import Path
 
-from pages import dl, ds, BASE_CSS, HEAD, ICON, ball_of, esc, mark, tiles_for, card_html, FIELD_CSS_SHARED
+from pages import gl_dialog, dl, ds, BASE_CSS, HEAD, ICON, ball_of, esc, mark, tiles_for, card_html, FIELD_CSS_SHARED
 
 VENUES = json.loads((Path(__file__).parent / "venues" / "venues.json").read_text())
 # hand-drawn balls (100x100) that replace the design's: a white match ball for football, a sliotar for GAA
@@ -320,7 +320,7 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('[data-lb]');if
 lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target.closest('[data-close]'))lb.close()});
 function back(ev){if(ev){if(ev.metaKey||ev.ctrlKey)return;ev.preventDefault()}ss.set('wtn-back',V.day);location.href=V.home}
 document.querySelectorAll('[data-back]').forEach(a=>a.addEventListener('click',back));
-addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!lb.open)back()});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.querySelector('dialog[open]'))back()});
 }"""
 
 
@@ -409,5 +409,6 @@ def venue_html(p, ctx):
 <a class="ft" href="{home}" data-back><span>Full time</span>{ICON['up']} Back to the calendar</a>
 </div></main>
 <dialog class="lb" id="lb" aria-label="Enlarged image"><div class="lbbar"><b class="lbt wm" style="font-size:22px"></b><button data-close aria-label="Close">{ICON['x']}</button></div><img alt=""></dialog>
+{gl_dialog(p)}
 <script type="application/json" id="vd">{vd}</script>
 <script>{VENUE_JS}</script></body></html>"""

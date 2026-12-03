@@ -1,0 +1,11 @@
+{
+  "day": 3,
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day03/infographic.mp4"
+    }
+  ],
+  "demo_url": "assets/day03/infographic.mp4",
+  "repo": "https://github.com/c0rm1/nba-cup-hoopqueue"
+}

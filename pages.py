@@ -522,6 +522,19 @@ a.card:active{transform:scale(.97)}
 .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .card .tags{margin-top:var(--s1)}
 .card .tag{border-color:#dfe4ec;color:#3a4a63}
+.card .ctas{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:var(--s1)}
+.card .ctas .cta{margin:0;color:#10223a;text-decoration:none;border-bottom:1px solid transparent;background:none;border-top:0;border-left:0;border-right:0;padding:0;font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.card .ctas .cta:hover{color:#c63d08;border-bottom-color:currentColor}
+.card a.thumb{display:block}
+dialog.gl{border:0;border-radius:var(--r);padding:var(--s5);max-width:min(720px,94vw);max-height:86svh;overflow:auto;background:#fff;color:#10223a}
+dialog.gl::backdrop{background:rgb(8 14 24/.82)}
+dialog.gl[open]{animation:pop .32s var(--spring)}
+dialog.gl .glbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+dialog.gl .glbar button{width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r);border:1px solid #dfe4ec;background:transparent;color:#10223a}
+dialog.gl dl{margin:0;display:grid;gap:var(--s3)}
+dialog.gl dt{font-weight:700;font-size:17px}
+dialog.gl dd{margin:2px 0 0;font-size:15px;line-height:1.5;color:#3a4a63}
+dialog.gl dd .why{display:block;margin-top:2px;color:#c63d08}
 .card.pend{background:rgb(12 21 34/.78);color:var(--chalk);border:1px dashed #3a4d6b;border-top:4px solid #3a4d6b;box-shadow:none;backdrop-filter:blur(2px)}
 .card.pend .k{color:#9aa8bd}.card.pend p{color:#9aa8bd}.card.pend .cta{color:#9aa8bd;font-weight:400}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:90svh;color:var(--chalk);overflow:visible}
@@ -655,7 +668,7 @@ lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target.closest('[data-clo
 /* ---------- back to the calendar (end zone, X, Esc) ---------- */
 function back(ev){if(ev){if(ev.metaKey||ev.ctrlKey)return;ev.preventDefault()}ss.set('wtn-back',D.day);location.href=D.home}
 document.querySelectorAll('[data-back]').forEach(a=>a.addEventListener('click',back));
-addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!lb.open&&!document.body.hasAttribute('data-intro'))back()});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.querySelector('dialog[open]')&&!document.body.hasAttribute('data-intro'))back()});
 
 /* ---------- intro: the mark pops out into the field ---------- */
 // I-beam stem turns 90 degrees into the 50-yard line, the caps swing out into the sidelines,
@@ -740,21 +753,22 @@ def yard_label(y):
 def tiles_for(p, fmt, arch_href, repo_base):
     built = p["status"] != "planned"
     T = []
-    T.append(dict(icon="q", kind="The plan", title=f"Timed for {p['event']}", body=p["summary"]))
-    src = p.get("source")
-    T.append(dict(icon="db", kind="The data", title=src["label"] if src else "Data source",
-                  body="The raw input this project runs on." if src else f"Picked and documented on build day, {fmt(p['build'])}.",
-                  href=src["url"] if src else None, cta="Watch the source" if src else None, ext=True))
-    T.append(dict(icon="arch", kind="Architecture", title="How it fits together",
-                  body="Every stage from raw input to the numbers in the video, on one diagram." if arch_href else f"The diagram lands with the build, {fmt(p['build'])}.",
+    T.append(dict(icon="q", kind="The event", title=p.get("event_name") or p["event"], body=p["summary"]))
+    srcs = p.get("sources") or ([p["source"]] if p.get("source") else [])
+    T.append(dict(icon="db", kind="The data", title="Data sources" if len(srcs) != 1 else srcs[0]["label"],
+                  body="", links=[dict(label=s["label"], href=s["url"], ext=True) for s in srcs],
+                  pend_body="Sources are linked when the project is built."))
+    T.append(dict(icon="arch", kind="Architecture", title="How the system fits together",
+                  body="From the data source to the numbers in the video, as one flow chart." if arch_href else f"The diagram lands with the build, {fmt(p['build'])}.",
                   href=arch_href, cta="Open the diagram", lb="Architecture", alt=f"Architecture diagram for {ds(p)}: {p['title']}"))
     T.append(dict(icon="check", kind="Checked", title="Why trust these numbers?",
                   body=p.get("result") or f"Results and the validation behind them land {fmt(p['build'])}.",
                   href=p.get("image") if built and p.get("image") else None, img=p.get("image") if built else None,
-                  cta="See the output", lb="Output", alt=p.get("alt", "")))
-    T.append(dict(icon="play", kind="Demo", title="Demo video", body="A walkthrough of the pipeline running end to end.",
-                  href=p.get("demo_url"), cta="Watch the demo", ext=True,
-                  pend_body=f"Recorded once the final run is done." if built else f"Recorded on build day, {fmt(p['build'])}."))
+                  cta="See the output", lb="Output", alt=p.get("alt", ""), terms=bool(p.get("glossary"))))
+    demos = p.get("demos") or ([dict(label="Watch the demo", url=p["demo_url"])] if p.get("demo_url") else [])
+    T.append(dict(icon="play", kind="Demo", title="Demo video", body="The project explained in under a minute: the data, the method and what it found.",
+                  links=[dict(label=d["label"], href=d["url"], ext=True) for d in demos],
+                  pend_body=f"Released with the project, {fmt(p['out'])} at 09:00." if built else f"Made on build day, {fmt(p['build'])}."))
     T.append(dict(icon="insta", kind="Instagram", title=p["video"], body="The short for the account, timed for the event.",
                   href=p.get("video_url"), cta="Watch on Instagram", ext=True,
                   pend_body=f"Goes out {fmt(p['out'])} at 09:00, the day of the event."))
@@ -776,20 +790,35 @@ def tile_html(t):
 
 
 def card_html(t, label):
-    linked = bool(t.get("href"))
-    pend = not linked and ("pend_body" in t or t.get("cta"))
+    links = t.get("links")
+    multi = links is not None or t.get("terms")
+    linked = bool(t.get("href")) or bool(links)
+    pend = not linked and ("pend_body" in t or t.get("cta") or links is not None)
     body = t["body"] if linked or "pend_body" not in t else t["pend_body"]
     k = f'<span class="k">{ICON[t["icon"]]}{esc(label)} · {esc(t["kind"])}</span>'
-    inner = k + f'<h2>{esc(t["title"])}</h2><p>{esc(body)}</p>'
+    inner = k + f'<h2>{esc(t["title"])}</h2>' + (f'<p>{esc(body)}</p>' if body else "")
+    lbattrs = (f' data-lb="{esc(t["lb"])}" data-alt="{esc(t.get("alt", ""))}"' if t.get("lb") else "") + \
+              (' target="_blank" rel="noopener"' if t.get("ext") else "")
     if t.get("img"):
-        inner += f'<span class="thumb"><img src="{esc(t["img"])}" alt="{esc(t.get("alt", ""))}" loading="lazy"></span>'
+        img = f'<img src="{esc(t["img"])}" alt="{esc(t.get("alt", ""))}" loading="lazy">'
+        inner += (f'<a class="thumb" href="{esc(t["href"])}"{lbattrs}>{img}</a>' if multi and t.get("href")
+                  else f'<span class="thumb">{img}</span>')
     if t.get("tags"):
         inner += '<span class="tags">' + "".join(f'<span class="tag">{esc(s)}</span>' for s in t["tags"]) + "</span>"
-    if linked:
+    if multi and not pend:
+        row = []
+        if t.get("href") and not links:
+            row.append(f'<a class="cta" href="{esc(t["href"])}"{lbattrs}>{esc(t["cta"])} {ICON["ext"] if t.get("ext") else "→"}</a>')
+        for l in links or []:
+            row.append(f'<a class="cta" href="{esc(l["href"])}"' + (' target="_blank" rel="noopener"' if l.get("ext") else "") +
+                       f'>{esc(l["label"])} {ICON["ext"] if l.get("ext") else "→"}</a>')
+        if t.get("terms"):
+            row.append(f'<button type="button" class="cta gl-open" data-gl>{ICON["q"]} What the terms mean</button>')
+        inner += '<span class="ctas">' + "".join(row) + "</span>"
+        card = f'<div class="card">{inner}</div>'
+    elif linked:
         inner += f'<span class="cta">{esc(t["cta"])} {ICON["ext"] if t.get("ext") else "→"}</span>'
-        attrs = (f' data-lb="{esc(t["lb"])}" data-alt="{esc(t.get("alt", ""))}"' if t.get("lb") else "") + \
-                (' target="_blank" rel="noopener"' if t.get("ext") else "")
-        card = f'<a class="card" href="{esc(t["href"])}"{attrs}>{inner}</a>'
+        card = f'<a class="card" href="{esc(t["href"])}"{lbattrs}>{inner}</a>'
     elif pend:
         inner += f'<span class="cta">{ICON["lock"]} Not out yet</span>'
         card = f'<div class="card pend">{inner}</div>'
@@ -891,11 +920,25 @@ def project_html(p, ctx):
 <div class="ball" id="ball" aria-hidden="true">{football_svg(ball_of(p))}</div>
 <canvas id="intro" aria-hidden="true"></canvas><button class="skip" id="skip" hidden>Skip intro</button>
 <dialog class="lb" id="lb" aria-label="Enlarged image"><div class="lbbar"><b class="lbt wm" style="font-size:22px"></b><button data-close aria-label="Close">{ICON['x']}</button></div><img alt=""></dialog>
+{gl_dialog(p)}
 <script type="application/json" id="pd">{pd}</script>
 <script>{FIELD_JS}</script></body></html>"""
 
 
 # ---------- architecture diagram (standalone SVG, opens in the lightbox) ----------------------------------
+def gl_dialog(p):
+    """The glossary behind 'Why trust these numbers?': every term, what it means and why it matters."""
+    G = p.get("glossary")
+    if not G:
+        return ""
+    items = "".join(f'<dt>{esc(g["term"])}</dt><dd>{esc(g["means"])}<span class="why">Why it matters: {esc(g["why"])}</span></dd>' for g in G)
+    return (f'<dialog class="gl" id="gl" aria-labelledby="glh"><div class="glbar"><b class="wm" id="glh" style="font-size:22px">'
+            f'What the terms mean</b><button data-glclose aria-label="Close">{ICON["x"]}</button></div><dl>{items}</dl></dialog>'
+            '<script>(()=>{const g=document.getElementById("gl");'
+            'document.addEventListener("click",e=>{if(e.target.closest("[data-gl]")){e.preventDefault();g.showModal()}});'
+            'g.addEventListener("click",e=>{if(e.target===g||e.target.closest("[data-glclose]"))g.close()})})()</script>')
+
+
 def arch_svg(p):
     A = p["arch"]
     bw, bh, gx, gy, pad = 210, 68, 70, 56, 32

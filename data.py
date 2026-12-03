@@ -238,8 +238,12 @@ ARCH = {
         "edges": [("cli", "job", "POST /jobs"), ("job", "acc", "charge"), ("job", "mdl", "validate"),
                   ("job", "mq", "publish"), ("mq", "dlq", "reject"), ("mq", "wrk", ""), ("wrk", "run", "")]},
 }
+from extras import ARCH as _ARCH2, EVENT_NAME, SOURCES, GLOSSARY
+ARCH.update({k: v for k, v in _ARCH2.items() if k not in ARCH})
 for _p in P:
     _p["arch"] = ARCH.get(_p["day"])
+    _p["event_name"] = EVENT_NAME.get(_p["day"], _p["event"])
+    _p["sources"] = [{"label": l, "url": u} for l, u in SOURCES.get(_p["day"], [])]
 P[0]["source"] = {"label": "Claddagh League final, UCD American Football stream", "url": "https://www.youtube.com/live/1SRpxftYc9U"}
 P[13]["ball"] = "gaelic"   # Croke Park / Aviva match day
 
@@ -296,4 +300,9 @@ for _f in sorted((_Path(__file__).parent / "results").glob("day-*.json")):
     _opens = _dt.datetime.combine(_dt.date.fromisoformat(_p["out"]), _dt.time(*map(int, BRAND["release_time"].split(":"))), _Z("Europe/Dublin"))
     if (_d in {int(x) for x in _os.environ['WTN_OPEN'].split(',')}) if _os.environ.get('WTN_OPEN') else _now >= _opens:
         _p.update(_r)
+# the glossary quotes results, so it opens with the door too
+for _p in P:
+    _o = _dt.datetime.combine(_dt.date.fromisoformat(_p["out"]), _dt.time(*map(int, BRAND["release_time"].split(":"))), _Z("Europe/Dublin"))
+    if (_p["day"] in {int(x) for x in _os.environ['WTN_OPEN'].split(',')}) if _os.environ.get('WTN_OPEN') else _now >= _o:
+        _p["glossary"] = [{"term": a, "means": b, "why": c} for a, b, c in GLOSSARY.get(_p["day"], [])]
 
