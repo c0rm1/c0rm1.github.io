@@ -169,6 +169,8 @@ def is_live(p):
     from zoneinfo import ZoneInfo
     if p.get("page") is False:
         return False
+    if os.environ.get("WTN_OPEN"):          # local previews only: open exactly these days, e.g. WTN_OPEN=1,2,4
+        return p["day"] in {int(x) for x in os.environ["WTN_OPEN"].split(",")}
     return dt.datetime.combine(dt.date.fromisoformat(p["out"]), RELEASE, ZoneInfo("Europe/Dublin")) <= NOW
 
 
