@@ -294,6 +294,6 @@ for _f in sorted((_Path(__file__).parent / "results").glob("day-*.json")):
     _d = _r.pop("day")
     _p = next(x for x in P if x["day"] == _d)
     _opens = _dt.datetime.combine(_dt.date.fromisoformat(_p["out"]), _dt.time(*map(int, BRAND["release_time"].split(":"))), _Z("Europe/Dublin"))
-    if _now >= _opens:
+    if (_d in {int(x) for x in _os.environ['WTN_OPEN'].split(',')}) if _os.environ.get('WTN_OPEN') else _now >= _opens:
         _p.update(_r)
 
