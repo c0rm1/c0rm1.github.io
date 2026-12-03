@@ -54,12 +54,71 @@
       "sports": [
         "American football"
       ],
+      "event_name": "Claddagh Bowl",
+      "sources": [
+        {
+          "label": "Claddagh Bowl stream (UCD American Football)",
+          "url": "https://www.youtube.com/live/1SRpxftYc9U"
+        }
+      ],
       "source": {
         "label": "Claddagh League final, UCD American Football stream",
         "url": "https://www.youtube.com/live/1SRpxftYc9U"
       },
       "repo": "https://github.com/c0rm1/flag-football-footage-tracking",
       "demo_url": "assets/day01/liquid.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day01/infographic.mp4"
+        },
+        {
+          "label": "Watch the tracking demo",
+          "url": "assets/day01/liquid.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Detection",
+          "means": "Finding every player in a frame and drawing a box round them.",
+          "why": "Everything downstream (tracking, speed, separation) only exists for players the detector finds."
+        },
+        {
+          "term": "Recall (players found)",
+          "means": "Share of real players the model boxes: 96% here, against 91% for the stock model.",
+          "why": "A missed player is a gap in the tracking data that has to be filled or dropped."
+        },
+        {
+          "term": "mAP50",
+          "means": "Mean average precision when a box counts as correct if it overlaps the true box by at least half.",
+          "why": "One number that rewards finding players and not inventing extras."
+        },
+        {
+          "term": "Pseudo-labels",
+          "means": "Boxes from a big, slow model (YOLO11x) used as training labels for a small, fast one (YOLO11s).",
+          "why": "Saves hand-labelling hundreds of frames. The risk is copying the big model's mistakes."
+        },
+        {
+          "term": "Homography",
+          "means": "A 3\u00d73 transform that maps pixels on the pitch to yards on the field.",
+          "why": "Turns 'player at pixel (640, 300)' into 'player on the 32-yard line', so speeds are real speeds."
+        },
+        {
+          "term": "Calibration error (1.2 yd)",
+          "means": "How far, on average, mapped field markings land from where they really are.",
+          "why": "Sets the floor on how precise any position, speed or separation figure can be."
+        },
+        {
+          "term": "Camera chain",
+          "means": "Matching features (ORB + RANSAC) between frames to follow the camera as it pans.",
+          "why": "Keeps the field mapping right after the camera moves, without re-clicking landmarks."
+        },
+        {
+          "term": "Coverage read",
+          "means": "Labelling the defence's scheme (man, zone) from player movement.",
+          "why": "The goal of the project, and the part not yet reliable enough to publish."
+        }
+      ],
       "architecture": "https://c0rm1.github.io/assets/arch/day-01.svg",
       "url": "https://c0rm1.github.io/day-01.html",
       "live": true,
@@ -97,9 +156,75 @@
       "sports": [
         "Formula 1"
       ],
+      "event_name": "Abu Dhabi Grand Prix",
+      "sources": [
+        {
+          "label": "OpenF1",
+          "url": "https://openf1.org"
+        }
+      ],
       "result": "Verstappen's 0.201 s pole: the biggest swing is the 66 km/h hairpin at the end of the long straight, where he brakes ~14 m later and gains 0.21 s. Medium tyres fade +0.095 s/lap, Hards +0.048 s/lap (t = 19 and 22; the Soft's 17 laps can't be trusted). One-stop window: laps 19-26 Medium\u2192Hard (pit loss 23.3 s); teams actually stopped on lap 16.",
       "repo": "https://github.com/c0rm1/f1-abu-dhabi-telemetry-deg",
-      "architecture": null,
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day02/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day02/infographic.mp4",
+      "glossary": [
+        {
+          "term": "Telemetry",
+          "means": "The car's own data: speed, throttle, brake and gear, here sampled about 3.7 times a second.",
+          "why": "It's how you see where a lap is gained, not just that it was."
+        },
+        {
+          "term": "Lap delta",
+          "means": "Running time difference between two laps at each point on the track.",
+          "why": "Where the line drops is where one driver gained time."
+        },
+        {
+          "term": "x/y alignment",
+          "means": "Placing each sample by its position on the track instead of by distance travelled.",
+          "why": "Distance integrated from speed drifts; position doesn't, so corners line up."
+        },
+        {
+          "term": "Braking point",
+          "means": "Metres before the apex where the driver gets on the brakes.",
+          "why": "Braking later carries speed further: Verstappen's ~14 m gained most of his pole margin."
+        },
+        {
+          "term": "Minimum speed",
+          "means": "The slowest speed through a corner.",
+          "why": "Higher minimum speed means a faster exit onto the next straight."
+        },
+        {
+          "term": "Degradation",
+          "means": "Extra lap time per lap of tyre age, by compound.",
+          "why": "Decides how long a stint can last and when stopping pays."
+        },
+        {
+          "term": "Fuel effect",
+          "means": "Cars get ~0.057 s a lap quicker as fuel burns off.",
+          "why": "Without it, tyre wear would be underestimated."
+        },
+        {
+          "term": "Gradient descent",
+          "means": "Fitting the model by repeatedly stepping the coefficients downhill on the error.",
+          "why": "Batch, mini-batch and SGD all reach the least-squares answer; the comparison shows how fast."
+        },
+        {
+          "term": "t-statistic",
+          "means": "Coefficient divided by its standard error.",
+          "why": "Above ~2 the effect is unlikely to be noise. The Soft's 17 laps don't clear that bar."
+        },
+        {
+          "term": "Pit window",
+          "means": "The range of laps where stopping gives a race time near the best possible.",
+          "why": "The strategy answer: laps 19-26 on Mediums, then Hards."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-02.svg",
       "url": "https://c0rm1.github.io/day-02.html",
       "live": true,
       "opens": "2026-12-03T09:00",
@@ -140,9 +265,16 @@
       "sports": [
         "Basketball"
       ],
-      "architecture": "https://c0rm1.github.io/assets/arch/day-03.svg",
-      "url": "https://c0rm1.github.io/day-03.html",
-      "live": true,
+      "event_name": "Emirates NBA Cup quarter-finals",
+      "sources": [
+        {
+          "label": "ESPN NBA scoreboard and play-by-play",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+        }
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
       "opens": "2026-12-04T09:00",
       "image": "https://c0rm1.github.io/assets/hoopqueue-wp.png",
       "repo": null,
@@ -180,6 +312,13 @@
       ],
       "sports": [
         "Football"
+      ],
+      "event_name": "Premier League Gameweek 14",
+      "sources": [
+        {
+          "label": "Fantasy Premier League API",
+          "url": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -219,6 +358,13 @@
       "sports": [
         "American football"
       ],
+      "event_name": "CFP Selection Sunday",
+      "sources": [
+        {
+          "label": "CollegeFootballData.com",
+          "url": "https://collegefootballdata.com"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -254,6 +400,17 @@
       ],
       "sports": [
         "Baseball"
+      ],
+      "event_name": "MLB Winter Meetings",
+      "sources": [
+        {
+          "label": "Baseball Savant (Statcast)",
+          "url": "https://baseballsavant.mlb.com/statcast_search"
+        },
+        {
+          "label": "pybaseball",
+          "url": "https://github.com/jldbc/pybaseball"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -293,6 +450,13 @@
       "sports": [
         "Football"
       ],
+      "event_name": "Champions League Matchday 6",
+      "sources": [
+        {
+          "label": "FIFA: semi-automated offside technology",
+          "url": "https://inside.fifa.com/innovation/world-cup-2022/semi-automated-offside-technology"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -329,6 +493,13 @@
       ],
       "sports": [
         "Football"
+      ],
+      "event_name": "Arsenal v Real Madrid",
+      "sources": [
+        {
+          "label": "FBref Champions League stats",
+          "url": "https://fbref.com/en/comps/8/Champions-League-Stats"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -369,6 +540,13 @@
       "sports": [
         "American football"
       ],
+      "event_name": "NFL Big Data Bowl 2027",
+      "sources": [
+        {
+          "label": "NFL Big Data Bowl 2027 (Kaggle)",
+          "url": "https://www.kaggle.com/c/nfl-big-data-bowl-2027"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -408,6 +586,13 @@
       "sports": [
         "Darts"
       ],
+      "event_name": "PDC World Darts Championship",
+      "sources": [
+        {
+          "label": "WDF Playing and Tournament Rules (board spec)",
+          "url": "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -443,6 +628,13 @@
       ],
       "sports": [
         "Cricket"
+      ],
+      "event_name": "Big Bash League opener",
+      "sources": [
+        {
+          "label": "Cricsheet ball-by-ball data",
+          "url": "https://cricsheet.org/downloads/"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -482,6 +674,13 @@
       "sports": [
         "Rugby"
       ],
+      "event_name": "Investec Champions Cup Round 2",
+      "sources": [
+        {
+          "label": "transientlunatic/rugby-data",
+          "url": "https://github.com/transientlunatic/rugby-data"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -518,6 +717,13 @@
       ],
       "sports": [
         "American football"
+      ],
+      "event_name": "NFL Week 15: Monday Night Football",
+      "sources": [
+        {
+          "label": "nflverse play-by-play",
+          "url": "https://github.com/nflverse/nflverse-data/releases"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -558,6 +764,17 @@
         "Rugby",
         "GAA"
       ],
+      "event_name": "Match day at the Aviva and Croke Park",
+      "sources": [
+        {
+          "label": "Dublin Bikes (Smart Dublin)",
+          "url": "https://data.smartdublin.ie/dataset/dublinbikes-api"
+        },
+        {
+          "label": "Open-Meteo",
+          "url": "https://open-meteo.com"
+        }
+      ],
       "ball": "gaelic",
       "architecture": null,
       "url": null,
@@ -597,6 +814,13 @@
       "sports": [
         "American football"
       ],
+      "event_name": "NFL Big Data Bowl 2027",
+      "sources": [
+        {
+          "label": "NFL Big Data Bowl 2027 (Kaggle)",
+          "url": "https://www.kaggle.com/c/nfl-big-data-bowl-2027"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -634,6 +858,13 @@
       "sports": [
         "American football"
       ],
+      "event_name": "NFL Big Data Bowl 2027",
+      "sources": [
+        {
+          "label": "NFL Big Data Bowl 2027 (Kaggle)",
+          "url": "https://www.kaggle.com/c/nfl-big-data-bowl-2027"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -669,6 +900,13 @@
       ],
       "sports": [
         "American football"
+      ],
+      "event_name": "College Football Playoff first round",
+      "sources": [
+        {
+          "label": "CollegeFootballData.com",
+          "url": "https://collegefootballdata.com"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -707,6 +945,13 @@
       "sports": [
         "Football"
       ],
+      "event_name": "Premier League Gameweek 17",
+      "sources": [
+        {
+          "label": "Fantasy Premier League API",
+          "url": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -744,6 +989,13 @@
       "sports": [
         "American football"
       ],
+      "event_name": "NFL Week 16",
+      "sources": [
+        {
+          "label": "NFL Big Data Bowl 2027 (Kaggle)",
+          "url": "https://www.kaggle.com/c/nfl-big-data-bowl-2027"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -779,6 +1031,13 @@
       ],
       "sports": [
         "Football"
+      ],
+      "event_name": "The January transfer window",
+      "sources": [
+        {
+          "label": "StatsBomb open data",
+          "url": "https://github.com/statsbomb/open-data"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -816,6 +1075,13 @@
       "sports": [
         "American football"
       ],
+      "event_name": "NFL Big Data Bowl 2027",
+      "sources": [
+        {
+          "label": "NFL Big Data Bowl 2027 (Kaggle)",
+          "url": "https://www.kaggle.com/c/nfl-big-data-bowl-2027"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -849,6 +1115,13 @@
       ],
       "sports": [
         "American football"
+      ],
+      "event_name": "NFL Big Data Bowl 2027",
+      "sources": [
+        {
+          "label": "NFL Big Data Bowl 2027 (Kaggle)",
+          "url": "https://www.kaggle.com/c/nfl-big-data-bowl-2027"
+        }
       ],
       "architecture": null,
       "url": null,
@@ -891,6 +1164,17 @@
       "sports": [
         "American football"
       ],
+      "event_name": "Texans at Eagles, Christmas Eve",
+      "sources": [
+        {
+          "label": "nflverse play-by-play",
+          "url": "https://github.com/nflverse/nflverse-data/releases"
+        },
+        {
+          "label": "ESPN NFL scoreboard",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -932,6 +1216,17 @@
         "American football",
         "Basketball"
       ],
+      "event_name": "Christmas Day NFL and NBA",
+      "sources": [
+        {
+          "label": "Open-Meteo",
+          "url": "https://open-meteo.com"
+        },
+        {
+          "label": "nflverse play-by-play",
+          "url": "https://github.com/nflverse/nflverse-data/releases"
+        }
+      ],
       "architecture": null,
       "url": null,
       "live": false,
@@ -970,6 +1265,13 @@
       ],
       "sports": [
         "Football"
+      ],
+      "event_name": "Boxing Day Premier League",
+      "sources": [
+        {
+          "label": "StatsBomb open data",
+          "url": "https://github.com/statsbomb/open-data"
+        }
       ],
       "architecture": null,
       "url": null,

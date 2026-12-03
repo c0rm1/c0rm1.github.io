@@ -1,9 +1,16 @@
 {
   "day": 2,
   "status": "shipped",
-  "result": "Verstappen's 0.201 s pole: the biggest swing is the 66 km/h hairpin at the end of the long straight, where he brakes ~14 m later and gains 0.21 s. Medium tyres fade +0.095 s/lap, Hards +0.048 s/lap (t = 19 and 22; the Soft's 17 laps can't be trusted). One-stop window: laps 19-26 Medium\u2192Hard (pit loss 23.3 s); teams actually stopped on lap 16.",
+  "result": "Verstappen's 0.201 s pole: the biggest swing is the 66 km/h hairpin at the end of the long straight, where he brakes ~14 m later and gains 0.21 s. Medium tyres fade +0.095 s/lap, Hards +0.048 s/lap (t = 19 and 22; the Soft's 17 laps can't be trusted). One-stop window: laps 19-26 Medium→Hard (pit loss 23.3 s); teams actually stopped on lap 16.",
   "image": "assets/day02/corner.png",
   "alt": "Speed, throttle and brake traces for Verstappen and Norris through the slowest braking zone at Yas Marina",
   "caption": "2025 qualifying, both fastest laps placed on the track by x/y position (OpenF1).",
-  "repo": "https://github.com/c0rm1/f1-abu-dhabi-telemetry-deg"
+  "repo": "https://github.com/c0rm1/f1-abu-dhabi-telemetry-deg",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day02/infographic.mp4"
+    }
+  ],
+  "demo_url": "assets/day02/infographic.mp4"
 }

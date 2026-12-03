@@ -5,5 +5,12 @@
   "image": "assets/day12/loss_landscape.png",
   "alt": "A 3D loss surface with the path gradient descent took down into its valley",
   "caption": "Training loss on the plane of the weight trajectory's top two principal components.",
-  "repo": "https://github.com/c0rm1/rugby-neural-net-from-scratch"
+  "repo": "https://github.com/c0rm1/rugby-neural-net-from-scratch",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day12/infographic.mp4"
+    }
+  ],
+  "demo_url": "assets/day12/infographic.mp4"
 }

@@ -5,5 +5,12 @@
   "image": "assets/day06/rules_to_strikeout.png",
   "alt": "Bar chart of pitch combinations and their strikeout rates against the rate expected from at-bat length",
   "caption": "Statcast, September 2025 and the postseason.",
-  "repo": "https://github.com/c0rm1/pitch-sequence-baskets"
+  "repo": "https://github.com/c0rm1/pitch-sequence-baskets",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day06/infographic.mp4"
+    }
+  ],
+  "demo_url": "assets/day06/infographic.mp4"
 }

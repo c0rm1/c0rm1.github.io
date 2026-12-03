@@ -5,5 +5,12 @@
   "image": "assets/day13/accuracy_is_meaningless.png",
   "alt": "Two confusion matrices and a ROC curve contrasting an always-kick bot with a gradient-boosting model",
   "caption": "Fourth downs 2019-2025, tested on 2025.",
-  "repo": "https://github.com/c0rm1/fourth-down-evaluation"
+  "repo": "https://github.com/c0rm1/fourth-down-evaluation",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day13/infographic.mp4"
+    }
+  ],
+  "demo_url": "assets/day13/infographic.mp4"
 }

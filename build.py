@@ -54,7 +54,7 @@ def projects_json():
         "person": {k: PERSON[k] for k in ("name", "headline", "seeking", "email", "github", "linkedin", "location")},
         "modules": MODULES,
         "projects": [{**{k: v for k, v in p.items() if k not in ("image", "image2", "alt", "caption", "reveal", "arch") and not k.startswith("_")},
-                      "architecture": f"{SITE}/assets/arch/day-{p['day']:02d}.svg" if p.get("arch") else None,
+                      "architecture": f"{SITE}/assets/arch/day-{p['day']:02d}.svg" if p.get("arch") and is_live(p) else None,
                       "url": project_url(p), "live": is_live(p), "opens": f"{p['out']}T{BRAND['release_time']}", "image": f"{SITE}/{p['image']}" if p.get("image") else None,
                       "repo": p.get("repo"), "video_url": p.get("video_url"),
                       "modules": [MODULES[m] for m in p["modules"]]} for p in P],

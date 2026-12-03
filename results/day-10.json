@@ -5,5 +5,12 @@
   "image": "assets/day10/where_to_aim.png",
   "alt": "Three dartboard heatmaps of expected score for a pro, a pub player and a beginner, with the best aim point starred",
   "caption": "Expected score of every aim point for three skill levels.",
-  "repo": "https://github.com/c0rm1/darts-where-to-aim"
+  "repo": "https://github.com/c0rm1/darts-where-to-aim",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day10/infographic.mp4"
+    }
+  ],
+  "demo_url": "assets/day10/infographic.mp4"
 }
