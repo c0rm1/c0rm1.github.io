@@ -391,3 +391,37 @@ GLOSSARY.update({
          ("AUC", "Chance the model ranks a real shot moment above a non-shot one.", "0.5 is a coin flip; 0.71 is the best here."),
          ("Split by match", "No match appears in both training and test data.", "Stops the model memorising a game's rhythm.")],
 })
+
+
+# ---- Christmas to New Year: days 26 to 31 --------------------------------------------------
+EVENT_NAME.update({26: "F1 2026 season review", 27: "The MLB lockout", 28: "Dakar 2027 countdown",
+                   29: "Motorsport off-season", 30: "New Year's Eve: 2027 reliability", 31: "Premier League, New Year's Day"})
+SOURCES.update({
+    26: [("FastF1", "https://docs.fastf1.dev/"), ("Tableau Public", "https://public.tableau.com/")],
+    27: [("Chadwick Baseball Databank", "https://github.com/chadwickbureau/baseballdatabank"), ("MLB Stats API", "https://statsapi.mlb.com/"),
+         ("Cot's Baseball Contracts", "https://legacy.baseballprospectus.com/compensation/cots/"), ("DoubleML", "https://docs.doubleml.org/")],
+    28: [("comma2k19 driving dataset", "https://github.com/commaai/comma2k19")],
+    29: [("comma2k19 driving dataset", "https://github.com/commaai/comma2k19"), ("OpenCV", "https://opencv.org/")],
+    30: [("NASA IMS bearing dataset", "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/")],
+    31: [("FPL API", "https://fantasy.premierleague.com/api/bootstrap-static/"), ("Qiskit", "https://www.ibm.com/quantum/qiskit")],
+})
+def _chain(*steps):
+    nodes = [(f"n{i}", i % 4, i // 4, t, s) for i, (t, s) in enumerate(steps)]
+    return {"nodes": nodes, "edges": [(f"n{i}", f"n{i+1}", "") for i in range(len(steps) - 1)]}
+ARCH.update({
+    26: _chain(("FastF1", "laps, stints, weather"), ("SQL warehouse", "laps, stints, pit stops"), ("Lap-time model", "XGBoost vs random forest"),
+               ("Race simulator", "Monte Carlo, every window"), ("Best strategy", "time and risk"), ("Tableau", "strategy dashboard")),
+    27: _chain(("Payrolls and wins", "2000 to 2026"), ("SQL joins", "team-seasons"), ("Double ML", "payroll → wins, cross-fitted"),
+               ("Cap and floor", "$258M / $180M applied"), ("Excel calculator", "every team"), ("R report", "Quarto")),
+    28: _chain(("Bicycle model", "simulated laps with truth"), ("Sensors", "steer, yaw rate, lat. accel + noise"), ("EKF", "predict, update"),
+               ("Sideslip estimate", "with uncertainty"), ("Validate", "error vs truth"), ("MATLAB twin", "same filter")),
+    29: _chain(("Onboard video", "comma2k19"), ("Calibrate", "camera intrinsics"), ("Track features", "ORB + Lucas-Kanade"),
+               ("Ego-motion", "essential matrix"), ("Speed and yaw", "per frame"), ("Check vs CAN log", "error budget")),
+    30: _chain(("Raw vibration", "run-to-failure, GBs"), ("PySpark", "windows, spectra"), ("Features", "RMS, kurtosis, bands"),
+               ("Detectors", "LSTM AE, isolation forest, control chart"), ("Alarm", "lead time vs false alarms")),
+    31: _chain(("FPL API", "prices, fixtures"), ("Expected points", "next gameweeks"), ("QUBO", "transfers, budget, squad rules"),
+               ("QAOA", "Qiskit simulator"), ("Exact answer", "integer program"), ("Power BI", "report")),
+})
+NAME.update({26: "We Are Checking (Every Pit Window)", 27: "How Can You Not Be Romantic About a Salary Cap?",
+             28: "Six Left, Don't Cut: Estimating the Slide", 29: "Lights Out and Away We Go, Frame by Frame",
+             30: "GP2 Engine, GP2 Engine! (The Model Heard It First)", 31: "Schrödinger's Captain"})

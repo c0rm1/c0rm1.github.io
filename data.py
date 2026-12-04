@@ -168,6 +168,37 @@ P = [
       video="Can an LSTM smell a goal coming?",
       summary="'Shot in the next 30 seconds?' from event streams: tree baselines vs MLP, CNN, LSTM, GRU and Transformer, written up as a short paper.",
       skills=["Sequence models", "LSTM", "Transformers"], modules=["DM", "ML"], status="planned"),
+ # ---- Christmas to New Year: six extra doors, each built with a different industry tool --------------
+ dict(day=26, build="2026-12-26", out="2026-12-27", sport="Formula 1", slug="f1-race-strategy",
+      title="The strategy that should have won Abu Dhabi", event="F1 2026 season review: Abu Dhabi replayed",
+      video="I re-ran Abu Dhabi with every possible pit strategy",
+      summary="A gradient-boosted lap-time model (tyre age, compound, fuel, traffic) learned from every 2026 race, stored in a SQL lap warehouse, then a Monte Carlo of every one- and two-stop window to find the fastest race. Explored in a Tableau dashboard.",
+      skills=["XGBoost", "Random forest", "Monte Carlo", "SQL", "Tableau"], modules=["ML", "DM"], status="planned"),
+ dict(day=27, build="2026-12-27", out="2026-12-28", sport="Baseball", slug="mlb-salary-cap-dml",
+      title="Does money buy wins? Baseball's lockout, with causal ML", event="MLB lockout over the salary cap",
+      video="Does money actually buy wins in baseball?",
+      summary="Double machine learning estimates what an extra $10M of payroll causes in wins, net of market size and past success. Then MLB's proposed $258M cap and $180M floor are applied to every team's payroll in an Excel cap calculator and an R report.",
+      skills=["Double machine learning", "Causal inference", "R", "Excel", "SQL"], modules=["ML", "DM"], status="planned"),
+ dict(day=28, build="2026-12-28", out="2026-12-29", sport="Rally", slug="ekf-sideslip",
+      title="Measuring a slide you can't measure: an EKF for sideslip", event="Dakar 2027 countdown (starts 9 Jan, Portugal)",
+      video="How engineers measure a drift they can't see",
+      summary="An extended Kalman filter on a bicycle model fuses steering angle, yaw rate and lateral acceleration to estimate sideslip angle, validated against simulated ground truth, in Python and MATLAB.",
+      skills=["Kalman filter", "Sensor fusion", "Vehicle dynamics", "MATLAB"], modules=["ML"], status="planned"),
+ dict(day=29, build="2026-12-29", out="2026-12-30", sport="Motorsport", slug="onboard-optical-flow",
+      title="How fast was that? Speed from onboard video", event="Motorsport off-season (no live event)",
+      video="I measured a car's speed from the onboard camera alone",
+      summary="OpenCV feature tracking and optical flow on onboard driving footage estimate speed, braking and yaw, checked against the car's own logged speed and steering, with every source of error measured.",
+      skills=["OpenCV", "Optical flow", "Calibration", "Error analysis"], modules=["ML"], status="planned"),
+ dict(day=30, build="2026-12-30", out="2026-12-31", sport="Motorsport", slug="vibration-anomaly-spark",
+      title="Hearing an engine fail before it does", event="Reliability: the 2027 power-unit season ahead (no live event)",
+      video="Can a model hear a failure coming?",
+      summary="A run-to-failure bearing vibration dataset processed with PySpark, then an LSTM autoencoder against an isolation forest and a simple control chart: how early does each one flag the failure, and how often does it cry wolf?",
+      skills=["PySpark", "LSTM autoencoder", "Isolation forest", "Anomaly detection"], modules=["DM", "ML", "CC"], status="planned"),
+ dict(day=31, build="2026-12-31", out="2027-01-01", sport="Football", slug="fpl-quantum-transfers",
+      title="Quantum-picked FPL transfers for New Year's Day", event="Premier League, New Year's Day",
+      video="I asked a quantum computer for my FPL transfers",
+      summary="FPL transfer selection written as a QUBO and solved with QAOA on a quantum simulator (Qiskit), against an exact integer program. Results in a Power BI report.",
+      skills=["Quantum computing", "QAOA", "Integer programming", "Power BI"], modules=["ML"], status="planned"),
 ]
 
 EXAMS = {"2026-12-08": "Cloud Computing exam", "2026-12-09": "Data Mining exam", "2026-12-15": "Machine Learning exam"}
@@ -180,7 +211,7 @@ BRAND = {"name": "Why Trust the Numbers?", "handle": "whytrustthenumbers",
          "gcal_id": None}   # set to the public calendar's ID (…@group.calendar.google.com) once created          # videos go out at 09:00 Dublin time on the event day
 
 TOPICS = ["Data Mining", "Machine Learning", "Cloud Computing", "Data Visualisation", "Computer Vision",
-          "Deep Learning", "Statistics", "Simulation", "Data Engineering"]
+          "Deep Learning", "Statistics", "Simulation", "Data Engineering", "Quantum Computing"]
 
 _F = {  # day: (sports, topics, languages)
  1: (["Flag football"], ["Computer Vision", "Data Mining", "Machine Learning", "Data Visualisation", "Cloud Computing"], ["Python"]),
@@ -208,8 +239,14 @@ _F = {  # day: (sports, topics, languages)
  23: (["American football"], ["Cloud Computing", "Data Engineering", "Data Mining"], ["Python", "Terraform"]),
  24: (["American football", "Basketball"], ["Cloud Computing", "Machine Learning", "Data Visualisation"], ["Python", "JavaScript"]),
  25: (["Football"], ["Deep Learning", "Machine Learning", "Data Mining"], ["Python"]),
+ 26: (["Formula 1"], ["Machine Learning", "Simulation", "Data Visualisation", "Data Engineering"], ["Python", "SQL", "Tableau"]),
+ 27: (["Baseball"], ["Statistics", "Machine Learning", "Data Visualisation"], ["R", "Python", "SQL", "Excel"]),
+ 28: (["Motorsport"], ["Statistics", "Simulation"], ["Python", "MATLAB"]),
+ 29: (["Motorsport"], ["Computer Vision", "Statistics"], ["Python"]),
+ 30: (["Motorsport"], ["Data Engineering", "Deep Learning", "Data Mining"], ["Python", "PySpark"]),
+ 31: (["Football"], ["Quantum Computing", "Simulation", "Data Visualisation"], ["Python", "Qiskit", "Power BI"]),
 }
-_UMBRELLA = {"Flag football": "American football", "College football": "American football"}   # one filter for every code of football with a line of scrimmage
+_UMBRELLA = {"Flag football": "American football", "College football": "American football", "Rally": "Motorsport", "Formula 1": "Formula 1"}   # one filter for every code of football with a line of scrimmage
 for _p in P:
     _s, _p["topics"], _p["languages"] = _F[_p["day"]]
     _p["sports"] = list(dict.fromkeys(_UMBRELLA.get(x, x) for x in _s))
