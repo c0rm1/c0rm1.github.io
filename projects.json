@@ -141,8 +141,8 @@
         "Basketball"
       ],
       "architecture": "https://c0rm1.github.io/assets/arch/day-03.svg",
-      "url": null,
-      "live": false,
+      "url": "https://c0rm1.github.io/day-03.html",
+      "live": true,
       "opens": "2026-12-04T09:00",
       "image": "https://c0rm1.github.io/assets/hoopqueue-wp.png",
       "repo": null,
