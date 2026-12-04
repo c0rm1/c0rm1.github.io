@@ -1,0 +1,16 @@
+{
+  "day": 17,
+  "status": "shipped",
+  "result": "Ward clustering on how teams win (scoring, defence, halves, close games, schedule) splits every playoff team since 2014 into four types. Juggernauts are 26 of 76 but won 8 of 12 titles. Single linkage just chains. In 2026's projected field the Juggernauts are Georgia, Notre Dame and Wake Forest.",
+  "image": "assets/day17/dendrogram.png",
+  "alt": "A dendrogram of 76 College Football Playoff teams clustered by style with Ward linkage",
+  "caption": "Every playoff team since 2014, clustered by how they win.",
+  "repo": "https://github.com/c0rm1/cfp-team-archetypes",
+  "demo_url": "assets/day17/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day17/infographic.mp4"
+    }
+  ]
+}

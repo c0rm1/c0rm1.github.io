@@ -1,0 +1,16 @@
+{
+  "day": 11,
+  "status": "shipped",
+  "result": "At halfway an SVM calls 82% of BBL and IPL chases correctly (2024 onwards, never seen in training), against 78.5% for the commentator's rule of thumb. The kernel barely matters: the boundary is nearly a straight line in required rate and wickets. What no model can do is spot a last-over finish from halfway.",
+  "image": "assets/day11/svm_margin.png",
+  "alt": "SVM decision boundaries and margins for T20 chases at 10 overs, plotted by required-minus-current run rate and wickets down",
+  "caption": "The decision boundary and margin, linear against RBF kernel.",
+  "repo": "https://github.com/c0rm1/t20-chase-svm",
+  "demo_url": "assets/day11/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day11/infographic.mp4"
+    }
+  ]
+}

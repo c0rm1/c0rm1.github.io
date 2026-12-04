@@ -275,12 +275,61 @@
           "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day03/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day03/infographic.mp4",
+      "repo": "https://github.com/c0rm1/nba-cup-hoopqueue",
+      "glossary": [
+        {
+          "term": "Message queue",
+          "means": "RabbitMQ holds jobs until a worker is free.",
+          "why": "Bursts wait in line instead of crashing the API."
+        },
+        {
+          "term": "Idempotency key",
+          "means": "A client-chosen id so retrying the same request doesn't create a second job or charge twice.",
+          "why": "Networks retry; customers shouldn't pay twice."
+        },
+        {
+          "term": "Dead-letter queue",
+          "means": "Where messages go after they keep failing.",
+          "why": "One bad job can't block the queue forever, and nothing is silently lost."
+        },
+        {
+          "term": "Win probability",
+          "means": "Chance a team wins given the margin, time left and team strengths.",
+          "why": "The model the platform serves, and the yardstick for the lead-keeping metric."
+        },
+        {
+          "term": "\u03c3 (sigma)",
+          "means": "How much the final margin can still move over a full game: refitted to 18 points.",
+          "why": "Too small and the model is overconfident about leads."
+        },
+        {
+          "term": "Log-loss",
+          "means": "Penalty for confident wrong probabilities. Lower is better: 0.373 vs 0.389 with the textbook \u03c3.",
+          "why": "Shows the refitted model's probabilities are more honest."
+        },
+        {
+          "term": "Lead-keeping (LKOE)",
+          "means": "Wins above expected from games where a team led, summed over five checkpoints.",
+          "why": "Separates 'built big leads' from 'closed games out'."
+        },
+        {
+          "term": "Bootstrap band",
+          "means": "The range the metric covers when games are resampled many times (90%).",
+          "why": "If the band crosses zero, the team might just be lucky."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-03.svg",
+      "url": "https://c0rm1.github.io/day-03.html",
+      "live": true,
       "opens": "2026-12-04T09:00",
       "image": "https://c0rm1.github.io/assets/hoopqueue-wp.png",
-      "repo": null,
       "video_url": null
     },
     {

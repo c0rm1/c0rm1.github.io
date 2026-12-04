@@ -1,0 +1,16 @@
+{
+  "day": 18,
+  "status": "shipped",
+  "result": "The top 1,000 FPL managers share 9.5 of 15 players with the template, so popularity is hard to beat: user-based collaborative filtering finds a hidden player first time 46% of the time against 41%. As stocks, Haaland and Evanilson give the best return for the risk, and teammates' points move together (correlation 0.19), so stacks add risk.",
+  "image": "assets/day18/risk_return.png",
+  "alt": "A scatter of FPL players' mean gameweek points against volatility, sized by top-1,000 ownership",
+  "caption": "FPL players as stocks: return against risk.",
+  "repo": "https://github.com/c0rm1/fpl-recommender-portfolio",
+  "demo_url": "assets/day18/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day18/infographic.mp4"
+    }
+  ]
+}

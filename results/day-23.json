@@ -1,0 +1,16 @@
+{
+  "day": 23,
+  "status": "shipped",
+  "result": "A win-probability model that knows the betting line beats nflverse's spread-free one on 2025 (Brier 0.158 against 0.171), and the simple logistic version beats gradient boosting. Streamed through an event log and a sharded cache, Christmas 2025 replays at 7 ms a play with a 99% cache hit rate; adding a shard moves 23% of keys, not 75%.",
+  "image": "assets/day23/christmas_2025_live.png",
+  "alt": "Three win-probability charts for the Christmas Day 2025 NFL games, this model against nflverse's",
+  "caption": "Christmas 2025, replayed through the live pipeline.",
+  "repo": "https://github.com/c0rm1/live-win-probability",
+  "demo_url": "assets/day23/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day23/infographic.mp4"
+    }
+  ]
+}

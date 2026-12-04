@@ -1,0 +1,16 @@
+{
+  "day": 20,
+  "status": "shipped",
+  "result": "PageRank on 45,374 Euro 2024 passes: the ball flowed to Toni Kroos most of all (3.1 times an average teammate). Spain's hub was Fabián Ruiz, not Rodri, and the champions spread the ball more evenly than most. Concentrating play on one player barely relates to going far.",
+  "image": "assets/day20/spain_network.png",
+  "alt": "Spain's Euro 2024 passing network on a pitch, with nodes sized by PageRank",
+  "caption": "Spain at Euro 2024, sized by PageRank.",
+  "repo": "https://github.com/c0rm1/passing-network-pagerank",
+  "demo_url": "assets/day20/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day20/infographic.mp4"
+    }
+  ]
+}

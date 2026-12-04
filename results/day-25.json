@@ -1,0 +1,16 @@
+{
+  "day": 25,
+  "status": "shipped",
+  "result": "On 40 held-out Premier League matches, including all of Boxing Day 2015, an LSTM written from scratch predicts a shot in the next 30 seconds with AUC 0.70, beating a CNN and an MLP. Gradient boosting still wins (0.71). The next half-minute of football is mostly unpredictable from the last ten events.",
+  "image": "assets/day25/model_auc.png",
+  "alt": "A bar chart of AUC for eleven models predicting a shot within 30 seconds",
+  "caption": "Trees against neural sequence models.",
+  "repo": "https://github.com/c0rm1/shot-next-30-seconds",
+  "demo_url": "assets/day25/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day25/infographic.mp4"
+    }
+  ]
+}
