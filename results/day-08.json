@@ -1,0 +1,16 @@
+{
+  "day": 8,
+  "status": "shipped",
+  "result": "Clustering 180 Champions League performances gives four styles (siege, control, even contest, low block), though the silhouette says styles are a continuum. Six outlier methods agree on the weird ones: Villarreal's 1-0 win with +4 SD clearances, Lens 1-9 Como. Real Madrid have laid siege in four of five games before Arsenal.",
+  "image": "assets/day08/outlier_map.png",
+  "alt": "A PCA map of every Champions League performance this season, coloured by style, with outliers circled and Arsenal and Real Madrid marked",
+  "caption": "Every performance this season: four styles and the outliers.",
+  "repo": "https://github.com/c0rm1/ucl-performance-outliers",
+  "demo_url": "assets/day08/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day08/infographic.mp4"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "day": 14,
+  "status": "shipped",
+  "result": "A random forest forecasts Dublin Bikes trips near the Aviva and Croke Park to within 9.9 trips an hour (out-of-bag R² 0.87), 23% better than last week's figure. Ireland matches at the Aviva add about 23% to nearby trips around kick-off; Leinster's big days at Croke Park add 31%.",
+  "image": "assets/day14/match_effect.png",
+  "alt": "Bar charts of bike trips near the Aviva Stadium and Croke Park around kick-off, actual against the no-match forecast",
+  "caption": "Bike trips around kick-off, against the forecast without a match.",
+  "repo": "https://github.com/c0rm1/dublin-bikes-match-demand",
+  "demo_url": "assets/day14/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day14/infographic.mp4"
+    }
+  ]
+}

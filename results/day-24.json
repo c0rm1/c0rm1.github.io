@@ -1,0 +1,16 @@
+{
+  "day": 24,
+  "status": "shipped",
+  "result": "On 10,731 kicks, wind and rain cut make rates; cold on its own doesn't. On a typical Christmas, Soldier Field costs a 50-yard kick about 7 points against a dome (68% against 75%), and on a rough day the range where kicking beats 60/40 shrinks from 54 to 51 yards.",
+  "image": "assets/day24/fg_curves.png",
+  "alt": "Field-goal make probability by distance in a dome, at Soldier Field on a typical and a rough Christmas, and in Denver",
+  "caption": "Field-goal odds by distance and Christmas weather.",
+  "repo": "https://github.com/c0rm1/christmas-kicking-preview",
+  "demo_url": "assets/day24/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day24/infographic.mp4"
+    }
+  ]
+}

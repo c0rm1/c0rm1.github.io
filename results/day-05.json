@@ -1,0 +1,16 @@
+{
+  "day": 5,
+  "status": "shipped",
+  "result": "Trained on every Selection Sunday since 2014 and tested a season at a time, a hand-written Bayesian network picks 54 of the committee's 64 playoff places and a C4.5 tree 52. The tree's misses are the famous arguments (TCU 2014, Florida State 2023, Notre Dame 2025). For 2026 it agrees with 10 of the committee's current top 12.",
+  "image": "assets/day05/tree.png",
+  "alt": "A decision tree splitting on margin rating, ranked wins and win percentage, with the probability of selection at each leaf",
+  "caption": "The committee as a three-question C4.5 tree.",
+  "repo": "https://github.com/c0rm1/cfp-decision-tree-committee",
+  "demo_url": "assets/day05/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day05/infographic.mp4"
+    }
+  ]
+}
