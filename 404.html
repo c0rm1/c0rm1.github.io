@@ -37,7 +37,7 @@ html,body{height:100%}#warp{position:fixed;inset:0;width:100%;height:100%}
 .nf .num{font-size:clamp(80px,14vw,160px);color:var(--acc)}.nf .card{background:var(--bg);border-radius:var(--r);padding:var(--s5);max-width:560px;display:grid;gap:var(--s3)}</style></head>
 <body><canvas id="warp" aria-hidden="true"></canvas><main class="band nf"><div class="card"><span class="num">404</span><h1>This page isn't on the fixture list</h1>
 <p class="lede">Project pages such as <code>/day-03.html</code> appear when that day's video goes out at 09:00, so this one may not be open yet. The full list is in <a href="/projects.json">projects.json</a>.</p>
-<p><a class="btn primary" id="home" href="/">Back to all 25 projects</a></p></div></main><script>{
+<p><a class="btn primary" id="home" href="/">Back to all 31 projects</a></p></div></main><script>{
 const c=document.getElementById('warp'),x=c.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W,H,dpr,speed=0.6,stars=[];const N=420;
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};

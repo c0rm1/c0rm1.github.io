@@ -48,7 +48,7 @@ def gcal_subscribe():
 def projects_json():
     return {
         "schema": f"{SITE}/projects.json#v1",
-        "description": "Machine-readable index of Cormac Kehoe's December 2026 sports-analytics project series. "
+        "description": "Machine-readable index of Cormac Kehoe's December 2026 to New Year's Day sports-analytics project series. "
                        "status: planned = scheduled; built = code complete, final run pending; shipped = public with results. "
                        "Each project is built on `build` and its video goes out on `out` (the day of the real event).",
         "person": {k: PERSON[k] for k in ("name", "headline", "seeking", "email", "github", "linkedin", "location")},
@@ -63,8 +63,8 @@ def projects_json():
 
 def llms_txt():
     lines = [f"# {BRAND['name']} ({BRAND['handle']}), by {PERSON['name']}", "", f"> {BRAND['tagline']} {PERSON['headline']} Looking for: {PERSON['seeking']}.", "",
-             "This site is a hub for a 25-day sports-analytics project series (1 to 25 December 2026). Day N is built on "
-             "N December, the day before the real sporting event it is about; its short video goes out on the event day. "
+             "This site is a hub for a 31-day sports-analytics project series (1 December 2026 to 1 January 2027). Day N is built on "
+             "the day before the real sporting event it is about; its short video goes out on the event day. "
              f"Each project has its own page, {SITE}/day-NN.html, listing its plan, data, architecture diagram, results, demo, video and code in order. "
              f"Structured data: {SITE}/projects.json (each project has sports, topics and languages). Live counters: {SITE}/stats.json. A project's page appears when its video goes out at {BRAND['release_time']} Irish time; until then it is listed here without a link.", "",
              "## Contact", f"- Instagram: {BRAND['instagram']}", f"- Email: {PERSON['email']}", f"- GitHub: {PERSON['github']}", f"- LinkedIn: {PERSON['linkedin']}", "",
@@ -213,7 +213,7 @@ html,body{{height:100%}}#warp{{position:fixed;inset:0;width:100%;height:100%}}
 .nf .num{{font-size:clamp(80px,14vw,160px);color:var(--acc)}}.nf .card{{background:var(--bg);border-radius:var(--r);padding:var(--s5);max-width:560px;display:grid;gap:var(--s3)}}</style></head>
 <body><canvas id="warp" aria-hidden="true"></canvas><main class="band nf"><div class="card"><span class="num">404</span><h1>This page isn't on the fixture list</h1>
 <p class="lede">Project pages such as <code>/day-03.html</code> appear when that day's video goes out at 09:00, so this one may not be open yet. The full list is in <a href="/projects.json">projects.json</a>.</p>
-<p><a class="btn primary" id="home" href="/">Back to all 25 projects</a></p></div></main><script>{NOT_FOUND_JS}</script></body></html>"""
+<p><a class="btn primary" id="home" href="/">Back to all 31 projects</a></p></div></main><script>{NOT_FOUND_JS}</script></body></html>"""
 
 
 NOW = now_dublin()

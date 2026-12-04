@@ -16,7 +16,7 @@ for _k, _b in json.loads((Path(__file__).parent / "venues" / "balls.json").read_
     if _v.get("rider"):
         _v["rider"] = f'<svg viewBox="0 0 100 100" aria-hidden="true">{_b}</svg>'
 SPORT_VENUE = {"Football": "soccer", "Basketball": "basket", "NFL + NBA": "basket", "Baseball": "baseball",
-               "Cricket": "cricket", "Darts": "dart", "Formula 1": "wheel", "Rugby": "rugby", "Rugby / GAA": "gaelic"}
+               "Cricket": "cricket", "Darts": "dart", "Formula 1": "wheel", "Rally": "wheel", "Motorsport": "wheel", "Rugby": "rugby", "Rugby / GAA": "gaelic"}
 WORD = {"soccer": "Ball at", "basket": "Ball at", "baseball": "Ball at", "cricket": "Ball at", "dart": "Aiming at",
         "wheel": "Car at", "rugby": "Ball at", "gaelic": "Ball at"}
 

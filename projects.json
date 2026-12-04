@@ -1,6 +1,6 @@
 {
   "schema": "https://c0rm1.github.io/projects.json#v1",
-  "description": "Machine-readable index of Cormac Kehoe's December 2026 sports-analytics project series. status: planned = scheduled; built = code complete, final run pending; shipped = public with results. Each project is built on `build` and its video goes out on `out` (the day of the real event).",
+  "description": "Machine-readable index of Cormac Kehoe's December 2026 to New Year's Day sports-analytics project series. status: planned = scheduled; built = code complete, final run pending; shipped = public with results. Each project is built on `build` and its video goes out on `out` (the day of the real event).",
   "person": {
     "name": "Cormac Kehoe",
     "headline": "Computer science (Data Science & AI) student at UCD building a sports-analytics portfolio, one project a day through December.",
@@ -1351,6 +1351,326 @@
       "url": null,
       "live": false,
       "opens": "2026-12-26T09:00",
+      "image": null,
+      "repo": null,
+      "video_url": null
+    },
+    {
+      "day": 26,
+      "build": "2026-12-26",
+      "out": "2026-12-27",
+      "sport": "Formula 1",
+      "slug": "f1-race-strategy",
+      "title": "We Are Checking (Every Pit Window)",
+      "event": "F1 2026 season review: Abu Dhabi replayed",
+      "video": "I re-ran Abu Dhabi with every possible pit strategy",
+      "summary": "A gradient-boosted lap-time model (tyre age, compound, fuel, traffic) learned from every 2026 race, stored in a SQL lap warehouse, then a Monte Carlo of every one- and two-stop window to find the fastest race. Explored in a Tableau dashboard.",
+      "skills": [
+        "XGBoost",
+        "Random forest",
+        "Monte Carlo",
+        "SQL",
+        "Tableau"
+      ],
+      "modules": [
+        "Machine Learning",
+        "Data Mining"
+      ],
+      "status": "planned",
+      "topics": [
+        "Machine Learning",
+        "Simulation",
+        "Data Visualisation",
+        "Data Engineering"
+      ],
+      "languages": [
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "sports": [
+        "Formula 1"
+      ],
+      "event_name": "F1 2026 season review",
+      "subtitle": "The strategy that should have won Abu Dhabi",
+      "sources": [
+        {
+          "label": "FastF1",
+          "url": "https://docs.fastf1.dev/"
+        },
+        {
+          "label": "Tableau Public",
+          "url": "https://public.tableau.com/"
+        }
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-27T09:00",
+      "image": null,
+      "repo": null,
+      "video_url": null
+    },
+    {
+      "day": 27,
+      "build": "2026-12-27",
+      "out": "2026-12-28",
+      "sport": "Baseball",
+      "slug": "mlb-salary-cap-dml",
+      "title": "How Can You Not Be Romantic About a Salary Cap?",
+      "event": "MLB lockout over the salary cap",
+      "video": "Does money actually buy wins in baseball?",
+      "summary": "Double machine learning estimates what an extra $10M of payroll causes in wins, net of market size and past success. Then MLB's proposed $258M cap and $180M floor are applied to every team's payroll in an Excel cap calculator and an R report.",
+      "skills": [
+        "Double machine learning",
+        "Causal inference",
+        "R",
+        "Excel",
+        "SQL"
+      ],
+      "modules": [
+        "Machine Learning",
+        "Data Mining"
+      ],
+      "status": "planned",
+      "topics": [
+        "Statistics",
+        "Machine Learning",
+        "Data Visualisation"
+      ],
+      "languages": [
+        "R",
+        "Python",
+        "SQL",
+        "Excel"
+      ],
+      "sports": [
+        "Baseball"
+      ],
+      "event_name": "The MLB lockout",
+      "subtitle": "Does money buy wins? Baseball's lockout, with causal ML",
+      "sources": [
+        {
+          "label": "Chadwick Baseball Databank",
+          "url": "https://github.com/chadwickbureau/baseballdatabank"
+        },
+        {
+          "label": "MLB Stats API",
+          "url": "https://statsapi.mlb.com/"
+        },
+        {
+          "label": "Cot's Baseball Contracts",
+          "url": "https://legacy.baseballprospectus.com/compensation/cots/"
+        },
+        {
+          "label": "DoubleML",
+          "url": "https://docs.doubleml.org/"
+        }
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-28T09:00",
+      "image": null,
+      "repo": null,
+      "video_url": null
+    },
+    {
+      "day": 28,
+      "build": "2026-12-28",
+      "out": "2026-12-29",
+      "sport": "Rally",
+      "slug": "ekf-sideslip",
+      "title": "Six Left, Don't Cut: Estimating the Slide",
+      "event": "Dakar 2027 countdown (starts 9 Jan, Portugal)",
+      "video": "How engineers measure a drift they can't see",
+      "summary": "An extended Kalman filter on a bicycle model fuses steering angle, yaw rate and lateral acceleration to estimate sideslip angle, validated against simulated ground truth, in Python and MATLAB.",
+      "skills": [
+        "Kalman filter",
+        "Sensor fusion",
+        "Vehicle dynamics",
+        "MATLAB"
+      ],
+      "modules": [
+        "Machine Learning"
+      ],
+      "status": "planned",
+      "topics": [
+        "Statistics",
+        "Simulation"
+      ],
+      "languages": [
+        "Python",
+        "MATLAB"
+      ],
+      "sports": [
+        "Motorsport"
+      ],
+      "event_name": "Dakar 2027 countdown",
+      "subtitle": "Measuring a slide you can't measure: an EKF for sideslip",
+      "sources": [
+        {
+          "label": "comma2k19 driving dataset",
+          "url": "https://github.com/commaai/comma2k19"
+        }
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-29T09:00",
+      "image": null,
+      "repo": null,
+      "video_url": null
+    },
+    {
+      "day": 29,
+      "build": "2026-12-29",
+      "out": "2026-12-30",
+      "sport": "Motorsport",
+      "slug": "onboard-optical-flow",
+      "title": "Lights Out and Away We Go, Frame by Frame",
+      "event": "Motorsport off-season (no live event)",
+      "video": "I measured a car's speed from the onboard camera alone",
+      "summary": "OpenCV feature tracking and optical flow on onboard driving footage estimate speed, braking and yaw, checked against the car's own logged speed and steering, with every source of error measured.",
+      "skills": [
+        "OpenCV",
+        "Optical flow",
+        "Calibration",
+        "Error analysis"
+      ],
+      "modules": [
+        "Machine Learning"
+      ],
+      "status": "planned",
+      "topics": [
+        "Computer Vision",
+        "Statistics"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "sports": [
+        "Motorsport"
+      ],
+      "event_name": "Motorsport off-season",
+      "subtitle": "How fast was that? Speed from onboard video",
+      "sources": [
+        {
+          "label": "comma2k19 driving dataset",
+          "url": "https://github.com/commaai/comma2k19"
+        },
+        {
+          "label": "OpenCV",
+          "url": "https://opencv.org/"
+        }
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-30T09:00",
+      "image": null,
+      "repo": null,
+      "video_url": null
+    },
+    {
+      "day": 30,
+      "build": "2026-12-30",
+      "out": "2026-12-31",
+      "sport": "Motorsport",
+      "slug": "vibration-anomaly-spark",
+      "title": "GP2 Engine, GP2 Engine! (The Model Heard It First)",
+      "event": "Reliability: the 2027 power-unit season ahead (no live event)",
+      "video": "Can a model hear a failure coming?",
+      "summary": "A run-to-failure bearing vibration dataset processed with PySpark, then an LSTM autoencoder against an isolation forest and a simple control chart: how early does each one flag the failure, and how often does it cry wolf?",
+      "skills": [
+        "PySpark",
+        "LSTM autoencoder",
+        "Isolation forest",
+        "Anomaly detection"
+      ],
+      "modules": [
+        "Data Mining",
+        "Machine Learning",
+        "Cloud Computing"
+      ],
+      "status": "planned",
+      "topics": [
+        "Data Engineering",
+        "Deep Learning",
+        "Data Mining"
+      ],
+      "languages": [
+        "Python",
+        "PySpark"
+      ],
+      "sports": [
+        "Motorsport"
+      ],
+      "event_name": "New Year's Eve: 2027 reliability",
+      "subtitle": "Hearing an engine fail before it does",
+      "sources": [
+        {
+          "label": "NASA IMS bearing dataset",
+          "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
+        }
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2026-12-31T09:00",
+      "image": null,
+      "repo": null,
+      "video_url": null
+    },
+    {
+      "day": 31,
+      "build": "2026-12-31",
+      "out": "2027-01-01",
+      "sport": "Football",
+      "slug": "fpl-quantum-transfers",
+      "title": "Schr\u00f6dinger's Captain",
+      "event": "Premier League, New Year's Day",
+      "video": "I asked a quantum computer for my FPL transfers",
+      "summary": "FPL transfer selection written as a QUBO and solved with QAOA on a quantum simulator (Qiskit), against an exact integer program. Results in a Power BI report.",
+      "skills": [
+        "Quantum computing",
+        "QAOA",
+        "Integer programming",
+        "Power BI"
+      ],
+      "modules": [
+        "Machine Learning"
+      ],
+      "status": "planned",
+      "topics": [
+        "Quantum Computing",
+        "Simulation",
+        "Data Visualisation"
+      ],
+      "languages": [
+        "Python",
+        "Qiskit",
+        "Power BI"
+      ],
+      "sports": [
+        "Football"
+      ],
+      "event_name": "Premier League, New Year's Day",
+      "subtitle": "Quantum-picked FPL transfers for New Year's Day",
+      "sources": [
+        {
+          "label": "FPL API",
+          "url": "https://fantasy.premierleague.com/api/bootstrap-static/"
+        },
+        {
+          "label": "Qiskit",
+          "url": "https://www.ibm.com/quantum/qiskit"
+        }
+      ],
+      "architecture": null,
+      "url": null,
+      "live": false,
+      "opens": "2027-01-01T09:00",
       "image": null,
       "repo": null,
       "video_url": null

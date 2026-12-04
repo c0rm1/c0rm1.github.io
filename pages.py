@@ -41,11 +41,11 @@ for _k, _v in _json.loads((_Path(__file__).parent / "venues" / "balls.json").rea
     BALL[_k] = f'<g transform="translate(-19.5 -19.5) scale(.39)">{_v}</g>'
 SPORT_BALL = {"Flag football": "afb", "American football": "afb", "College football": "afb", "Formula 1": "wheel",
               "Basketball": "basket", "Football": "soccer", "Baseball": "baseball", "Cricket": "cricket",
-              "Rugby": "rugby", "Rugby / GAA": "gaelic", "Darts": "dart", "NFL + NBA": "basket"}
+              "Rugby": "rugby", "Rugby / GAA": "gaelic", "Darts": "dart", "NFL + NBA": "basket", "Rally": "wheel", "Motorsport": "wheel"}
 
 
 def dl(p):
-    return "Project 0 · the site" if p["day"] == 0 else f"Day {p['day']} of 25"
+    return "Project 0 · the site" if p["day"] == 0 else f"Day {p['day']} of 31"
 
 
 def ds(p):
@@ -181,8 +181,9 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .empty{border:1px dashed var(--line);border-radius:var(--r);padding:var(--s4) var(--s5);margin:0 0 var(--s4);display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between;color:var(--mute)}
 
 /* the board: a 5x5 advent calendar. Doors are links; the hinge is on the left */
-.board{list-style:none;margin:0;padding:clamp(8px,1.6vw,20px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,16px);background:var(--tile);border-radius:calc(var(--r) + 6px);transform-origin:50% 50%}
-.door{position:relative;aspect-ratio:1;perspective:900px;transition:opacity .25s}
+.board{list-style:none;margin:0;padding:clamp(8px,1.6vw,20px);display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:clamp(6px,1.2vw,16px);background:var(--tile);border-radius:calc(var(--r) + 6px);transform-origin:50% 50%}
+.door{position:relative;aspect-ratio:1;perspective:900px;transition:opacity .25s;grid-column:span 6}.door.xtra{grid-column:span 5}
+.board .nyr{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:#9aa8bd;font:600 clamp(12px,1.2vw,15px)/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:clamp(4px,.8vw,10px) 2px 0}.board .nyr::before,.board .nyr::after{content:"";flex:1;height:1px;background:rgb(154 168 189/.35)}
 .door[data-dim]{opacity:.22}
 .d{position:absolute;inset:0;display:block;border-radius:var(--r);text-decoration:none;color:var(--chalk);transition:transform .18s var(--spring)}
 .d:hover{color:var(--chalk)}
@@ -286,7 +287,7 @@ const rel=B.release_time.split(':').map(Number),at=d=>{const t=new Date(d+'T00:0
 function tick(){
   odo(document.getElementById('o-built'),String(released()));
   const n=new Date(),next=P.find(p=>at(p.out)>n),lbl=document.getElementById('l-count'),o=document.getElementById('o-count');
-  if(!next){odo(o,'00h00m');lbl.textContent='All 25 videos are out. Thanks for following.';return}
+  if(!next){odo(o,'00h00m');lbl.textContent='All '+P.filter(p=>p.day>0).length+' videos are out. Happy New Year, and thanks for following.';return}
   const m=Math.max(0,Math.ceil((at(next.out)-n)/60000)),p2=x=>String(x).padStart(2,'0');   // hours and minutes only
   odo(o,p2(Math.floor(m/60))+'h'+p2(m%60)+'m');
   lbl.innerHTML=`<b>Day ${next.day}</b> · ${e(next.sport)}`;
@@ -403,7 +404,7 @@ def door_html(p, href):
                 f'<span class="t0"><b>Project 0 · This site</b><span>{esc(p["title"].split(": ", 1)[-1])}</span></span></span>'
                 f'<span class="bdg"></span></span>' + ("</a>" if href else "</span>") + "</li>")
     if not href:   # not live yet: no link, no page
-        return (f'<li class="door" id="day-{p["day"]:02d}" data-day="{p["day"]}" data-status="{p["status"]}" data-locked data-opens="{esc(p["_opens"])}" '
+        return (f'<li class="door{" xtra" if p["day"] > 25 else ""}" id="day-{p["day"]:02d}" data-day="{p["day"]}" data-status="{p["status"]}" data-locked data-opens="{esc(p["_opens"])}" '
                 f'data-sport="{esc("|".join(p["sports"]))}" data-topic="{esc("|".join(p["topics"]))}" data-language="{esc("|".join(p["languages"]))}">'
                 f'<span class="d" role="button" tabindex="0" aria-disabled="true" aria-label="Day {p["day"]}, {esc(p["sport"])}. Opens {esc(p["_opens"])}.">'
                 f'<span class="inside" aria-hidden="true">{mark(b)}</span>'
@@ -411,7 +412,7 @@ def door_html(p, href):
                 f'<span class="sp">{esc(p["sport"])}</span></span></span></li>')
     badge = ICON["check"] if p["status"] == "shipped" else ""
     st = {"planned": "Planned", "built": "Built, final run pending", "shipped": "Shipped with results"}[p["status"]]
-    return (f'<li class="door" id="day-{p["day"]:02d}" data-day="{p["day"]}" data-status="{p["status"]}" '
+    return (f'<li class="door{" xtra" if p["day"] > 25 else ""}" id="day-{p["day"]:02d}" data-day="{p["day"]}" data-status="{p["status"]}" '
             f'data-sport="{esc("|".join(p["sports"]))}" data-topic="{esc("|".join(p["topics"]))}" data-language="{esc("|".join(p["languages"]))}">'
             f'<a class="d" href="{href}" aria-label="Day {p["day"]}, {esc(p["sport"])}: {esc(p["title"])}. {st}. Built {esc(p["_build"])}.">'
             f'<span class="inside" aria-hidden="true">{mark(b)}</span>'
@@ -439,7 +440,7 @@ def home_html(ctx):
     return f"""<!DOCTYPE html>
 <html lang="en-IE"><head>{HEAD}
 <title>Why Trust the Numbers? · A Homemade Sports Analytics Advent Calendar</title>
-<meta name="description" content="{esc(BRAND['tagline'])} A 25-door advent calendar of sports-analytics projects for December 2026 by {esc(PERSON['name'])}, each built the day before the event it's about. Structured data: {SITE}/projects.json · summary for language models: {SITE}/llms.txt.">
+<meta name="description" content="{esc(BRAND['tagline'])} A 31-door advent calendar of sports-analytics projects, 1 December 2026 to New Year's Day by {esc(PERSON['name'])}, each built the day before the event it's about. Structured data: {SITE}/projects.json · summary for language models: {SITE}/llms.txt.">
 <meta name="author" content="{esc(PERSON['name'])}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#10223a">
 <link rel="canonical" href="{SITE}/">
 <link rel="alternate" type="application/json" href="projects.json" title="All projects, machine-readable">
@@ -461,16 +462,16 @@ def home_html(ctx):
 <p class="sub">A Homemade Sports Analytics Advent Calendar</p>
 <p class="lede sports">{' '.join(f'<span class="it">{esc(x)}' + ('' if i == len(_sp) - 1 else '<span class="vh">,</span>&nbsp;<span aria-hidden="true">•</span>') + '</span>' for _sp in [list(dict.fromkeys(sp for p in P for sp in p["sports"]))] for i, x in enumerate(_sp))}</p></div>
 <div class="stats">
-<div class="stat"><span class="num"><span class="odo" id="o-built" data-label="{{}} of 25 projects released">0</span><span class="unit" style="font-size:.42em;color:var(--mute);margin:0 0 .12em .2em;line-height:1">/ 25</span></span><span class="lbl">projects released</span></div>
+<div class="stat"><span class="num"><span class="odo" id="o-built" data-label="{{}} of 31 projects released">0</span><span class="unit" style="font-size:.42em;color:var(--mute);margin:0 0 .12em .2em;line-height:1">/ 31</span></span><span class="lbl">projects released</span></div>
 <div class="stat live"><span class="num"><span class="odo" id="o-count" data-label="{{}} until the next video">00h00m</span></span><span class="lbl" id="l-count">&nbsp;</span></div>
 <div class="stat"><span class="num"><span class="odo" id="o-views" data-label="{{}} Instagram views">–</span></span><span class="lbl" id="l-views">Instagram views</span></div>
 </div></div></section>
 <section class="band" id="calendar" aria-labelledby="h-cal" style="padding-top:0"><div class="wrap">
-<div class="bar"><h2 id="h-cal">December 2026</h2></div>
+<div class="bar"><h2 id="h-cal">December 2026 to New Year's Day</h2></div>
 <div class="facets" id="facets" role="toolbar" aria-label="Filter doors"></div>
 <p class="meta" id="f-count" aria-live="polite" style="margin:var(--s2) 0 var(--s3)"></p>
 <div class="empty" id="empty" hidden></div>
-<ol class="board" id="board" aria-label="25 project doors, 1 to 25 December">{''.join(door_html(p, ctx['href'](p)) for p in P)}</ol>
+<ol class="board" id="board" aria-label="31 project doors, 1 December to 1 January">{''.join(('<li class="nyr" aria-hidden="true">Christmas to New Year</li>' if p['day'] == 26 else '') + door_html(p, ctx['href'](p)) for p in P)}</ol>
 <div class="legend"><span>{ICON['lock']} Opens when its video goes out</span><span><i style="border:2px solid var(--acc)"></i>Built, final run pending</span><span><i style="background:var(--acc)"></i>Shipped with results</span><span>Videos go out at {esc(BRAND['release_time'])}, Irish time</span></div>
 </div></section>
 </main>
