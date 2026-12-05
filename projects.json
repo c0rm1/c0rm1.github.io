@@ -351,7 +351,7 @@
       "modules": [
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Data Mining",
         "Data Engineering",
@@ -373,12 +373,62 @@
           "url": "https://fantasy.premierleague.com/api/bootstrap-static/"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "A star-schema warehouse of 5,955 FPL player-gameweeks with an OLAP cube. Points from xG, xA and xGC (shrunk for small samples) against price: the popular picks you're overpaying for are Semenyo (+\u00a32.7m), Cunha (+\u00a32.4m), Tarkowski (+\u00a31.8m), Palmer and Haaland (+\u00a31.7m); the bargains are Barry, Bogle and Le F\u00e9e.",
+      "repo": "https://github.com/c0rm1/fpl-warehouse-overpriced",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day04/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day04/infographic.mp4",
+      "glossary": [
+        {
+          "term": "Star schema",
+          "means": "One fact table (player \u00d7 gameweek) joined to dimension tables (player, team, position, gameweek, price band).",
+          "why": "Makes slicing by any dimension one simple query."
+        },
+        {
+          "term": "OLAP cube",
+          "means": "Pre-aggregated views you can roll up, drill down, slice and pivot.",
+          "why": "Answers 'points per appearance by price band and position' instantly."
+        },
+        {
+          "term": "xG / xA",
+          "means": "Expected goals and assists: how many an average finisher would score from those chances.",
+          "why": "Strips out hot and cold finishing streaks."
+        },
+        {
+          "term": "xPts",
+          "means": "Expected FPL points built from xG, xA, expected goals conceded and saves, by position.",
+          "why": "What a player's underlying numbers are worth in FPL."
+        },
+        {
+          "term": "Empirical Bayes shrinkage",
+          "means": "Pulls players with few minutes back towards the average.",
+          "why": "Stops a three-game hot streak looking like a star."
+        },
+        {
+          "term": "Fair price",
+          "means": "What players with that xPts usually cost (price regressed on xPts).",
+          "why": "The gap between price and fair price is the over- or under-pricing."
+        },
+        {
+          "term": "BPS",
+          "means": "FPL's bonus points system, scored from Opta event data: tackles, key passes, saves, recoveries.",
+          "why": "With goals, assists and clean sheets removed it measures play the points don't reward."
+        },
+        {
+          "term": "Correlation (0.59)",
+          "means": "How closely xPts tracks real points per game, from 0 (none) to 1 (perfect).",
+          "why": "Strong but not perfect: luck and finishing still move points."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-04.svg",
+      "url": "https://c0rm1.github.io/day-04.html",
+      "live": true,
       "opens": "2026-12-05T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day04/overpriced_map.png",
       "video_url": null
     },
     {
