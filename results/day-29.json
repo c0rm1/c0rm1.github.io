@@ -1,0 +1,16 @@
+{
+  "day": 29,
+  "status": "shipped",
+  "result": "From 17 minutes of dashcam video, optical flow and gradient boosting estimate speed to 1.7 m/s against the car's own speedometer (blocked cross-validation). A one-constant physics model gets 5.0. Darkness didn't matter; moving from freeway to city did. Hard-braking detection from video is weak: 63% caught, but only 11% of alarms real.",
+  "image": "assets/day29/speed_trace.png",
+  "alt": "Speed from the car's CAN bus against two video estimates over a 17-minute drive",
+  "caption": "comma.ai speed challenge footage. Every estimate is out-of-sample.",
+  "repo": "https://github.com/c0rm1/onboard-video-speed",
+  "demo_url": "assets/day29/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day29/infographic.mp4"
+    }
+  ]
+}

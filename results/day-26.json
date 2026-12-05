@@ -1,0 +1,16 @@
+{
+  "day": 26,
+  "status": "shipped",
+  "result": "Replaying the 2025 Abu Dhabi GP with every pit strategy (5,800 plans x 300 simulated races per driver), the simulator independently picks Verstappen's own plan: medium to hard around lap 24. Early stops cost their drivers 4.5 to 7 seconds in clean air, starting on softs about 14. Gradient boosting predicts laps best (0.53 s) but can't tell the compounds apart; a tyre model fitted within each driver's race can.",
+  "image": "assets/day26/strategy_space.png",
+  "alt": "Expected race time against the best plan for every one-stop pit lap, by compound pair",
+  "caption": "Every one-stop plan for the winner's car. This year's race replaces it after 6 December.",
+  "repo": "https://github.com/c0rm1/f1-race-strategy-sim",
+  "demo_url": "assets/day26/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day26/infographic.mp4"
+    }
+  ]
+}
