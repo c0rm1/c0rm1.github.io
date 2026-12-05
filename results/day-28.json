@@ -1,0 +1,16 @@
+{
+  "day": 28,
+  "status": "shipped",
+  "result": "On gravel at the limit, an extended Kalman filter that learns the grip and the gyro's offset estimates sideslip to 0.64 degrees, against 2.81 for a filter that assumes tarmac and 6.37 for steering geometry. It learns the grip to within 0.01 in about 6 seconds, and its uncertainty band holds the truth 90% of the time. On tarmac, the simple filter wins.",
+  "image": "assets/day28/gravel_limit.png",
+  "alt": "True sideslip against three estimators, and the filter's grip estimate converging to the gravel value",
+  "caption": "Simulated gravel run with known truth, 100 Hz noisy sensors.",
+  "repo": "https://github.com/c0rm1/ekf-sideslip-rally",
+  "demo_url": "assets/day28/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day28/infographic.mp4"
+    }
+  ]
+}

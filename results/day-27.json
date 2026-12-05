@@ -1,0 +1,16 @@
+{
+  "day": 27,
+  "status": "shipped",
+  "result": "Double machine learning on 450 team-seasons says an extra $10M of payroll causes about 1.0 win (95% CI 0.63 to 1.37), so a win costs about $10M. Naive regression says 0.69. The R DoubleML package agrees. Applied to 2026 payrolls, MLB's $258M cap and $180M floor would hit 6 teams and lift 15, and would not have made 2026 more even.",
+  "image": "assets/day27/dml_partial.png",
+  "alt": "A scatter of unexpected payroll against unexpected wins, with the double-ML line steeper than the naive one",
+  "caption": "What double ML sees: payroll and wins after removing what last season, the team and roster age predict.",
+  "repo": "https://github.com/c0rm1/mlb-salary-cap-double-ml",
+  "demo_url": "assets/day27/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day27/infographic.mp4"
+    }
+  ]
+}
