@@ -450,7 +450,7 @@
         "Data Mining",
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Data Mining",
         "Machine Learning"
@@ -469,12 +469,52 @@
           "url": "https://collegefootballdata.com"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "Trained on every Selection Sunday since 2014 and tested a season at a time, a hand-written Bayesian network picks 54 of the committee's 64 playoff places and a C4.5 tree 52. The tree's misses are the famous arguments (TCU 2014, Florida State 2023, Notre Dame 2025). For 2026 it agrees with 10 of the committee's current top 12.",
+      "repo": "https://github.com/c0rm1/cfp-decision-tree-committee",
+      "demo_url": "assets/day05/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day05/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Entropy / information gain",
+          "means": "How mixed the 'in or out' labels are, and how much a question reduces that.",
+          "why": "ID3 picks the question that removes the most uncertainty."
+        },
+        {
+          "term": "Gain ratio",
+          "means": "Information gain divided by how finely a split chops the data.",
+          "why": "C4.5's fix for ID3's bias towards many-valued features."
+        },
+        {
+          "term": "Pruning",
+          "means": "Cutting branches that don't help on held-out seasons.",
+          "why": "A 21-node tree pruned to 13 lost nothing: the extra branches were memorising."
+        },
+        {
+          "term": "Laplace smoothing",
+          "means": "Add one to every count before turning counts into probabilities.",
+          "why": "Stops Naive Bayes saying 'impossible' about a combination it hasn't seen."
+        },
+        {
+          "term": "Bayesian network",
+          "means": "A graph of which variables depend on which, with a probability table at each node.",
+          "why": "Captures that a conference title matters more for a power-conference team."
+        },
+        {
+          "term": "Leave one season out",
+          "means": "Train on 11 seasons, test on the 12th, repeat.",
+          "why": "Every number is from a season the model never saw."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-05.svg",
+      "url": "https://c0rm1.github.io/day-05.html",
+      "live": true,
       "opens": "2026-12-06T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day05/tree.png",
       "video_url": null
     },
     {
