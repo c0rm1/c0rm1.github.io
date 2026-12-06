@@ -1,0 +1,16 @@
+{
+  "day": 30,
+  "status": "shipped",
+  "result": "NASA's run-to-failure bearing data (9,464 raw files, featurised with PySpark in 320 s on 12 cores) through four detectors: an RMS control chart, Hotelling T², an isolation forest and an LSTM autoencoder trained on a GTX 1660 Super. Every detector caught all 4 failures, and every detector also alarmed on all 8 healthy bearings: a failing bearing makes the whole shaft vibrate more. Ranking the four bearings works where alarms don't. Over the last 10% of each test, the control chart, Hotelling and the LSTM point at a failing bearing 55–100% of the time, against 25–50% by chance. The LSTM matched the control chart but didn't beat it.",
+  "image": "assets/day30/ranking.png",
+  "alt": "Bar chart: for each detector and each of the three tests, the share of time the worst-looking bearing is one that goes on to fail, against chance",
+  "caption": "Last 10% of each run-to-failure test. Dashed lines: picking a bearing at random.",
+  "repo": "https://github.com/c0rm1/vibration-anomaly-spark",
+  "demo_url": "assets/day30/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day30/infographic.mp4"
+    }
+  ]
+}
