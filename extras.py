@@ -451,4 +451,10 @@ GLOSSARY.update({
       ("Blocked cross-validation", "Test folds are contiguous stretches of the drive, with a gap.", "Random folds would let the model memorise neighbouring frames."),
       ("Domain shift", "Testing on different conditions from training.", "Freeway to city raised the error from 1.7 to 2.5 m/s."),
       ("Precision and recall", "Share of alarms that are real; share of events caught.", "Braking: 63% caught, 11% of alarms real.")],
+ 31: [("QUBO", "A yes/no choice per option, scored by a quadratic energy.", "16 yes/no switches: sell one of 6 squad players, buy one of 10 targets."),
+      ("Qubit", "A quantum bit: a mix of 0 and 1 until it is measured.", "Simulated here: no quantum hardware needed for 16."),
+      ("QAOA", "Alternate a cost layer and a mixer layer, then tune the angles classically.", "Finds the best transfer 16% of the time with the right mixer."),
+      ("Penalty", "Extra energy added for breaking a rule.", "With every rule as a penalty, QAOA finds the best transfer only 0.6% of the time."),
+      ("XY mixer", "A mixer that moves one-hot states only to other one-hot states.", "Keeps every shot a legal one-sell, one-buy move."),
+      ("Integer program", "The classical exact method: linear constraints, solved by branch and bound.", "Gets the same answer exactly, so it is the benchmark.")],
 })

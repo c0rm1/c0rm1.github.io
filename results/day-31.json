@@ -1,0 +1,16 @@
+{
+  "day": 31,
+  "status": "shipped",
+  "result": "Gameweek 19's best single transfer (Calafiori to Hill, +2.61 expected points) set up as a 16-qubit QUBO. Standard QAOA, with every FPL rule as a penalty, finds it in 0.6% of shots: worse than picking a random sell and buy. Build the one-sell, one-buy rule into the circuit with XY mixers and that rises to 16%, ahead of simulated annealing (14%). IBM Qiskit reproduces every number to 4e-12. An ordinary integer program solves it exactly. Refreshed for the New Year gameweek on 31 Dec.",
+  "image": "assets/day31/qaoa_depth.png",
+  "alt": "Chance that one QAOA shot returns the best transfer, against circuit depth, for two mixers, with Qiskit points on top",
+  "caption": "Simulated on a classical computer. Log scale.",
+  "repo": "https://github.com/c0rm1/fpl-quantum-transfers",
+  "demo_url": "assets/day31/infographic.mp4",
+  "demos": [
+    {
+      "label": "Watch the infographic",
+      "url": "assets/day31/infographic.mp4"
+    }
+  ]
+}
