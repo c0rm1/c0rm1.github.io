@@ -535,7 +535,7 @@
       "modules": [
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Data Mining"
       ],
@@ -557,12 +557,62 @@
           "url": "https://github.com/jldbc/pybaseball"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "31,506 plate appearances as shopping baskets, mined with Apriori and FP-growth written out (same 2,148 itemsets, FP-growth 40x faster). Against at-bats of the same length, breaking balls doubled up still raise strikeouts: sweeper then curveball +34%, three curveballs +30%. Sinker sequences cut them by a quarter or more.",
+      "repo": "https://github.com/c0rm1/pitch-sequence-baskets",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day06/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day06/infographic.mp4",
+      "glossary": [
+        {
+          "term": "Basket",
+          "means": "One plate appearance: the set of pitch types thrown and how it ended.",
+          "why": "Treats an at-bat like a shopping trip so market-basket tools apply."
+        },
+        {
+          "term": "Support",
+          "means": "Share of baskets containing an itemset.",
+          "why": "Rules from rare combinations aren't worth trusting."
+        },
+        {
+          "term": "Confidence",
+          "means": "Of the baskets with X, the share that also end in Y (e.g. a strikeout).",
+          "why": "The rule's hit rate."
+        },
+        {
+          "term": "Lift",
+          "means": "Confidence divided by how often Y happens anyway. Above 1 means X helps.",
+          "why": "Raw lift is fooled when longer at-bats both hold more pitches and strike out more."
+        },
+        {
+          "term": "Length-matched lift",
+          "means": "Lift against the strikeout rate of at-bats the same length.",
+          "why": "The honest version: curveball pairs fall from 1.7\u00d7 to 1.2\u00d7."
+        },
+        {
+          "term": "Apriori",
+          "means": "Builds frequent itemsets level by level, pruning any whose subsets are rare.",
+          "why": "Simple and correct, but slow: 7.83 s here."
+        },
+        {
+          "term": "FP-growth",
+          "means": "Compresses the baskets into a tree and mines it without generating candidates.",
+          "why": "Same 2,148 itemsets in 0.22 s."
+        },
+        {
+          "term": "Putaway pitch",
+          "means": "The pitch that ends an at-bat with a strikeout.",
+          "why": "Curveball, splitter and sweeper lead after the length correction."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-06.svg",
+      "url": "https://c0rm1.github.io/day-06.html",
+      "live": true,
       "opens": "2026-12-07T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day06/rules_to_strikeout.png",
       "video_url": null
     },
     {
