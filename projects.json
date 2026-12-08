@@ -634,7 +634,7 @@
       "modules": [
         "Cloud Computing"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Cloud Computing",
         "Simulation"
@@ -653,12 +653,57 @@
           "url": "https://inside.fifa.com/innovation/world-cup-2022/semi-automated-offside-technology"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "An offside check (21 MB, 2.7 TFLOP) takes 62 ms at a stadium edge rack and 189 ms in the nearest cloud. Distance barely matters (London to Frankfurt adds 10 ms); the uplink does (168 ms of transfer at 1 Gbps). A 15-minute outage delays waiting-for-the-cloud verdicts by up to 8 minutes, and edge verdicts by none.",
+      "repo": "https://github.com/c0rm1/offside-edge-vs-cloud",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day07/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day07/infographic.mp4",
+      "glossary": [
+        {
+          "term": "Latency",
+          "means": "Time from the moment of the pass to a verdict.",
+          "why": "Offside has to be decided in seconds, not minutes."
+        },
+        {
+          "term": "p50 / p99",
+          "means": "The typical time and the time 99% of checks beat.",
+          "why": "Fans notice the slow ones, so p99 matters as much as the average."
+        },
+        {
+          "term": "Edge computing",
+          "means": "Running the work in or near the stadium instead of a distant data centre.",
+          "why": "Cuts the time spent moving 21 MB of frames per check."
+        },
+        {
+          "term": "Uplink",
+          "means": "Bandwidth out of the stadium.",
+          "why": "The cloud only wins above ~2,069 Mbps, more than stadiums have spare."
+        },
+        {
+          "term": "Offloading break-even",
+          "means": "The bandwidth at which sending work away gets as fast as doing it locally.",
+          "why": "Turns 'cloud or edge?' into one number."
+        },
+        {
+          "term": "CAP theorem",
+          "means": "In a network partition a system must choose consistency (wait) or availability (answer now).",
+          "why": "Waiting for the cloud during an outage stalled a check for 490 s; deciding locally took 25 s."
+        },
+        {
+          "term": "Least privilege (IAM)",
+          "means": "Each component gets only the permissions it needs.",
+          "why": "A compromised camera can't rewrite verdicts."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-07.svg",
+      "url": "https://c0rm1.github.io/day-07.html",
+      "live": true,
       "opens": "2026-12-08T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day07/latency_by_tier.png",
       "video_url": null
     },
     {
