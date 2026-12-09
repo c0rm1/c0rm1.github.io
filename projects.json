@@ -724,7 +724,7 @@
       "modules": [
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Data Mining",
         "Statistics"
@@ -743,12 +743,52 @@
           "url": "https://fbref.com/en/comps/8/Champions-League-Stats"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "Clustering 180 Champions League performances gives four styles (siege, control, even contest, low block), though the silhouette says styles are a continuum. Six outlier methods agree on the weird ones: Villarreal's 1-0 win with +4 SD clearances, Lens 1-9 Como. Real Madrid have laid siege in four of five games before Arsenal.",
+      "repo": "https://github.com/c0rm1/ucl-performance-outliers",
+      "demo_url": "assets/day08/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day08/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "k-means",
+          "means": "Assign each point to its nearest centre, move centres to the mean, repeat.",
+          "why": "The workhorse clustering method, done by hand here."
+        },
+        {
+          "term": "Silhouette",
+          "means": "How much closer a point is to its own cluster than to the next one (\u22121 to 1).",
+          "why": "Low values here say styles are a continuum, not islands."
+        },
+        {
+          "term": "PAM (k-medoids)",
+          "means": "Like k-means, but each centre must be a real performance.",
+          "why": "Robust to outliers, and the centres are actual matches."
+        },
+        {
+          "term": "DBSCAN",
+          "means": "Clusters are dense regions; points in sparse areas are noise.",
+          "why": "Found one dense blob, which is itself a finding."
+        },
+        {
+          "term": "Mahalanobis distance",
+          "means": "Distance from the average that accounts for how features vary together.",
+          "why": "Flags combinations that are rare even if each number alone isn't."
+        },
+        {
+          "term": "LOF",
+          "means": "Local outlier factor: how much sparser a point's neighbourhood is than its neighbours'.",
+          "why": "Catches points that are odd for their local area."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-08.svg",
+      "url": "https://c0rm1.github.io/day-08.html",
+      "live": true,
       "opens": "2026-12-09T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day08/outlier_map.png",
       "video_url": null
     },
     {
