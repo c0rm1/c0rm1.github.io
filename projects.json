@@ -857,7 +857,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Statistics",
         "Machine Learning",
@@ -878,12 +878,57 @@
           "url": "https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "Treat a throw as a Gaussian cloud and blur the board by it: treble 20 stops being the best aim at about a 59 three-dart average. Below that, aim at the 19 (pub players gain 2.7 points a visit), then drift left of the bull. Bayes estimates a player's accuracy from 15 darts' scores alone.",
+      "repo": "https://github.com/c0rm1/darts-where-to-aim",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day10/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day10/infographic.mp4",
+      "glossary": [
+        {
+          "term": "\u03c3 (sigma)",
+          "means": "The spread of your darts around where you aim, in mm.",
+          "why": "It's your skill in one number: ~8 mm for a pro, ~25 mm for a pub player."
+        },
+        {
+          "term": "3-dart average",
+          "means": "Average score per visit of three darts.",
+          "why": "The everyday way to say how good someone is; it maps to \u03c3."
+        },
+        {
+          "term": "Expected score map",
+          "means": "For every aim point, the average score you'd get with your \u03c3.",
+          "why": "Its peak is where you should aim."
+        },
+        {
+          "term": "Convolution (FFT)",
+          "means": "Blurring the board's scores by your throw spread, done fast with a Fourier transform.",
+          "why": "One pass computes the whole map for each skill level."
+        },
+        {
+          "term": "Switch point",
+          "means": "The skill level where treble 20 stops being the best aim: \u03c3 \u2248 17 mm, ~59 average.",
+          "why": "Below it, the 19 side is safer because its neighbours score more."
+        },
+        {
+          "term": "Posterior / credible interval",
+          "means": "Bayes' estimate of your \u03c3 from your scores, with a 90% range.",
+          "why": "After 15 darts the range has narrowed to 20-34 mm."
+        },
+        {
+          "term": "kNN with a KD-tree",
+          "means": "Looks up the best aim of the nearest pre-computed skill levels.",
+          "why": "Instant answers without recomputing the map."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-10.svg",
+      "url": "https://c0rm1.github.io/day-10.html",
+      "live": true,
       "opens": "2026-12-11T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day10/where_to_aim.png",
       "video_url": null
     },
     {
