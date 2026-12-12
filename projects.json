@@ -949,7 +949,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Machine Learning"
       ],
@@ -967,12 +967,52 @@
           "url": "https://cricsheet.org/downloads/"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "At halfway an SVM calls 82% of BBL and IPL chases correctly (2024 onwards, never seen in training), against 78.5% for the commentator's rule of thumb. The kernel barely matters: the boundary is nearly a straight line in required rate and wickets. What no model can do is spot a last-over finish from halfway.",
+      "repo": "https://github.com/c0rm1/t20-chase-svm",
+      "demo_url": "assets/day11/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day11/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Support vector machine",
+          "means": "Finds the boundary with the widest margin between wins and losses.",
+          "why": "Only the points near the boundary (support vectors) decide it."
+        },
+        {
+          "term": "Soft margin (C)",
+          "means": "How much the SVM is allowed to misclassify to keep a wide margin.",
+          "why": "Large C fits training data more tightly and overfits: 88% train, 78% test."
+        },
+        {
+          "term": "Kernel",
+          "means": "A way to draw curved boundaries by comparing points in a richer space.",
+          "why": "Here the curve barely helped: the boundary is almost straight."
+        },
+        {
+          "term": "Information gain filter",
+          "means": "Ranks features by how much they reduce uncertainty about the result.",
+          "why": "Required rate and runs needed carry the most information."
+        },
+        {
+          "term": "Forward selection",
+          "means": "Add features one at a time while cross-validated accuracy improves.",
+          "why": "Kept 5 of 14 features with no loss."
+        },
+        {
+          "term": "One-vs-rest / one-vs-one",
+          "means": "Two ways to turn yes/no classifiers into a 3-way classifier.",
+          "why": "Neither can find last-over finishes from halfway."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-11.svg",
+      "url": "https://c0rm1.github.io/day-11.html",
+      "live": true,
       "opens": "2026-12-12T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day11/svm_margin.png",
       "video_url": null
     },
     {

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><script>document.documentElement.classList.add('js')</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>Day 11 · The Bowler&#x27;s Holding, the Margin&#x27;s Wide · Why Trust the Numbers?</title>
+<meta name="description" content="Day 11 of 31 (Cricket): SVMs with kernels on ball-by-ball data, information-gain and wrapper feature selection, and PCA.">
+<meta name="theme-color" content="#0c1522"><link rel="canonical" href="https://c0rm1.github.io/day-11.html">
+<link rel="alternate" type="application/json" href="projects.json" title="All projects, machine-readable">
+<meta property="og:title" content="Day 11: The Bowler&#x27;s Holding, the Margin&#x27;s Wide"><meta property="og:description" content="SVMs with kernels on ball-by-ball data, information-gain and wrapper feature selection, and PCA.">
+<meta property="og:image" content="https://c0rm1.github.io/assets/day11/svm_margin.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://c0rm1.github.io/day-11.html","url":"https://c0rm1.github.io/day-11.html","name":"The Bowler's Holding, the Margin's Wide","description":"SVMs with kernels on ball-by-ball data, information-gain and wrapper feature selection, and PCA.","about":["Cricket"],"keywords":["Machine Learning","Python","SVM","Feature selection","PCA"],"author":{"@type":"Person","name":"Cormac Kehoe","url":"https://c0rm1.github.io"},"creativeWorkStatus":"shipped","dateCreated":"2026-12-11","datePublished":"2026-12-12","isPartOf":{"@type":"WebSite","url":"https://c0rm1.github.io/","name":"Why Trust the Numbers?"},"position":11,"subjectOf":{"@type":"Event","name":"Big Bash opener in Chennai, 12 Dec"},"hasPart":[{"@type":"CreativeWork","name":"The event: Big Bash League opener"},{"@type":"CreativeWork","name":"The data: Cricsheet ball-by-ball data"},{"@type":"CreativeWork","name":"Architecture: How the system fits together","url":"assets/arch/day-11.svg"},{"@type":"CreativeWork","name":"Checked: Why trust these numbers?","url":"assets/day11/svm_margin.png"},{"@type":"CreativeWork","name":"Demo: Demo video"},{"@type":"CreativeWork","name":"Instagram: Can a machine call a run chase after 10 overs?"},{"@type":"CreativeWork","name":"Code: The repo","url":"https://github.com/c0rm1/t20-chase-svm"},{"@type":"CreativeWork","name":"Course skills: Machine Learning"}]}</script>
+<style>/* VOICE everyday: a sports-analytics account's home, read in the first ten seconds
+   IDEA an advent calendar for a December of projects; each door opens onto a field you walk down
+   COLOUR white ground, navy ink #10223a, one accent: signal orange #ff5a1f; night #0c1522
+   TYPE Archivo condensed 800 for the wordmark, numbers and headings; Public Sans for text; tabular figures */
+@view-transition{navigation:auto}
+:root{color-scheme:light dark;interpolate-size:allow-keywords;--bg:light-dark(#ffffff,#0c1522);--ink:light-dark(#10223a,#e8edf5);--mute:light-dark(#56657d,#9aa8bd);--line:light-dark(#dfe4ec,#223149);--tile:light-dark(#f3f5f9,#132036);--pop:light-dark(#ffffff,#16243b);--acc:#ff5a1f;--acc-ink:light-dark(#c63d08,#ff8a5c);
+--night:#0c1522;--door:light-dark(#10223a,#1a3052);--chalk:#e8edf5;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--r:10px;--spring:cubic-bezier(.2,.9,.25,1.15);--ease:cubic-bezier(.6,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,.num,.word,.wm{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:78%;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:22px}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--acc-ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:var(--s7) max(5vw,16px)}
+.icon{width:18px;height:18px;flex:none;vertical-align:-3px}
+.lede{color:var(--mute);max-width:64ch;margin:var(--s3) 0 0}
+.meta{color:var(--mute);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .18s var(--spring),background-color .15s,border-color .15s}
+button:active,.btn:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border-radius:var(--r);border:1px solid var(--ink);text-decoration:none;font-weight:600;background:transparent;transition:transform .18s var(--spring),border-color .15s}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{color:inherit;border-color:var(--acc)}
+.btn.primary:hover{color:var(--bg)}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:var(--r);padding:2px var(--s2);margin:0 var(--s1) var(--s1) 0}
+
+.hud{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) max(3vw,12px);background:linear-gradient(rgb(12 21 34/.92),rgb(12 21 34/.92));border-bottom:1px solid #223149;transition:opacity .4s,translate .4s var(--spring)}
+body[data-intro] .hud{opacity:0;translate:0 -8px}
+.hud .home{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r);color:var(--chalk);flex:none}
+.hud .home svg{width:30px;height:30px}
+.hud .home:hover{background:#16243b;color:var(--chalk)}
+.hud .ttl-h{display:grid;line-height:1.2;flex:1}
+.hud .ttl-h span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9aa8bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .ttl-h b{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.on{display:grid;justify-items:end;gap:4px;width:150px;flex:none}
+.on span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
+.on b{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:22px;line-height:1}
+.on i{display:block;width:100%;height:4px;border-radius:2px;background:#223149;overflow:hidden}
+.on i::after{content:"";display:block;height:100%;width:calc(var(--prog,0)*100%);background:var(--acc)}
+.hud .x{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid #223149;color:var(--chalk);flex:none;text-decoration:none}
+.hud .x:hover{border-color:var(--acc);color:var(--chalk)}
+.hud .x:active,.hud .home:active{transform:scale(.97)}
+.card{display:grid;gap:var(--s2);background:#fff;color:#10223a;border-radius:var(--r);padding:var(--s4) var(--s5) var(--s5);border-top:4px solid var(--acc);box-shadow:0 18px 48px rgb(8 14 24/.45);text-decoration:none;transition:transform .18s var(--spring),box-shadow .2s,opacity .5s,translate .6s var(--spring)}
+a.card:hover{color:#10223a;box-shadow:0 22px 56px rgb(8 14 24/.6),0 0 0 2px var(--acc)}
+a.card:active{transform:scale(.97)}
+.card .k{display:flex;align-items:center;gap:var(--s2);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#c63d08}
+.card h2{font-size:clamp(22px,2.4vw,28px)}
+.card p{margin:0;font-size:15px;line-height:1.5;color:#3a4a63}
+.card .cta{display:flex;align-items:center;gap:var(--s2);font-weight:600;font-size:14px;margin-top:var(--s1)}
+.card .cta .icon{width:16px;height:16px}
+.card .thumb{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#f3f5f9;margin-top:var(--s1)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tags{margin-top:var(--s1)}
+.card .tag{border-color:#dfe4ec;color:#3a4a63}
+.card .ctas{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:var(--s1)}
+.card .ctas .cta{margin:0;color:#10223a;text-decoration:none;border-bottom:1px solid transparent;background:none;border-top:0;border-left:0;border-right:0;padding:0;font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.card .ctas .cta:hover{color:#c63d08;border-bottom-color:currentColor}
+.card a.thumb{display:block}
+dialog.gl{border:0;border-radius:var(--r);padding:var(--s5);max-width:min(720px,94vw);max-height:86svh;overflow:auto;background:#fff;color:#10223a}
+dialog.gl::backdrop{background:rgb(8 14 24/.82)}
+dialog.gl[open]{animation:pop .32s var(--spring)}
+dialog.gl .glbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+dialog.gl .glbar button{width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r);border:1px solid #dfe4ec;background:transparent;color:#10223a}
+dialog.gl dl{margin:0;display:grid;gap:var(--s3)}
+dialog.gl dt{font-weight:700;font-size:17px}
+dialog.gl dd{margin:2px 0 0;font-size:15px;line-height:1.5;color:#3a4a63}
+dialog.gl dd .why{display:block;margin-top:2px;color:#c63d08}
+.card.pend{background:rgb(12 21 34/.78);color:var(--chalk);border:1px dashed #3a4d6b;border-top:4px solid #3a4d6b;box-shadow:none;backdrop-filter:blur(2px)}
+.card.pend .k{color:#9aa8bd}.card.pend p{color:#9aa8bd}.card.pend .cta{color:#9aa8bd;font-weight:400}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:90svh;color:var(--chalk);overflow:visible}
+dialog.lb::backdrop{background:rgb(8 14 24/.82)}
+dialog.lb[open]{animation:pop .32s var(--spring)}
+@keyframes pop{from{opacity:0;scale:.94}}
+dialog.lb img{display:block;max-width:100%;max-height:80svh;border-radius:var(--r);background:#fff}
+dialog.lb .lbbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s2)}
+dialog.lb button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);border:1px solid #3a4d6b;background:transparent}
+@media(max-width:720px){.on{width:96px}.on b{font-size:18px}.hud .ttl-h b{font-size:17px}.hud .home{display:none}.card{padding:var(--s3) var(--s4) var(--s4)}.card p{font-size:14px}}
+
+html{scroll-snap-type:y proximity}
+.track{position:relative;height:900svh}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.zw{position:absolute;inset:0;transform-origin:50% 50%}
+.box{position:absolute;transform-origin:50% 50%;will-change:transform}
+html,body{background:var(--night);color:var(--chalk)}
+.box>div:first-child{position:absolute;inset:0}.box>div:first-child>svg{width:100%!important;height:100%!important}
+.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.route .r{fill:none;stroke:var(--acc);stroke-linecap:round;stroke-linejoin:round}
+.route .g{fill:none;stroke:rgb(232 237 245/.2);stroke-linecap:round;stroke-dasharray:.004 .012}
+.route circle{fill:var(--night);stroke:var(--chalk);transition:fill .3s,stroke .3s}
+.route circle.hit{fill:var(--acc);stroke:var(--acc)}
+.route{opacity:0;transition:opacity .6s}
+body[data-live] .route{opacity:1}
+.rider{position:absolute;left:0;top:0;pointer-events:none;filter:drop-shadow(0 4px 10px rgb(8 14 24/.55));opacity:0;transition:opacity .3s}
+.rider svg{width:100%;height:100%;display:block;overflow:visible}
+.ttl{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:92px;display:grid;gap:var(--s2);transition:opacity .3s;pointer-events:none}
+.ttl h1{font-size:clamp(28px,4vw,48px);color:#fff;max-width:20ch}
+.ttl .sub{margin:0;font-size:clamp(15px,1.6vw,19px);color:#c9d3e1;max-width:40ch}
+.ttl .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
+.ttl,.go{animation:rise .7s 2.6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.go{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:var(--s2);font-weight:600;font-size:15px;transition:opacity .3s;pointer-events:none}
+body[data-scrolled] .ttl,body[data-scrolled] .go{opacity:0}
+.stops{list-style:none;margin:0;padding:0}
+html.js .stop{position:absolute;left:0;top:0;width:min(360px,calc(100vw - 32px));z-index:3;transition:opacity .3s}
+html.js .stop .card{transition:transform .18s var(--spring),box-shadow .2s}
+html.js .stop[data-off]{opacity:0;pointer-events:none}
+html.js .stop{opacity:0}
+html.js .stops[data-mode=single] .stop:not([data-off]){opacity:1}
+html.js .stops[data-mode=single] .stop{left:max(3vw,16px);top:auto;bottom:max(24px,env(safe-area-inset-bottom));transform:none!important;transition:opacity .3s,translate .35s var(--spring)}
+html.js .stops[data-mode=single] .stop[data-off]{translate:0 16px}
+html:not(.js) .track{height:auto}
+html:not(.js) .stage{position:relative;height:100svh}
+html:not(.js) .stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s4);padding:var(--s6) max(4vw,16px)}
+.ft{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));translate:-50% 0;z-index:4;display:inline-flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--s5);border-radius:var(--r);background:var(--acc);color:#fff;text-decoration:none;font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:clamp(22px,3vw,32px);opacity:0;pointer-events:none;transition:opacity .35s,translate .35s var(--spring),transform .18s var(--spring);white-space:nowrap}
+.ft span{font-family:"Public Sans",sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+body[data-end] .ft{opacity:1;pointer-events:auto}
+.ft:hover{color:#fff}.ft:active{transform:scale(.97)}
+html.js .stop:not([data-full]) .card{padding:10px 14px 11px;gap:2px;border-top-width:3px}
+html.js .stop:not([data-full]) .card>:not(.k):not(h2){display:none}
+html.js .stop:not([data-full]) .card h2{font-size:17px}
+html.js .stop:not([data-full]) .card .k{font-size:11px}
+html.js .stops[data-mode=along] .stop:not([data-full]){width:max-content;max-width:250px}
+body[data-nostem] .box .stem{opacity:0;transition:opacity .6s}
+.hitm circle{fill:var(--night);stroke:var(--chalk);transition:fill .3s}
+.hitm path{stroke:#fff;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.hitm.hit circle{fill:var(--acc);stroke:var(--acc)}.hitm.hit path{opacity:1}
+body[data-live] .route.dart{opacity:1}
+.co{position:absolute;right:max(3vw,16px);top:96px;width:250px;background:rgb(12 21 34/.88);border:1px solid #223149;border-radius:var(--r);padding:var(--s4);z-index:3;display:grid;gap:var(--s2);animation:rise .7s 2.6s ease both}
+.co .kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa8bd}
+.co .left{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:60px;line-height:1;color:#fff;transition:color .3s}
+.co .left[data-out]{color:var(--acc)}
+.co ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.co li{position:relative;display:grid;grid-template-columns:48px 1fr auto;gap:var(--s2);align-items:center;font-size:14px;color:#9aa8bd;padding:5px 8px;border-radius:6px;transition:background-color .2s,color .2s}
+.co li b{font-family:Archivo,sans-serif;font-stretch:78%;font-weight:800;font-size:17px;color:var(--chalk)}
+.co li i{font-style:normal;font-size:13px}
+.co li[data-now]{background:#16243b;color:var(--chalk)}
+.co li[data-done]{color:#5d6b82}.co li[data-done] b{color:#5d6b82}
+.co li::after{content:"";position:absolute;left:6px;right:6px;top:50%;border-top:2px solid var(--acc);transform:scaleX(0) rotate(-3deg);transform-origin:left;transition:transform .35s var(--ease)}
+.co li[data-done]::after{transform:scaleX(1) rotate(-3deg)}
+@media(max-width:760px){.co{top:84px;right:10px;width:auto;padding:var(--s2) var(--s3);gap:0}.co ol{display:none}.co .left{font-size:34px}}
+body[data-door] .bo{display:none}body[data-door] .bi{animation:none}
+@media(max-width:720px){.ttl{top:84px}.stage:has(.co) .ttl{right:132px}}
+@media(prefers-reduced-motion:reduce){.box *{animation-duration:1ms!important;animation-delay:0s!important}}
+
+@keyframes bout{0%,35%{opacity:1;transform:none}100%{opacity:0;transform:scaleY(.55)}}
+@keyframes bin{0%,40%{opacity:0;transform:scale(1.25,1.6)}100%{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw{from{stroke-dashoffset:1px}to{stroke-dashoffset:0px}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes stem{from{transform:translateY(-0px) scaleY(1.5632);stroke-width:33.02px;stroke:#e8edf5}to{transform:none;stroke-width:30.5px;stroke:#2c4a70}}
+.stem{transform-origin:750px 650px;animation:stem 1s .6s cubic-bezier(.6,0,.2,1) both}
+@keyframes capT{from{transform:translate(0px,-68.86px) scaleX(3.6092);stroke-width:33.02px}to{transform:none;stroke-width:2.5px;}}
+.capT{transform-origin:750px 561.6px;animation:capT 1s .6s cubic-bezier(.6,0,.2,1) both}
+@keyframes capB{from{transform:translate(0px,68.86px) scaleX(3.6092);stroke-width:33.02px}to{transform:none;stroke-width:2.5px;}}
+.capB{transform-origin:750px 738.4px;animation:capB 1s .6s cubic-bezier(.6,0,.2,1) both}
+@keyframes ball{to{transform:rotate(720deg) scale(0.3878)}}
+.ballg,.bo,.bi{transform-origin:750px 650px}
+.ballg{animation:ball 1.2s .6s cubic-bezier(.6,0,.2,1) both}
+.bo{animation:bout 1.2s .6s ease-in both}
+.bi{animation:bin 1.2s .6s ease-out both}
+.gy{animation:grow .5s cubic-bezier(.3,0,.2,1) both}
+.gx{animation:growx .5s cubic-bezier(.3,0,.2,1) both}
+.dr{stroke-dasharray:1px;animation:draw .9s cubic-bezier(.4,0,.2,1) both}
+.fd{animation:fade .7s ease both}</style></head><body>
+<!-- For agents: this page is Day 11 of 31. The stops below are in order: the plan, the data, the architecture
+     diagram, the checked results, the demo video, the Instagram video, the code and the course skills. Stops marked
+     "Not out yet" have no link until they ship. All projects: /projects.json -->
+<header class="hud" id="hud"><a class="home" href="index.html#day-11" data-back aria-label="Back to the calendar"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="beam" d="M50 12V88M34 12H66M34 88H66" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><g class="ball" transform="translate(50 50)"><g transform="translate(-19.5 -19.5) scale(.39)"><circle cx="50" cy="50" r="46" fill="#ff5a1f"></circle><path d="M30 8 C46 30 46 70 30 92 M38 6 C54 30 54 70 38 94" fill="none" stroke="#ffffff" stroke-width="3"></path><path d="M30 20 l8 0 M37 34 l8 0 M40 50 l8 0 M37 66 l8 0 M30 80 l8 0" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"></path></g></g></svg></a>
+<div class="ttl-h"><span>Day 11 of 31 · Cricket</span><b>The Bowler&#x27;s Holding, the Margin&#x27;s Wide</b></div>
+<div class="on" aria-hidden="true"><span>Ball at</span><b id="on-b">Boundary</b><i></i></div>
+<a class="x" href="index.html#day-11" data-back aria-label="Back to the calendar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a></header>
+<main class="track" id="track"><div class="stage">
+<div class="zw" id="zw"><div class="box" id="box">
+<div class="" style="position: absolute; inset: 0">
+<svg width="715.38" height="620" viewBox="0 0 1500 1300" style="display: block; overflow: visible" role="img" aria-label="Cricket field drawn out from the Why trust the numbers? mark">
+<clipPath id="oval"><ellipse cx="750" cy="650" rx="740" ry="640"></ellipse></clipPath>
+<ellipse class="fd" cx="750" cy="650" rx="740" ry="640" fill="#11243f" style="animation-delay: 1.3s"></ellipse>
+<g class="fd" style="animation-delay: 1.50s"><rect x="30" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="150" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="270" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="390" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="510" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="630" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="750" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="870" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="990" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="1110" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="1230" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect><rect x="1350" y="10" width="60" height="1280" fill="#142a49" clip-path="url(#oval)"></rect></g>
+<path class="dr" d="M476 549.4 A274 274 0 0 1 1024 549.4 V750.6 A274 274 0 0 1 476 750.6 Z" pathLength="1" fill="none" stroke="#e8edf5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"  style="animation-delay: 1.80s"></path>
+<path class="dr" d="M10 650 A740 640 0 1 1 1490 650 A740 640 0 1 1 10 650" pathLength="1" fill="none" stroke="#e8edf5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"  style="animation-delay: 2.20s"></path>
+<g class="fd" style="animation-delay: 1.70s"><line x1="736.8" y1="549.4" x2="763.2" y2="549.4" stroke="#e8edf5" stroke-width="2.5"></line><line x1="736.8" y1="537.2" x2="736.8" y2="573.4" stroke="#e8edf5" stroke-width="2.5"></line><line x1="763.2" y1="537.2" x2="763.2" y2="573.4" stroke="#e8edf5" stroke-width="2.5"></line><circle cx="746" cy="549.4" r="2.6" fill="#ff5a1f"></circle><circle cx="750" cy="549.4" r="2.6" fill="#ff5a1f"></circle><circle cx="754" cy="549.4" r="2.6" fill="#ff5a1f"></circle></g>
+<g class="fd" style="animation-delay: 1.70s"><line x1="736.8" y1="750.6" x2="763.2" y2="750.6" stroke="#e8edf5" stroke-width="2.5"></line><line x1="736.8" y1="762.8" x2="736.8" y2="726.6" stroke="#e8edf5" stroke-width="2.5"></line><line x1="763.2" y1="762.8" x2="763.2" y2="726.6" stroke="#e8edf5" stroke-width="2.5"></line><circle cx="746" cy="750.6" r="2.6" fill="#ff5a1f"></circle><circle cx="750" cy="750.6" r="2.6" fill="#ff5a1f"></circle><circle cx="754" cy="750.6" r="2.6" fill="#ff5a1f"></circle></g>
+
+<line class="stem" x1="750" x2="750" y1="549.4" y2="750.6" stroke="#e8edf5" stroke-linecap="butt"></line>
+<line class="capT" x1="731.7" y1="561.6" x2="768.3" y2="561.6" stroke="#e8edf5" stroke-linecap="round"></line>
+<line class="capB" x1="731.7" y1="738.4" x2="768.3" y2="738.4" stroke="#e8edf5" stroke-linecap="round"></line>
+<g class="ballg" data-b-opacity="fieldBall"><g class="bo"><circle cx="750" cy="650" r="70.29" fill="#ff5a1f"></circle><path d="M716.89 650 L741.72 674.83 L787.25 625.17" fill="none" stroke="#ffffff" stroke-width="20.69" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="bi"><g transform="translate(673.59 573.59) scale(1.52814)"><circle cx="50" cy="50" r="46" fill="#ff5a1f"></circle><path d="M30 8 C46 30 46 70 30 92 M38 6 C54 30 54 70 38 94" fill="none" stroke="#ffffff" stroke-width="3"></path><path d="M30 20 l8 0 M37 34 l8 0 M40 50 l8 0 M37 66 l8 0 M30 80 l8 0" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"></path></g></g></g>
+</svg>
+<div style="position: absolute; inset: 0; pointer-events: none">
+</div>
+</div>
+<svg class="route" viewBox="0 0 1500 1300" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M60.0 650.0 L1440.0 650.0" pathLength="1"/><path class="r" d="M60.0 650.0 L1440.0 650.0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><circle cx="60.0" cy="650.0" r="8"/><circle cx="257.2" cy="650.0" r="8"/><circle cx="454.3" cy="650.0" r="8"/><circle cx="651.5" cy="650.0" r="8"/><circle cx="848.5" cy="650.0" r="8"/><circle cx="1045.7" cy="650.0" r="8"/><circle cx="1242.8" cy="650.0" r="8"/><circle cx="1440.0" cy="650.0" r="8"/></svg></div>
+<div class="rider" id="rider" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ff5a1f"></circle><path d="M30 8 C46 30 46 70 30 92 M38 6 C54 30 54 70 38 94" fill="none" stroke="#ffffff" stroke-width="3"></path><path d="M30 20 l8 0 M37 34 l8 0 M40 50 l8 0 M37 66 l8 0 M30 80 l8 0" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"></path></svg></div></div>
+<div class="ttl"><span class="kicker">Day 11 of 31 · Cricket · Built Fri 11 Dec · Video Sat 12 Dec</span><h1>The Bowler&#x27;s Holding, the Margin&#x27;s Wide</h1><p class="sub">Calling a T20 run chase after 10 overs</p></div>
+<span class="go" aria-hidden="true">Scroll to start <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span>
+<ol class="stops" id="stops" aria-label="Stops along the cricket route"><li class="stop"><div class="card"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Boundary · The event</span><h2>Big Bash League opener</h2><p>SVMs with kernels on ball-by-ball data, information-gain and wrapper feature selection, and PCA.</p></div></li><li class="stop"><div class="card"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>In the deep · The data</span><h2>Cricsheet ball-by-ball data</h2><span class="ctas"><a class="cta" href="https://cricsheet.org/downloads/" target="_blank" rel="noopener">Cricsheet ball-by-ball data <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></span></div></li><li class="stop"><a class="card" href="assets/arch/day-11.svg" data-lb="Architecture" data-alt="Architecture diagram for Day 11: The Bowler&#x27;s Holding, the Margin&#x27;s Wide"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="8.5" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v3.5h11V8M12 11.5V16"/></svg>30-yard circle · Architecture</span><h2>How the system fits together</h2><p>From the data source to the numbers in the video, as one flow chart.</p><span class="cta">Open the diagram →</span></a></li><li class="stop"><div class="card"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Inner ring · Checked</span><h2>Why trust these numbers?</h2><p>At halfway an SVM calls 82% of BBL and IPL chases correctly (2024 onwards, never seen in training), against 78.5% for the commentator&#x27;s rule of thumb. The kernel barely matters: the boundary is nearly a straight line in required rate and wickets. What no model can do is spot a last-over finish from halfway.</p><a class="thumb" href="assets/day11/svm_margin.png" data-lb="Output" data-alt="SVM decision boundaries and margins for T20 chases at 10 overs, plotted by required-minus-current run rate and wickets down"><img src="assets/day11/svm_margin.png" alt="SVM decision boundaries and margins for T20 chases at 10 overs, plotted by required-minus-current run rate and wickets down" loading="lazy"></a><span class="ctas"><a class="cta" href="assets/day11/svm_margin.png" data-lb="Output" data-alt="SVM decision boundaries and margins for T20 chases at 10 overs, plotted by required-minus-current run rate and wickets down">See the output →</a><button type="button" class="cta gl-open" data-gl><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg> What the terms mean</button></span></div></li><li class="stop"><div class="card"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Inner ring · Demo</span><h2>Demo video</h2><p>The project explained in under a minute: the data, the method and what it found.</p><span class="ctas"><a class="cta" href="assets/day11/infographic.mp4" target="_blank" rel="noopener">Watch the infographic <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></span></div></li><li class="stop"><div class="card pend"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>30-yard circle · Instagram</span><h2>Can a machine call a run chase after 10 overs?</h2><p>Goes out Sat 12 Dec at 09:00, the day of the event.</p><span class="cta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Not out yet</span></div></li><li class="stop"><a class="card" href="https://github.com/c0rm1/t20-chase-svm" target="_blank" rel="noopener"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>In the deep · Code</span><h2>The repo</h2><p>Code, README and a Dockerfile to rerun it.</p><span class="cta">Open on GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></a></li><li class="stop"><div class="card"><span class="k"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Boundary · Course skills</span><h2>Machine Learning</h2><p>What this project practises from Data Mining, Machine Learning and Cloud Computing.</p><span class="tags"><span class="tag">SVM</span><span class="tag">Feature selection</span><span class="tag">PCA</span></span></div></li></ol>
+<a class="ft" href="index.html#day-11" data-back><span>Full time</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Back to the calendar</a>
+</div></main>
+<dialog class="lb" id="lb" aria-label="Enlarged image"><div class="lbbar"><b class="lbt wm" style="font-size:22px"></b><button data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><img alt=""></dialog>
+<dialog class="gl" id="gl" aria-labelledby="glh"><div class="glbar"><b class="wm" id="glh" style="font-size:22px">What the terms mean</b><button data-glclose aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><dl><dt>Support vector machine</dt><dd>Finds the boundary with the widest margin between wins and losses.<span class="why">Why it matters: Only the points near the boundary (support vectors) decide it.</span></dd><dt>Soft margin (C)</dt><dd>How much the SVM is allowed to misclassify to keep a wide margin.<span class="why">Why it matters: Large C fits training data more tightly and overfits: 88% train, 78% test.</span></dd><dt>Kernel</dt><dd>A way to draw curved boundaries by comparing points in a richer space.<span class="why">Why it matters: Here the curve barely helped: the boundary is almost straight.</span></dd><dt>Information gain filter</dt><dd>Ranks features by how much they reduce uncertainty about the result.<span class="why">Why it matters: Required rate and runs needed carry the most information.</span></dd><dt>Forward selection</dt><dd>Add features one at a time while cross-validated accuracy improves.<span class="why">Why it matters: Kept 5 of 14 features with no loss.</span></dd><dt>One-vs-rest / one-vs-one</dt><dd>Two ways to turn yes/no classifiers into a 3-way classifier.<span class="why">Why it matters: Neither can find last-over finishes from halfway.</span></dd></dl></dialog><script>(()=>{const g=document.getElementById("gl");document.addEventListener("click",e=>{if(e.target.closest("[data-gl]")){e.preventDefault();g.showModal()}});g.addEventListener("click",e=>{if(e.target===g||e.target.closest("[data-glclose]"))g.close()})})()</script>
+<script type="application/json" id="vd">{"day":11,"home":"index.html#day-11","t":[0.0,0.1429,0.2857,0.4286,0.5714,0.7143,0.8571,1.0],"wheres":[[0.0,"Boundary"],[0.17391304347826086,"In the deep"],[0.30144927536231886,"30-yard circle"],[0.4057971014492754,"Inner ring"],[0.5,"On the pitch"],[0.5942028985507246,"Inner ring"],[0.6985507246376812,"30-yard circle"],[0.8260869565217391,"In the deep"],[1.0,"Boundary"]],"designBoxW":715.38,"riderPx":26.0,"markLen":314.5158400000001,"motion":{"orient":90,"play":null,"darts":null},"spec":{"W":1500,"H":1300,"mode":"line","path":[[60,650],[1440,650]],"S":3.0,"S2":1,"introLap":false,"I":null}}</script>
+<script>{
+const V=JSON.parse(document.getElementById('vd').textContent),SP=V.spec;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(_){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(_){}},del(k){try{sessionStorage.removeItem(k)}catch(_){}}};
+document.documentElement.classList.add('js');history.scrollRestoration='manual';
+const $=id=>document.getElementById(id),box=$('box'),zw=$('zw'),rider=$('rider'),hud=$('hud'),stopsEl=$('stops');
+const stops=[...document.querySelectorAll('.stop')],marks=[...document.querySelectorAll('.route circle')],routeP=document.querySelector('.route .r');
+const binds=[...box.querySelectorAll('*')].flatMap(el=>[...el.attributes].filter(a=>a.name.startsWith('data-b-')).map(a=>({el,attr:a.name.slice(7),key:a.value})));
+const fromDoor=ss.get('wtn-door')===String(V.day);ss.del('wtn-door');if(fromDoor)document.body.setAttribute('data-door','');
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,c01=v=>Math.max(0,Math.min(1,v));
+const mid=[SP.W/2,SP.H/2],home=SP.I||mid,pts=SP.path||[],M=V.motion,N=V.t.length,DA=M.darts;
+const poly=P=>{const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  return v=>{if(!P.length)return mid;const d=c01(v)*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<d)i++;const k=c01((d-L[i-1])/((L[i]-L[i-1])||1));return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]}};
+const at=poly(pts),play=M.play?poly(M.play):null;
+const LEN=(()=>{let l=0;for(let i=1;i<pts.length;i++)l+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return l})();
+const ORI=M.orient||0;
+// darts: angle and radius between throws, interpolated in tile space
+const lerpArr=(arr,pos)=>{const k=c01(pos)*(N-1),i=Math.min(N-2,Math.floor(k)),u=k-i;return arr[i]+(arr[i+1]-arr[i])*u};
+const dartPt=(a,r)=>{const t=a*Math.PI/180;return[mid[0]+r*Math.sin(t),mid[1]-r*Math.cos(t)]};
+const ballAt=t=>DA?dartPt(lerpArr(DA.map(d=>d.a),t),lerpArr(DA.map(d=>d.r),t)):play?play(t):at(t);
+
+/* ---------- resistance: every tile gets the same stretch of scroll, and the ball holds at it ---------- */
+const HOLD=M.hold??.42,smooth=u=>u*u*u*(u*(u*6-15)+10);
+function dwell(q){
+  const k=c01(q)*(N-1),i=Math.min(N-2,Math.floor(k)),u=k-i,e=smooth(c01((u-HOLD/2)/(1-HOLD)));
+  return{pos:V.t[i]+(V.t[i+1]-V.t[i])*e,travel:Math.sin(Math.PI*e)};
+}
+
+/* ---------- size the venue to the screen (fitted for the final, turned orientation) ---------- */
+let W,H,fit,bw,bh,cx,cy,mode='along';const track=$('track');
+function size(){
+  W=innerWidth;H=innerHeight;const side=Math.abs(ORI)===90,vw=side?SP.H:SP.W,vh=side?SP.W:SP.H;
+  // keep the venue clear of the title: it sits in the space between the title and the 'scroll' hint
+  const tt=document.querySelector('.ttl'),top=tt?tt.offsetTop+tt.offsetHeight+14:75,bot=H-74;
+  const aw=DA&&W>760?W-300:W;fit=Math.min(aw*.92/vw,(bot-top)/vh);bw=SP.W*fit;bh=SP.H*fit;cx=DA&&W>760?(W-300)/2+12:W/2;cy=(top+bot)/2;
+  Object.assign(box.style,{width:bw+'px',height:bh+'px',left:(cx-bw/2)+'px',top:(cy-bh/2)+'px'});
+  box.style.setProperty('--u',(bw/V.designBoxW).toFixed(4));
+  const rp=V.riderPx*(bw/V.designBoxW);Object.assign(rider.style,{width:rp+'px',height:rp+'px',margin:`${-rp/2}px 0 0 ${-rp/2}px`,left:0,top:0});
+  const zs=DA?M.zoomIn:Math.max(SP.S,SP.S2||1);
+  const sw=3/(fit*zs);routeP.style.strokeWidth=sw;document.querySelector('.route .g').style.strokeWidth=sw*.8;
+  marks.forEach(m=>{m.setAttribute('r',7/(fit*zs));m.style.strokeWidth=2.5/(fit*zs)});
+  document.querySelectorAll('.hitm path').forEach(x=>x.style.strokeWidth=3/(fit*zs));
+  mode=(!DA&&W>760)?'along':'single';stopsEl.dataset.mode=mode;
+  document.querySelectorAll('.snap').forEach(x=>x.remove());
+  if(M.snap!==false){const span=track.offsetHeight-H;
+    V.t.forEach((_,i)=>{const q=i/(N-1),pp=SP.introLap?q:.08+.92*q,d=document.createElement('i');d.className='snap';d.style.top=(pp*span).toFixed(0)+'px';track.appendChild(d)})}
+  draw();
+}
+
+/* ---------- camera ---------- */
+let p=0,it=0,skipLap=!SP.introLap;const T0c=performance.now();
+function cam(){
+  const scrolled=p>.0005,clock=(performance.now()-T0c)/1000;
+  let qq=0,tgt=mid,s=1,spin=0,pos=0,live=false,ballOn=0,fieldBall=1,trackOff=1,flag=0,ballRot=0,ball=null;
+  if(SP.introLap&&!skipLap){   // F1: the design's opening lap, time-driven
+    const T0=3.2,ZI=.8,LAP=8,OUT=1.6,zin=ease(c01((it-T0)/ZI)),lu=c01((it-T0-ZI)/LAP),wout=ease(c01((it-T0-ZI-LAP)/OUT));
+    const c=at(lu);tgt=[home[0]+(c[0]-home[0])*zin,home[1]+(c[1]-home[1])*zin];s=1+(SP.S-1)*zin;s=s+(1-s)*wout;ball=c;
+    trackOff=it<T0+ZI?1:1-lu;flag=wout;ballOn=it>T0?1:0;fieldBall=it>T0?0:1;ballRot=lu*LEN*2.2;
+    if(it>=T0+ZI+LAP+OUT)skipLap=true;
+  }
+  if(!SP.introLap||skipLap){
+    const lap=SP.introLap,z=lap?ease(c01(p/.05)):ease(Math.min(1,p/.08)),q=lap?p:c01((p-.08)/.92),D=dwell(q);
+    pos=D.pos;qq=q;live=scrolled&&z>.98;ball=ballAt(pos);
+    if(lap){tgt=ball;s=1+(SP.S2-1)*z;trackOff=0;flag=1;ballOn=1;fieldBall=0;ballRot=(1+pos)*LEN*2.2;live=scrolled}
+    else if(DA){   // darts: turn the board so the next target is at the top, lean in on it, ease back out between darts
+      spin=-lerpArr(DA.map(d=>d.a),pos);const settle=ease(1-D.travel);
+      tgt=[mid[0]+(ball[0]-mid[0])*settle*z,mid[1]+(ball[1]-mid[1])*settle*z];s=1+(SP.S-1)*z+(M.zoomIn-SP.S)*settle*z;
+    }else{
+      let c=ball;
+      if(M.cam==='linear'){const a=pts[0],b=pts[pts.length-1];c=[a[0]+(b[0]-a[0])*q,mid[1]+.55*(ball[1]-mid[1])]}   // camera even, ball free
+      tgt=[mid[0]+(c[0]-mid[0])*z,mid[1]+(c[1]-mid[1])*z];s=1+(SP.S-1)*z;
+      if(M.zoomOutFrom!=null){const t0=V.t[M.zoomOutFrom],u=ease(c01((pos-t0)/(1-t0)));s=s+(1-s)*u;tgt=[tgt[0]+(mid[0]-tgt[0])*u,tgt[1]+(mid[1]-tgt[1])*u]}
+      ballOn=scrolled?1:0;fieldBall=scrolled?0:1;ballRot=pos*(M.cam==='linear'?1080:720);
+    }
+  }
+  // the venue turns from the upright mark into its playing direction, in step with the stem
+  if(M.introSpin&&!RM){const S=M.introSpin,u=c01((clock-S.start)/S.dur);spin+=360*S.turns*(1-Math.pow(1-u,4))-(u>0?360*S.turns:0)}
+  const ori=RM?ORI:ORI*ease(c01((clock-.6)/1));
+  const rot=ori+spin,ra=rot*Math.PI/180,ca=Math.cos(ra),sa=Math.sin(ra);
+  const vx=(tgt[0]-mid[0])*fit,vy=(tgt[1]-mid[1])*fit;
+  return{q:qq,s,rot,pos,live,ballOn,fieldBall,trackOff,flag,ballRot,ball,clock,Tx:-(vx*ca-vy*sa),Ty:-(vx*sa+vy*ca),ca,sa};
+}
+const proj=(pt,c)=>{const vx=(pt[0]-mid[0])*fit,vy=(pt[1]-mid[1])*fit;return[cx+c.s*(vx*c.ca-vy*c.sa+c.Tx),cy+c.s*(vx*c.sa+vy*c.ca+c.Ty)]};
+function whereAt(c){
+  const near=V.t.reduce((b,t,i)=>Math.abs(t-c.pos)<Math.abs(V.t[b]-c.pos)?i:b,0);
+  if(DA)return DA[near].name;
+  if(M.names&&c.ball){let b=0,bd=1e9;M.play.forEach((w,i)=>{const d=Math.hypot(w[0]-c.ball[0],w[1]-c.ball[1]);if(d<bd){bd=d;b=i}});return M.names[Math.min(b,M.names.length-1)]}
+  let f=c.pos;if(play&&c.ball){const a=pts[0],b=pts[pts.length-1];f=c01((c.ball[0]-a[0])/((b[0]-a[0])||1))}
+  let best=0,bd=9;V.wheres.forEach((w,i)=>{const d=Math.abs(w[0]-f);if(d<bd){bd=d;best=i}});return V.wheres[best][1];
+}
+const coRows=[...document.querySelectorAll('#co li')],coLeft=$('co-left');
+
+let lastWhere='';
+function draw(){
+  const c=cam();
+  box.style.transform=`translate(${c.Tx*c.s}px,${c.Ty*c.s}px) scale(${c.s.toFixed(4)}) rotate(${c.rot.toFixed(2)}deg)`;
+  const st={fieldBall:c.fieldBall,trackOff:c.trackOff.toFixed(4),flag:c.flag.toFixed(3)};
+  binds.forEach(b=>{if(b.key in st)b.el.setAttribute(b.attr,st[b.key])});
+  if(c.ball){const [bx,by]=proj(c.ball,c);rider.style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`}
+  rider.style.opacity=c.ballOn;if(rider.firstElementChild)rider.firstElementChild.style.transform=`rotate(${c.ballRot.toFixed(1)}deg)`;
+  document.body.toggleAttribute('data-live',c.live);document.body.toggleAttribute('data-scrolled',p>.0005);
+  document.body.toggleAttribute('data-end',c.live&&c.q>.985);
+  if(M.hideStem)document.body.toggleAttribute('data-nostem',c.clock>(M.hideStemAt??2.2));
+  routeP.style.strokeDashoffset=(1-c.pos).toFixed(4);
+  marks.forEach((m,i)=>m.classList.toggle('hit',c.live&&c.pos>=V.t[i]-.004));
+  document.querySelectorAll('.hitm').forEach((m,i)=>m.classList.toggle('hit',c.live&&c.pos>=V.t[i]-.004));
+  const where=whereAt(c);if(where!==lastWhere){$('on-b').textContent=where;lastWhere=where}
+  hud.style.setProperty('--prog',c.q.toFixed(3));
+  let near=0,nd=9;V.t.forEach((t,i)=>{const d=Math.abs(t-c.pos);if(d<nd){nd=d;near=i}});
+  if(DA){let left=M.start;coRows.forEach((r,i)=>{const done=c.live&&c.pos>=V.t[i]-.004;r.toggleAttribute('data-done',done);r.toggleAttribute('data-now',c.live&&i===near);if(done)left=DA[i].left});
+    coLeft.textContent=left;coLeft.toggleAttribute('data-out',left===0)}
+  const side=Math.abs(ORI)===90;
+  stops.forEach((el,i)=>{
+    const full=c.live&&i===near;el.toggleAttribute('data-full',full);
+    if(mode==='single'){el.toggleAttribute('data-off',!(full&&c.q<.985));el.style.transform='';el.style.opacity='';return}
+    // the tile you're at opens fully; the ones either side only show their title
+    const k=Math.abs(i-near),o=!c.live?0:k===0?1:k<=2?.9-.25*k:0;el.style.opacity=o.toFixed(2);el.toggleAttribute('data-off',o<.3);
+    const [sx,sy]=proj(ballAt(V.t[i]),c),cw=el.offsetWidth,ch=el.offsetHeight,alt=i%2===0;
+    let x,y;
+    if(side){x=alt?sx-cw-36:sx+36;y=sy-ch/2}else{x=sx-cw/2;y=alt?sy-ch-28:sy+28}
+    x=Math.max(12,Math.min(W-cw-12,x));y=Math.max(84,Math.min(H-ch-12,y));
+    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  });
+}
+
+/* ---------- scroll, the intro clock (orientation turn) and the F1 opening lap ---------- */
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+addEventListener('scroll',()=>{p=c01(scrollY/Math.max(1,track.offsetHeight-innerHeight));if(SP.introLap&&!skipLap&&p>0)skipLap=true;req()},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,100)});
+scrollTo(0,0);size();if(document.fonts)document.fonts.ready.then(size);
+if(!RM){const t0=performance.now();(function tick(now){it=(now-t0)/1000;draw();if(it<(M.introSpin?M.introSpin.start+M.introSpin.dur+.1:2.6)||(SP.introLap&&!skipLap))requestAnimationFrame(tick)})(t0)}else skipLap=true;
+
+if(!RM){zw.style.transformOrigin=`${cx}px ${cy}px`;const k0=Math.min(4,Math.max(.25,(Math.min(W,H)*.42*.76)/(V.markLen*fit)));
+  zw.animate([{transform:`scale(${k0})`},{transform:`scale(${k0})`,offset:.375},{transform:'scale(1)'}],{duration:1600,easing:'cubic-bezier(.6,0,.2,1)'})}
+
+/* ---------- lightbox + back ---------- */
+const lb=$('lb');
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-lb]');if(!a||ev.metaKey||ev.ctrlKey)return;ev.preventDefault();
+  lb.querySelector('img').src=a.getAttribute('href');lb.querySelector('img').alt=a.dataset.alt||'';lb.querySelector('.lbt').textContent=a.dataset.lb;lb.showModal()});
+lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target.closest('[data-close]'))lb.close()});
+function back(ev){if(ev){if(ev.metaKey||ev.ctrlKey)return;ev.preventDefault()}ss.set('wtn-back',V.day);location.href=V.home}
+document.querySelectorAll('[data-back]').forEach(a=>a.addEventListener('click',back));
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.querySelector('dialog[open]'))back()});
+}</script></body></html>
