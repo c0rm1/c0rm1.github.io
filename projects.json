@@ -1033,7 +1033,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Machine Learning",
         "Deep Learning",
@@ -1053,12 +1053,62 @@
           "url": "https://github.com/transientlunatic/rugby-data"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "A NumPy-only 6-16-1 net on 13,539 club matches: test log loss 0.545, 73.6% accuracy on 1,419 games since July 2024, a dead heat with logistic regression (0.547) and well ahead of Elo (0.600). The loss landscape is one long valley. Champions Cup Round 2: Leinster 94% v Sale, Toulouse 84% at the Lions.",
+      "repo": "https://github.com/c0rm1/rugby-neural-net-from-scratch",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day12/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day12/infographic.mp4",
+      "glossary": [
+        {
+          "term": "MLP",
+          "means": "Multi-layer perceptron: inputs \u2192 a hidden layer of 16 tanh units \u2192 a probability.",
+          "why": "The neural net, written in NumPy."
+        },
+        {
+          "term": "Backpropagation",
+          "means": "The chain rule applied layer by layer to get each weight's gradient.",
+          "why": "How the network learns; checked against finite differences."
+        },
+        {
+          "term": "Loss landscape",
+          "means": "The error surface over the weights, shown along the path gradient descent took.",
+          "why": "Shows the training rolling downhill and settling."
+        },
+        {
+          "term": "Log-loss",
+          "means": "Penalty for confident wrong predictions. Lower is better.",
+          "why": "Judges probabilities, not just picks: net 0.545 vs logistic regression 0.547."
+        },
+        {
+          "term": "Brier score",
+          "means": "Mean squared error of the probabilities.",
+          "why": "A second, gentler check on calibration."
+        },
+        {
+          "term": "Elo difference",
+          "means": "Gap between the two clubs' ratings, updated after every match.",
+          "why": "The strongest single feature."
+        },
+        {
+          "term": "Logistic regression",
+          "means": "A straight-line model on the same features.",
+          "why": "The baseline the net has to beat, and it nearly doesn't."
+        },
+        {
+          "term": "Train / test by time",
+          "means": "Train on 2008-2023, test on 2024 onwards.",
+          "why": "Matches how you'd use it: predict the future from the past."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-12.svg",
+      "url": "https://c0rm1.github.io/day-12.html",
+      "live": true,
       "opens": "2026-12-13T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day12/loss_landscape.png",
       "video_url": null
     },
     {
