@@ -1129,7 +1129,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Machine Learning",
         "Statistics"
@@ -1148,12 +1148,62 @@
           "url": "https://github.com/nflverse/nflverse-data/releases"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "A bot that never goes for it on fourth down is 77% accurate in 2025 and knows nothing (kappa 0). Logistic regression: 81%, kappa 0.52. Gradient boosting: 91%, kappa 0.75, AUC 0.963. Post-snap stats leak (AUC 0.997), coaches' go rate rose from 16% to 23%, and McNemar confirms that boosting really is better (p < 1e-30).",
+      "repo": "https://github.com/c0rm1/fourth-down-evaluation",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day13/infographic.mp4"
+        }
+      ],
+      "demo_url": "assets/day13/infographic.mp4",
+      "glossary": [
+        {
+          "term": "Accuracy",
+          "means": "Share of predictions that are right.",
+          "why": "Always saying 'kick' scores 76.7% while never catching a go-for-it."
+        },
+        {
+          "term": "Precision",
+          "means": "When the model says 'go', how often teams really went.",
+          "why": "Cost of false alarms."
+        },
+        {
+          "term": "Recall",
+          "means": "Of the real go-for-its, how many the model caught.",
+          "why": "Cost of misses."
+        },
+        {
+          "term": "F1",
+          "means": "Balance of precision and recall.",
+          "why": "One number that can't be gamed by always saying 'kick'."
+        },
+        {
+          "term": "AUC",
+          "means": "Chance the model ranks a random go above a random kick.",
+          "why": "Threshold-free ranking quality."
+        },
+        {
+          "term": "Calibration (ECE)",
+          "means": "Gap between predicted and actual go rates in each probability band.",
+          "why": "A 30% prediction should come true 30% of the time."
+        },
+        {
+          "term": "McNemar's test",
+          "means": "Compares two models on the plays where they disagree (380 vs 114).",
+          "why": "Shows the gap isn't luck: p < 10\u207b\u00b3\u00b2."
+        },
+        {
+          "term": "Leakage",
+          "means": "Features that contain information from after the snap.",
+          "why": "Inflates AUC to 0.997: a model that can't work in real time."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-13.svg",
+      "url": "https://c0rm1.github.io/day-13.html",
+      "live": true,
       "opens": "2026-12-14T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day13/accuracy_is_meaningless.png",
       "video_url": null
     },
     {
