@@ -1225,7 +1225,7 @@
         "Machine Learning",
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Machine Learning",
         "Data Mining"
@@ -1250,12 +1250,52 @@
         }
       ],
       "ball": "gaelic",
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "A random forest forecasts Dublin Bikes trips near the Aviva and Croke Park to within 9.9 trips an hour (out-of-bag R\u00b2 0.87), 23% better than last week's figure. Ireland matches at the Aviva add about 23% to nearby trips around kick-off; Leinster's big days at Croke Park add 31%.",
+      "repo": "https://github.com/c0rm1/dublin-bikes-match-demand",
+      "demo_url": "assets/day14/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day14/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Bagging",
+          "means": "Train many trees on bootstrap resamples and average them.",
+          "why": "Cut the single tree's error by 20%."
+        },
+        {
+          "term": "Out-of-bag (OOB)",
+          "means": "Each tree is scored on the rows its bootstrap left out.",
+          "why": "A free validation set: OOB R\u00b2 0.87 matched the held-out year."
+        },
+        {
+          "term": "Random forest",
+          "means": "Bagging plus a random subset of features at each split.",
+          "why": "Decorrelates the trees: the best model here."
+        },
+        {
+          "term": "Random subspace",
+          "means": "Each tree sees only some features, without resampling rows.",
+          "why": "Barely beat one tree: the bootstrap mattered more."
+        },
+        {
+          "term": "Voting",
+          "means": "Average the predictions of different model types.",
+          "why": "Only helps when members make different mistakes."
+        },
+        {
+          "term": "Counterfactual",
+          "means": "What would have happened without the match, from a model trained on quiet hours.",
+          "why": "The gap to reality is the match effect."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-14.svg",
+      "url": "https://c0rm1.github.io/day-14.html",
+      "live": true,
       "opens": "2026-12-15T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day14/match_effect.png",
       "video_url": null
     },
     {
