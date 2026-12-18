@@ -1409,7 +1409,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Machine Learning"
       ],
@@ -1427,12 +1427,52 @@
           "url": "https://collegefootballdata.com"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "Ward clustering on how teams win (scoring, defence, halves, close games, schedule) splits every playoff team since 2014 into four types. Juggernauts are 26 of 76 but won 8 of 12 titles. Single linkage just chains. In 2026's projected field the Juggernauts are Georgia, Notre Dame and Wake Forest.",
+      "repo": "https://github.com/c0rm1/cfp-team-archetypes",
+      "demo_url": "assets/day17/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day17/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Gower distance",
+          "means": "A distance for mixed numeric and categorical features, each scaled to 0\u20131.",
+          "why": "Lets conference type sit alongside points per game."
+        },
+        {
+          "term": "Linkage",
+          "means": "How the distance between two clusters is defined: closest pair, farthest pair, average, or Ward.",
+          "why": "Single linkage chains everything; Ward gives balanced types."
+        },
+        {
+          "term": "Ward's method",
+          "means": "Merge the pair of clusters that increases within-cluster variance least.",
+          "why": "Produced the four archetypes."
+        },
+        {
+          "term": "Dendrogram",
+          "means": "The tree of merges; cutting it at a height gives k clusters.",
+          "why": "Shows how far apart the types really are."
+        },
+        {
+          "term": "Bisecting k-means",
+          "means": "Repeatedly split the loosest cluster in two.",
+          "why": "Agrees only partly with Ward (ARI 0.41)."
+        },
+        {
+          "term": "Adjusted Rand index",
+          "means": "Agreement between two clusterings, 0 for chance and 1 for identical.",
+          "why": "How much to trust any one method."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-17.svg",
+      "url": "https://c0rm1.github.io/day-17.html",
+      "live": true,
       "opens": "2026-12-18T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day17/dendrogram.png",
       "video_url": null
     },
     {
