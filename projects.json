@@ -1493,7 +1493,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Machine Learning",
         "Data Visualisation"
@@ -1512,12 +1512,52 @@
           "url": "https://fantasy.premierleague.com/api/bootstrap-static/"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "The top 1,000 FPL managers share 9.5 of 15 players with the template, so popularity is hard to beat: user-based collaborative filtering finds a hidden player first time 46% of the time against 41%. As stocks, Haaland and Evanilson give the best return for the risk, and teammates' points move together (correlation 0.19), so stacks add risk.",
+      "repo": "https://github.com/c0rm1/fpl-recommender-portfolio",
+      "demo_url": "assets/day18/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day18/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Collaborative filtering",
+          "means": "Recommend what similar users (or items) have.",
+          "why": "User-based CF found a hidden player first 46% of the time."
+        },
+        {
+          "term": "Implicit feedback",
+          "means": "Ownership is a yes; not owning isn't a no.",
+          "why": "Why ALS weights observed picks more heavily."
+        },
+        {
+          "term": "Matrix factorisation (ALS)",
+          "means": "Explain the manager \u00d7 player table with a few hidden taste factors.",
+          "why": "Lost to popularity here: the template leaves little hidden taste."
+        },
+        {
+          "term": "Hit rate@k / precision@k",
+          "means": "Was the hidden player in the top k suggestions? Hits divided by k.",
+          "why": "The standard recommender test."
+        },
+        {
+          "term": "Volatility",
+          "means": "Standard deviation of gameweek points.",
+          "why": "Risk: a high-mean player can still sink a gameweek."
+        },
+        {
+          "term": "Correlation / diversification",
+          "means": "How much players' points move together.",
+          "why": "Teammates correlate (0.19), so stacking adds risk."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-18.svg",
+      "url": "https://c0rm1.github.io/day-18.html",
+      "live": true,
       "opens": "2026-12-19T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day18/risk_return.png",
       "video_url": null
     },
     {
