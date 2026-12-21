@@ -1624,7 +1624,7 @@
       "modules": [
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Data Mining"
       ],
@@ -1642,12 +1642,52 @@
           "url": "https://github.com/statsbomb/open-data"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "PageRank on 45,374 Euro 2024 passes: the ball flowed to Toni Kroos most of all (3.1 times an average teammate). Spain's hub was Fabi\u00e1n Ruiz, not Rodri, and the champions spread the ball more evenly than most. Concentrating play on one player barely relates to going far.",
+      "repo": "https://github.com/c0rm1/passing-network-pagerank",
+      "demo_url": "assets/day20/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day20/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "PageRank",
+          "means": "A player's share of where a random sequence of passes ends up.",
+          "why": "Who the ball flows to through good teammates."
+        },
+        {
+          "term": "Damping factor (0.85)",
+          "means": "The chance the random passer keeps following passes rather than restarting.",
+          "why": "Stops the rank from pooling in dead ends."
+        },
+        {
+          "term": "HITS hubs / authorities",
+          "means": "Hubs pass to good receivers; authorities receive from good passers.",
+          "why": "Separates creators from targets."
+        },
+        {
+          "term": "TF-IDF",
+          "means": "Term frequency times inverse document frequency.",
+          "why": "Finds pass combinations characteristic of one team."
+        },
+        {
+          "term": "Lift",
+          "means": "How much more often B happens when A did, against B's usual rate.",
+          "why": "Cucurella \u2192 Olmo makes the return pass 12\u00d7 likelier."
+        },
+        {
+          "term": "Gini coefficient",
+          "means": "Inequality of PageRank within a squad, from 0 (even) to 1.",
+          "why": "Concentration barely relates to going far."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-20.svg",
+      "url": "https://c0rm1.github.io/day-20.html",
+      "live": true,
       "opens": "2026-12-21T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day20/spain_network.png",
       "video_url": null
     },
     {
