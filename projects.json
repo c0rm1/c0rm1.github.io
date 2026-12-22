@@ -1726,9 +1726,10 @@
           "url": "https://www.kaggle.com/c/nfl-big-data-bowl-2027"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "glossary": [],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-21.svg",
+      "url": "https://c0rm1.github.io/day-21.html",
+      "live": true,
       "opens": "2026-12-22T09:00",
       "image": null,
       "repo": null,
