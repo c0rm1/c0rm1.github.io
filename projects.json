@@ -1798,7 +1798,7 @@
         "Cloud Computing",
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Cloud Computing",
         "Data Engineering",
@@ -1823,12 +1823,52 @@
           "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "A win-probability model that knows the betting line beats nflverse's spread-free one on 2025 (Brier 0.158 against 0.171), and the simple logistic version beats gradient boosting. Streamed through an event log and a sharded cache, Christmas 2025 replays at 7 ms a play with a 99% cache hit rate; adding a shard moves 23% of keys, not 75%.",
+      "repo": "https://github.com/c0rm1/live-win-probability",
+      "demo_url": "assets/day23/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day23/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Win probability",
+          "means": "P(win) for the team in possession from score, time, field position and the line.",
+          "why": "The number on screen after every snap."
+        },
+        {
+          "term": "Event log vs queue",
+          "means": "A log keeps every event for many readers; a queue hands each message to one.",
+          "why": "The scorer, archiver and bots can all read the same plays."
+        },
+        {
+          "term": "Consistent hashing",
+          "means": "Place keys and cache shards on a ring; each key goes to the next shard.",
+          "why": "Adding a shard moved 23% of keys, not 75%."
+        },
+        {
+          "term": "Read-through / write-through cache",
+          "means": "Read: cache, then source. Write: update both.",
+          "why": "Fresh numbers without hammering the store."
+        },
+        {
+          "term": "LRU + TTL",
+          "means": "Evict the least recently used entry; expire entries after a fixed time.",
+          "why": "Bounded memory and no stale probabilities."
+        },
+        {
+          "term": "SLO",
+          "means": "A target like 'p99 latency under 250 ms'.",
+          "why": "Turns 'fast enough' into something you can alert on."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-23.svg",
+      "url": "https://c0rm1.github.io/day-23.html",
+      "live": true,
       "opens": "2026-12-24T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day23/christmas_2025_live.png",
       "video_url": null
     },
     {
