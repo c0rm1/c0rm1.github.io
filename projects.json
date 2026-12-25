@@ -1890,7 +1890,7 @@
         "Cloud Computing",
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Cloud Computing",
         "Machine Learning",
@@ -1916,12 +1916,52 @@
           "url": "https://github.com/nflverse/nflverse-data/releases"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "On 10,731 kicks, wind and rain cut make rates; cold on its own doesn't. On a typical Christmas, Soldier Field costs a 50-yard kick about 7 points against a dome (68% against 75%), and on a rough day the range where kicking beats 60/40 shrinks from 54 to 51 yards.",
+      "repo": "https://github.com/c0rm1/christmas-kicking-preview",
+      "demo_url": "assets/day24/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day24/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Logistic regression",
+          "means": "P(make) as an S-curve of a weighted sum of features.",
+          "why": "Simple, calibrated and easy to explain to a coach."
+        },
+        {
+          "term": "IRLS / Newton's method",
+          "means": "Fits the logistic weights by repeated weighted least squares.",
+          "why": "Gives standard errors as a by-product."
+        },
+        {
+          "term": "z-score of a coefficient",
+          "means": "Coefficient divided by its standard error.",
+          "why": "Wind (\u22122.7) and rain (\u22122.2) matter; cold (0.0) doesn't."
+        },
+        {
+          "term": "Climatology",
+          "means": "What the weather usually is on that date, from 25 years of records.",
+          "why": "The best estimate before a forecast exists."
+        },
+        {
+          "term": "60% range",
+          "means": "The longest kick with at least a 60% make chance.",
+          "why": "When to kick rather than go for it."
+        },
+        {
+          "term": "Microservice",
+          "means": "A small service that does one job behind an API.",
+          "why": "Weather and model are separate so either can change."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-24.svg",
+      "url": "https://c0rm1.github.io/day-24.html",
+      "live": true,
       "opens": "2026-12-25T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day24/fg_curves.png",
       "video_url": null
     },
     {
