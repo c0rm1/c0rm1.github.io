@@ -1983,7 +1983,7 @@
         "Data Mining",
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Deep Learning",
         "Machine Learning",
@@ -2003,12 +2003,52 @@
           "url": "https://github.com/statsbomb/open-data"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "On 40 held-out Premier League matches, including all of Boxing Day 2015, an LSTM written from scratch predicts a shot in the next 30 seconds with AUC 0.70, beating a CNN and an MLP. Gradient boosting still wins (0.71). The next half-minute of football is mostly unpredictable from the last ten events.",
+      "repo": "https://github.com/c0rm1/shot-next-30-seconds",
+      "demo_url": "assets/day25/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day25/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "LSTM",
+          "means": "A recurrent network with gates that decide what to remember.",
+          "why": "Reads the last ten events in order: AUC 0.70."
+        },
+        {
+          "term": "GRU",
+          "means": "A lighter recurrent network with two gates.",
+          "why": "Matched the LSTM (0.70) with fewer parameters."
+        },
+        {
+          "term": "Self-attention",
+          "means": "Every event looks at every other and weighs which matter.",
+          "why": "The transformer gave the best-calibrated probabilities."
+        },
+        {
+          "term": "Backpropagation through time",
+          "means": "The chain rule applied back across every time step.",
+          "why": "Written from scratch here and checked against finite differences."
+        },
+        {
+          "term": "AUC",
+          "means": "Chance the model ranks a real shot moment above a non-shot one.",
+          "why": "0.5 is a coin flip; 0.71 is the best here."
+        },
+        {
+          "term": "Split by match",
+          "means": "No match appears in both training and test data.",
+          "why": "Stops the model memorising a game's rhythm."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-25.svg",
+      "url": "https://c0rm1.github.io/day-25.html",
+      "live": true,
       "opens": "2026-12-26T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day25/model_auc.png",
       "video_url": null
     },
     {
