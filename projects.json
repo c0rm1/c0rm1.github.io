@@ -2072,7 +2072,7 @@
         "Machine Learning",
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Machine Learning",
         "Simulation",
@@ -2099,12 +2099,52 @@
           "url": "https://public.tableau.com/"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "Replaying the 2025 Abu Dhabi GP with every pit strategy (5,800 plans x 300 simulated races per driver), the simulator independently picks Verstappen's own plan: medium to hard around lap 24. Early stops cost their drivers 4.5 to 7 seconds in clean air, starting on softs about 14. Gradient boosting predicts laps best (0.53 s) but can't tell the compounds apart; a tyre model fitted within each driver's race can.",
+      "repo": "https://github.com/c0rm1/f1-race-strategy-sim",
+      "demo_url": "assets/day26/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day26/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Pit loss",
+          "means": "Time a stop costs against staying out: in-lap plus out-lap minus two normal laps.",
+          "why": "23.4 s at Yas Marina, measured from 52 stops."
+        },
+        {
+          "term": "Tyre wear rate",
+          "means": "Seconds a lap gets slower for each lap a tyre has done.",
+          "why": "Soft 0.15, medium 0.09, hard 0.06 s/lap at Yas Marina."
+        },
+        {
+          "term": "Fixed effects",
+          "means": "Comparing each driver only with themselves in the same race.",
+          "why": "Stops a fast car on softs looking like a fast soft tyre."
+        },
+        {
+          "term": "Monte Carlo",
+          "means": "Running the race hundreds of times with random noise and safety cars.",
+          "why": "Shows which plans are safe and which are gambles."
+        },
+        {
+          "term": "Common random numbers",
+          "means": "Every plan faces the same simulated safety cars.",
+          "why": "So a difference between plans is the plan, not luck."
+        },
+        {
+          "term": "Undercut",
+          "means": "Pitting first to gain time on fresh tyres while a rival stays out.",
+          "why": "Not modelled: the reason early stops look bad here."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-26.svg",
+      "url": "https://c0rm1.github.io/day-26.html",
+      "live": true,
       "opens": "2026-12-27T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day26/strategy_space.png",
       "video_url": null
     },
     {
