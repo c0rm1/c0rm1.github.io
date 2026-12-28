@@ -2168,7 +2168,7 @@
         "Machine Learning",
         "Data Mining"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Statistics",
         "Machine Learning",
@@ -2203,12 +2203,52 @@
           "url": "https://docs.doubleml.org/"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "Double machine learning on 450 team-seasons says an extra $10M of payroll causes about 1.0 win (95% CI 0.63 to 1.37), so a win costs about $10M. Naive regression says 0.69. The R DoubleML package agrees. Applied to 2026 payrolls, MLB's $258M cap and $180M floor would hit 6 teams and lift 15, and would not have made 2026 more even.",
+      "repo": "https://github.com/c0rm1/mlb-salary-cap-double-ml",
+      "demo_url": "assets/day27/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day27/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Double machine learning",
+          "means": "Predict wins and payroll from the confounders, then regress one leftover on the other.",
+          "why": "Gives a causal-style estimate that tolerates imperfect ML models."
+        },
+        {
+          "term": "Confounder",
+          "means": "Something that drives both spending and winning, like market size or last season.",
+          "why": "Ignoring them makes the naive estimate wrong."
+        },
+        {
+          "term": "Cross-fitting",
+          "means": "Every prediction comes from a model trained on other folds.",
+          "why": "Stops overfitting leaking into the answer."
+        },
+        {
+          "term": "Neyman orthogonality",
+          "means": "The estimate barely moves when the nuisance models are a bit wrong.",
+          "why": "Why DML is robust to so-so random forests."
+        },
+        {
+          "term": "Salary floor",
+          "means": "The least a team must spend.",
+          "why": "15 teams were under MLB's proposed $180.2M in 2026."
+        },
+        {
+          "term": "Noll-Scully ratio",
+          "means": "Spread of win % divided by the spread pure luck would give.",
+          "why": "1.70 in 2026; 1.72 with the cap and floor applied."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-27.svg",
+      "url": "https://c0rm1.github.io/day-27.html",
+      "live": true,
       "opens": "2026-12-28T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day27/dml_partial.png",
       "video_url": null
     },
     {
