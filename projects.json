@@ -2270,7 +2270,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Statistics",
         "Simulation"
@@ -2290,12 +2290,52 @@
           "url": "https://github.com/commaai/comma2k19"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "On gravel at the limit, an extended Kalman filter that learns the grip and the gyro's offset estimates sideslip to 0.64 degrees, against 2.81 for a filter that assumes tarmac and 6.37 for steering geometry. It learns the grip to within 0.01 in about 6 seconds, and its uncertainty band holds the truth 90% of the time. On tarmac, the simple filter wins.",
+      "repo": "https://github.com/c0rm1/ekf-sideslip-rally",
+      "demo_url": "assets/day28/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day28/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Sideslip angle",
+          "means": "The angle between where the car points and where it travels.",
+          "why": "What every stability system needs and no cheap sensor measures."
+        },
+        {
+          "term": "Extended Kalman filter",
+          "means": "Predict with a physics model, correct with sensors, weight each by its uncertainty.",
+          "why": "0.64 degrees error on gravel at the limit."
+        },
+        {
+          "term": "Bicycle model",
+          "means": "The car squashed to one front and one rear wheel.",
+          "why": "Enough physics to link steering, yaw and slip."
+        },
+        {
+          "term": "Cornering stiffness",
+          "means": "Grip force per degree of tyre slip, before the tyre saturates.",
+          "why": "Linear tyres hide the grip level from the sensors."
+        },
+        {
+          "term": "Excitation gate",
+          "means": "Only let the filter learn grip above 0.35 g.",
+          "why": "Below that, grip has no effect the sensors can see."
+        },
+        {
+          "term": "Gyro bias",
+          "means": "A constant offset in the yaw-rate sensor.",
+          "why": "Integrated naively, 0.25 deg/s becomes 15 degrees of error."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-28.svg",
+      "url": "https://c0rm1.github.io/day-28.html",
+      "live": true,
       "opens": "2026-12-29T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day28/gravel_limit.png",
       "video_url": null
     },
     {
