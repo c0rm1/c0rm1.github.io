@@ -2357,7 +2357,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Computer Vision",
         "Statistics"
@@ -2380,12 +2380,52 @@
           "url": "https://opencv.org/"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "From 17 minutes of dashcam video, optical flow and gradient boosting estimate speed to 1.7 m/s against the car's own speedometer (blocked cross-validation). A one-constant physics model gets 5.0. Darkness didn't matter; moving from freeway to city did. Hard-braking detection from video is weak: 63% caught, but only 11% of alarms real.",
+      "repo": "https://github.com/c0rm1/onboard-video-speed",
+      "demo_url": "assets/day29/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day29/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Optical flow",
+          "means": "How far each patch of the image moved between frames.",
+          "why": "The raw signal behind every speed estimate here."
+        },
+        {
+          "term": "Lucas-Kanade",
+          "means": "Tracks small corners from frame to frame.",
+          "why": "Failed here: dashboard reflections outnumbered road texture."
+        },
+        {
+          "term": "Farneback",
+          "means": "Dense flow for every pixel.",
+          "why": "Averaged on a clean band of road, it carries the speed signal."
+        },
+        {
+          "term": "Blocked cross-validation",
+          "means": "Test folds are contiguous stretches of the drive, with a gap.",
+          "why": "Random folds would let the model memorise neighbouring frames."
+        },
+        {
+          "term": "Domain shift",
+          "means": "Testing on different conditions from training.",
+          "why": "Freeway to city raised the error from 1.7 to 2.5 m/s."
+        },
+        {
+          "term": "Precision and recall",
+          "means": "Share of alarms that are real; share of events caught.",
+          "why": "Braking: 63% caught, 11% of alarms real."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-29.svg",
+      "url": "https://c0rm1.github.io/day-29.html",
+      "live": true,
       "opens": "2026-12-30T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day29/speed_trace.png",
       "video_url": null
     },
     {
