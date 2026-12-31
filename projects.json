@@ -2449,7 +2449,7 @@
         "Machine Learning",
         "Cloud Computing"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Data Engineering",
         "Deep Learning",
@@ -2470,12 +2470,52 @@
           "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "NASA's run-to-failure bearing data (9,464 raw files, featurised with PySpark in 320 s on 12 cores) through four detectors: an RMS control chart, Hotelling T\u00b2, an isolation forest and an LSTM autoencoder trained on a GTX 1660 Super. Every detector caught all 4 failures, and every detector also alarmed on all 8 healthy bearings: a failing bearing makes the whole shaft vibrate more. Ranking the four bearings works where alarms don't. Over the last 10% of each test, the control chart, Hotelling and the LSTM point at a failing bearing 55\u2013100% of the time, against 25\u201350% by chance. The LSTM matched the control chart but didn't beat it.",
+      "repo": "https://github.com/c0rm1/vibration-anomaly-spark",
+      "demo_url": "assets/day30/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day30/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Run-to-failure test",
+          "means": "Run a part under load until it breaks, logging it the whole time.",
+          "why": "NASA IMS: 3 tests, 12 bearings, 4 failures."
+        },
+        {
+          "term": "Envelope spectrum",
+          "means": "Band-pass the vibration, take its envelope, then look for the defect's repeat rate.",
+          "why": "Outer-race damage shows up at 236.4 Hz."
+        },
+        {
+          "term": "PySpark",
+          "means": "Python on Apache Spark: one job spread over every core or machine.",
+          "why": "9,464 raw files turned into features in 320 s on 12 cores."
+        },
+        {
+          "term": "LSTM autoencoder",
+          "means": "A recurrent network that learns to rebuild normal sequences; big errors mean unusual.",
+          "why": "Trained on the GPU, but no better than a control chart."
+        },
+        {
+          "term": "False alarm",
+          "means": "An alarm on a part that turns out fine.",
+          "why": "Every detector alarmed on all 8 healthy bearings."
+        },
+        {
+          "term": "Common mode",
+          "means": "Vibration every bearing on the shaft shares.",
+          "why": "Why one failing bearing makes its neighbours look faulty too."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-30.svg",
+      "url": "https://c0rm1.github.io/day-30.html",
+      "live": true,
       "opens": "2026-12-31T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day30/ranking.png",
       "video_url": null
     },
     {
