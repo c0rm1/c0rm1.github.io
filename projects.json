@@ -2537,7 +2537,7 @@
       "modules": [
         "Machine Learning"
       ],
-      "status": "planned",
+      "status": "shipped",
       "topics": [
         "Quantum Computing",
         "Simulation",
@@ -2563,12 +2563,52 @@
           "url": "https://www.ibm.com/quantum/qiskit"
         }
       ],
-      "architecture": null,
-      "url": null,
-      "live": false,
+      "result": "Gameweek 19's best single transfer (Calafiori to Hill, +2.61 expected points) set up as a 16-qubit QUBO. Standard QAOA, with every FPL rule as a penalty, finds it in 0.6% of shots: worse than picking a random sell and buy. Build the one-sell, one-buy rule into the circuit with XY mixers and that rises to 16%, ahead of simulated annealing (14%). IBM Qiskit reproduces every number to 4e-12. An ordinary integer program solves it exactly. Refreshed for the New Year gameweek on 31 Dec.",
+      "repo": "https://github.com/c0rm1/fpl-quantum-transfers",
+      "demo_url": "assets/day31/infographic.mp4",
+      "demos": [
+        {
+          "label": "Watch the infographic",
+          "url": "assets/day31/infographic.mp4"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "QUBO",
+          "means": "A yes/no choice per option, scored by a quadratic energy.",
+          "why": "16 yes/no switches: sell one of 6 squad players, buy one of 10 targets."
+        },
+        {
+          "term": "Qubit",
+          "means": "A quantum bit: a mix of 0 and 1 until it is measured.",
+          "why": "Simulated here: no quantum hardware needed for 16."
+        },
+        {
+          "term": "QAOA",
+          "means": "Alternate a cost layer and a mixer layer, then tune the angles classically.",
+          "why": "Finds the best transfer 16% of the time with the right mixer."
+        },
+        {
+          "term": "Penalty",
+          "means": "Extra energy added for breaking a rule.",
+          "why": "With every rule as a penalty, QAOA finds the best transfer only 0.6% of the time."
+        },
+        {
+          "term": "XY mixer",
+          "means": "A mixer that moves one-hot states only to other one-hot states.",
+          "why": "Keeps every shot a legal one-sell, one-buy move."
+        },
+        {
+          "term": "Integer program",
+          "means": "The classical exact method: linear constraints, solved by branch and bound.",
+          "why": "Gets the same answer exactly, so it is the benchmark."
+        }
+      ],
+      "architecture": "https://c0rm1.github.io/assets/arch/day-31.svg",
+      "url": "https://c0rm1.github.io/day-31.html",
+      "live": true,
       "opens": "2027-01-01T09:00",
-      "image": null,
-      "repo": null,
+      "image": "https://c0rm1.github.io/assets/day31/qaoa_depth.png",
       "video_url": null
     }
   ]
